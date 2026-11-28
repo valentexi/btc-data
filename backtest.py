@@ -29,7 +29,8 @@ import pandas as pd
 
 from outils import RAPPORT, lire, lire_h4, nb, pct
 from simulation import FRAIS, FRAIS_STRESS, GLISSEMENT, GLISSEMENT_STRESS, barres, plan_structure, simuler
-from stats import MIN_EPISODES, MIN_TRADES, episodes, ic_episodes, resume, tirages_blocs, verdict
+from stats import (BLOC_MOYEN_J, MIN_EPISODES, MIN_TRADES, N_TIRAGES_SPA, episodes, ic_episodes, resume,
+                   serie_journaliere, tests_multiples, tirages_blocs, verdict)
 
 STOP, OBJECTIF, DUREE = 0.04, 0.065, 7      # plan type des règles journalières
 M1, M2, BARRES_MAX = 1.2, 2.4, 30           # configurations 4 h : objectifs à 1,2 R et 2,4 R, 5 jours au plus
@@ -419,7 +420,7 @@ def ligne(nom, s, ref) -> str:
             f"{r_(s.get('r2', float('nan')))} | {r_(s['r_stress'])} | {verdict(s, ref)} |")
 
 
-def sensibilite_stop(confs: list[dict], B: dict) -> list[str]:
+def sensibilite_stop(confs: list[dict], B: dict, univers: dict | None = None) -> list[str]:
     """Même signal, stop à k fois l'ATR de 4 h (grille LARGEURS_ATR), objectifs en R. Un avantage réel doit tenir sur
     plusieurs largeurs voisines (un plateau), pas sur une seule : on ne choisit pas la meilleure case."""
     L = ["## Sensibilité à la largeur du stop (configurations 4 heures)",
@@ -445,6 +446,8 @@ def sensibilite_stop(confs: list[dict], B: dict) -> list[str]:
         cases, positifs = [], []
         for k in LARGEURS_ATR:
             tr = trades_h4(B, cf.get("signaux", []), cf["sens"], k_atr=k)
+            if univers is not None:
+                univers[f"{cf['id']} {cf['nom']}, stop à {nb(k, 2)} ATR"] = tr
             cases.append(case(tr))
             positifs.append(len(tr) >= MIN_TRADES and np.mean([t["R_stress"] for t in tr]) > 0)
             n_cases += 1
@@ -463,14 +466,59 @@ def sensibilite_stop(confs: list[dict], B: dict) -> list[str]:
     return L
 
 
+def test_global(univers: dict[str, list[dict]], B: dict) -> dict:
+    """Reality Check et SPA sur toutes les règles testées, en R normal puis avec coûts dégradés."""
+    jours = pd.date_range(B["date"][0][:10], B["date"][-1][:10], freq="D")
+    noms = [n for n, tr in univers.items() if tr]
+    out = {"noms": len(univers)}
+    for cle in ("R", "R_stress"):
+        X = np.column_stack([serie_journaliere(univers[n], jours, cle) for n in noms]) if noms else np.zeros((0, 0))
+        r = tests_multiples(X) if noms else {"regles": 0}
+        if r.get("regles"):
+            r["nom"] = noms[r["meilleure"]]
+            tr = univers[r["nom"]]
+            r["n_trades"], r["r_trade"] = len(tr), float(np.mean([t[cle] for t in tr]))
+        out[cle] = r
+    return out
+
+
+def section_test_global(tg: dict) -> list[str]:
+    L = ["## Test global : la meilleure règle bat-elle le hasard des tests multiples ?"]
+    r, rs = tg.get("R", {}), tg.get("R_stress", {})
+    if not r.get("regles"):
+        L += ["Pas assez de données pour le test global.", ""]
+        return L
+    L.append(f"Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : "
+             f"{r['regles']} séries ayant au moins un trade, sur {r['jours']} jours. Chaque série = R des trades "
+             "clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, "
+             f"blocs de {BLOC_MOYEN_J} jours en moyenne, {N_TIRAGES_SPA} tirages communs à toutes les règles.")
+    L.append("")
+    L.append("| Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |")
+    L.append("|---|---|---|---|---|---|")
+    for lib, x in (("normaux", r), ("dégradés", rs)):
+        if x.get("regles"):
+            L.append(f"| {lib} | {x['nom']} ({nb(x['t_spa'], 2)}) | {x['n_trades']} | {r_(x['r_trade'])} | "
+                     f"p = {nb(x['p_rc'], 3)} | p = {nb(x['p_spa'], 3)} |")
+    L.append("")
+    L.append("Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle "
+             "au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est "
+             "pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par "
+             "le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, "
+             "fait foi.")
+    L.append("")
+    return L
+
+
 def rapport(J, B) -> tuple[str, pd.DataFrame]:
     t_milieu = B["date"][B["n"] // 2]
     tous, lignes_j, lignes_h, verdicts, candidats = [], [], [], [], {}
+    univers: dict[str, list[dict]] = {}              # tout ce qui est testé, pour le test global
 
     def traiter(ident, nom, trades, sens, d_ref, unique, dest):
         s = resume(trades, t_milieu)
         ref = reference(B, sens, d_ref, unique)
         dest.append(ligne(f"{ident} {nom}", s, ref))
+        univers[f"{ident} {nom}"] = trades
         if s.get("n", 0):
             verdicts.append((f"{ident} {nom}", verdict(s, ref), s))
             for t in trades:
@@ -496,6 +544,8 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
         candidats[f"{cf['id']} {cf['nom']}"] = tr
 
     wf = walk_forward(candidats)
+    L_sens = sensibilite_stop(confs, B, univers)
+    tg = test_global(univers, B)
     eb = etude_biais(J)
     testees = [v for v in verdicts if v[1] != "échantillon insuffisant"]
     cand = [v for v in verdicts if v[1].startswith("candidat")]
@@ -506,6 +556,15 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
     L.append(f"# Backtest BTC, version 2 ({dt.datetime.now(dt.timezone.utc).strftime('%d/%m/%Y %H:%M')} UTC)")
     L.append("")
     L.append("## En bref")
+    p_spa = tg.get("R", {}).get("p_spa", 1.0)
+    if p_spa >= 0.05:
+        L.append("**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** "
+                 f"Test global sur {tg['R'].get('regles', 0)} règles : la meilleure ne bat pas le hasard des tests "
+                 f"multiples (SPA de Hansen, p = {nb(p_spa, 2)}).")
+    else:
+        L.append(f"**La meilleure règle, {tg['R']['nom']}, dépasse le hasard des tests multiples (SPA de Hansen, "
+                 f"p = {nb(p_spa, 3)}).** Candidate à confirmer en mode papier, pas une stratégie validée.")
+    L.append("")
     L.append(f"- {len(verdicts)} règles ou configurations testées, dont {len(testees)} avec assez de trades pour conclure "
              f"(au moins {MIN_TRADES} trades et {MIN_EPISODES} épisodes).")
     if cand:
@@ -571,7 +630,8 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "niveau ; « rebond raté » = dans les 7 jours après une cassure, retour au contact du niveau puis clôture "
              "du mauvais côté.")
     L.append("")
-    L += sensibilite_stop(confs, B)
+    L += L_sens
+    L += section_test_global(tg)
 
     # Liquidité
     L.append("## Sensibilité à la liquidité (configurations 4 heures)")

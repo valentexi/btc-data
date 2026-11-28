@@ -61,6 +61,10 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
 - Sensibilité à la largeur du stop (depuis le 28 nov. 2026) : chaque configuration 4 h est rejouée avec un stop à
   0,5 à 3 fois l'ATR de 4 heures, mêmes signaux et objectifs en R. On cherche un plateau (3 largeurs voisines encore
   positives avec coûts dégradés), jamais la meilleure case.
+- Test global contre les tests multiples (depuis le 28 nov. 2026) : toutes les règles du rapport, grille de
+  sensibilité comprise, sont testées ensemble (Reality Check de White, SPA de Hansen, bootstrap stationnaire par
+  blocs de 20 jours). Tant que la meilleure ne bat pas le hasard (SPA, p ≥ 0,05), le rapport l'écrit en tête :
+  « AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE ».
 - Un backtest ne valide rien : au mieux, il désigne un candidat à confirmer en mode papier.
 
 ## Mode papier

@@ -657,7 +657,9 @@ def test_backtest():
              f"{trades['R_fin'].notna().mean():.2f}")
     verifier("backtest : sections attendues", all(s in texte for s in (
         "## En bref", "Intervalle à 95 %", "Hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
-        "Avec financement réel", "Suivi de tendance")))
+        "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen")))
+    verifier("backtest : verdict global en tête", "N'A DÉMONTRÉ D'AVANTAGE" in texte.split("## Comment lire")[0]
+             or "dépasse le hasard des tests multiples" in texte.split("## Comment lire")[0])
     verifier("backtest : pas de 'nan' dans le rapport", re.search(r"\bnan\b", texte.lower()) is None)
     verifier("backtest : aucun verdict « validé »", "validé" not in texte.replace("n'est pas validé", ""))
 
@@ -937,7 +939,37 @@ def test_qualite():
     verifier("qualité : écart perpétuel / comptant", e is not None and proche(e["moyen"], 0.001, 1e-9) and e["heures"] == 24)
 
 
+def test_tests_multiples():
+    jours = pd.date_range("2024-01-01", periods=10, freq="D")
+    x = stats.serie_journaliere([{"t_sortie": "2024-01-03 08:00", "R": 1.5}, {"t_sortie": "2024-01-03 20:00", "R": -1.0},
+                                 {"t_sortie": "2030-01-01 00:00", "R": 9.0}], jours)
+    verifier("série journalière : R cumulé au jour de sortie, hors calendrier ignoré",
+             proche(x[2], 0.5) and proche(x.sum(), 0.5), str(x))
+    rng = np.random.default_rng(0)
+    idx = stats.indices_stationnaires(500, 20, rng)
+    suites = np.mean(np.diff(idx) % 500 == 1)
+    verifier("bootstrap stationnaire : indices valides, blocs d'environ 20 jours",
+             idx.min() >= 0 and idx.max() < 500 and 0.9 < suites < 0.99, f"{suites:.3f}")
+    rng = np.random.default_rng(3)
+    X = np.zeros((2000, 40))
+    for j in range(40):
+        k = rng.choice(2000, size=60, replace=False)
+        X[k, j] = rng.choice([-1.0, 1.5], size=60, p=[0.6, 0.4])     # espérance nulle
+    r = stats.tests_multiples(X, n_tirages=400)
+    verifier("tests multiples : 40 règles sans avantage, pas de faux positif", r["p_spa"] > 0.05 and r["p_rc"] > 0.05,
+             f"SPA {r['p_spa']:.2f}, RC {r['p_rc']:.2f}")
+    k = rng.choice(2000, size=300, replace=False)
+    X[:, 7] = 0
+    X[k, 7] = rng.choice([-1.0, 1.5], size=300, p=[0.35, 0.65])     # +0,63 R par trade
+    r = stats.tests_multiples(X, n_tirages=400)
+    verifier("tests multiples : un vrai avantage est détecté et désigné", r["p_spa"] < 0.05 and r["meilleure"] == 7,
+             f"SPA {r['p_spa']:.3f}, meilleure {r['meilleure']}")
+    X[:, 3] = 0                                                    # une règle sans trade est écartée
+    verifier("tests multiples : règle sans trade écartée", stats.tests_multiples(X, n_tirages=50)["regles"] == 39)
+
+
 if __name__ == "__main__":
+    test_tests_multiples()
     test_qualite()
     test_sensibilite_stop()
     test_largeur_stops()
