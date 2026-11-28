@@ -42,10 +42,12 @@ import pandas as pd
 import requests
 
 from outils import DATA, chemin, ecrire_h4, fusionner, lire, lire_h4, nb, pct, pct_brut, prix, usd
+import qualite
 
 DEBUT = "2017-01-01"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; btc-data/1.0; collecte quotidienne)"}
 ETAT: dict[str, dict] = {}
+QUALITE: dict = {}            # contrôles de qualité du dernier lancement (qualite.py)
 
 
 # ---------------------------------------------------------------- utilitaires
@@ -1079,6 +1081,11 @@ def ecrire_dernier(p: pd.DataFrame | None) -> None:
         L.append(f"| {nom} | {e['nature']} | {'ok' if e['ok'] else '**échec**'} | {e['derniere_date'] or ''} | "
                  f"{age} | {e['fraicheur']} | {e['note']} |")
     L.append("")
+    try:
+        QUALITE.update(qualite.tout_controler())
+        L.extend(qualite.section(QUALITE))
+    except Exception as e:  # noqa: BLE001 - les contrôles ne doivent jamais bloquer le relevé
+        L += ["## Qualité des données", f"**Contrôles impossibles : {e}**", ""]
     L.append("Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fiable). "
              "À relever par recherche web ; à défaut, la famille concernée est notée sur ce qui reste, "
              "sans jamais dépasser 0 dans le sens du trade envisagé.")
@@ -1097,7 +1104,7 @@ def main() -> int:
     p = ajouter_euros()
     ecrire_dernier(p)
     with open(chemin("etat.json"), "w", encoding="utf-8") as f:
-        json.dump({"execution_utc": maintenant().isoformat(timespec="seconds"), "sources": ETAT}, f,
+        json.dump({"execution_utc": maintenant().isoformat(timespec="seconds"), "sources": ETAT, "qualite": QUALITE}, f,
                   ensure_ascii=False, indent=2)
     # Le lancement n'est en échec que si le prix manque : c'est la seule donnée indispensable.
     return 0 if ETAT.get("prix", {}).get("ok") else 1

@@ -685,6 +685,13 @@ def test_backtest():
     a = [(t["t_entree"], round(t["R"], 9)) for t in jour_c if t["t_sortie"] < limite]
     b = [(t["t_entree"], round(t["R"], 9)) for t in jour_tr if t["t_sortie"] < limite]
     verifier("backtest : aucun regard vers l'avenir", identiques and a == b and n_cmp > 200, f"{n_cmp + len(a)} trades comparés")
+    oc = backtest.lire("onchain.csv")
+    if oc is not None and "mvrv" in oc.columns:
+        brut = dict(zip(oc["date"], oc["mvrv"]))
+        veille = (pd.to_datetime(J["date"]) - pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")
+        paires = [(v, brut.get(d)) for v, d in zip(J["mvrv"], veille) if v == v and brut.get(d) is not None]
+        verifier("backtest : on-chain du jour J lu à la clôture de J+1 (publication retardée)",
+                 len(paires) > 100 and all(proche(a_, b_) for a_, b_ in paires), f"{len(paires)} jours")
     verifier("backtest : biais mécanique borné", J["biais"].dropna().between(-10, 10).all() and J["biais"].notna().sum() > 200)
 
     # Mode papier de bout en bout
@@ -906,7 +913,32 @@ def test_sensibilite_stop():
              any(x.startswith("| X essai |") and x.endswith("| non |") for x in L))
 
 
+def test_qualite():
+    import qualite
+    d = pd.DataFrame({"date": ["2024-01-01", "2024-01-02", "2024-01-02", "2024-01-05", "2024-01-04"],
+                      "ouverture": [10, 10, 10, 10, 10], "haut": [11, 11, 11, 9, 11], "bas": [9, 9, 9, 8, 9],
+                      "cloture": [10, 10, 10, 8.5, 10]})
+    r = qualite.controler("t", d, "1D", True, 0.4, {})
+    verifier("qualité : doublon, désordre, trou et bougie incohérente détectés",
+             r["doublons"] == 1 and r["desordre"] == 1 and r["trous"] == 1 and r["incoherences"] == 1
+             and r["verdict"] == "anomalie", str({k: r[k] for k in ("doublons", "desordre", "trous", "incoherences")}))
+    propre = pd.DataFrame({"date": [f"2024-01-0{i}" for i in range(1, 8)], "valeur": [10, 20, 30, 40, 50, 60, 70]})
+    verifier("qualité : série propre", qualite.controler("p", propre, "1D", False, None, {"valeur": (0, 100)})["verdict"] == "ok")
+    r = qualite.controler("b", propre.assign(valeur=[10, 20, 30, 140, 50, 60, 70]), "1D", False, None, {"valeur": (0, 100)})
+    verifier("qualité : valeur hors bornes", r["hors_bornes"] == {"valeur": 1} and r["verdict"] == "anomalie")
+    vieux = propre.drop(index=1)                                  # trou ancien (le 2), pas dans les 3 derniers jours
+    verifier("qualité : trou ancien seulement à vérifier", qualite.controler("v", vieux, "1D", False, None, {})["verdict"]
+             == "à vérifier")
+    verifier("qualité : fichier absent", qualite.controler("a", None, "1D", False, None, {})["verdict"] == "absente")
+    h = [f"2024-01-01 {i:02d}:00" for i in range(30)[:24]]
+    sp = pd.DataFrame({"date": h, "cloture": [100.0] * 24})
+    pe = pd.DataFrame({"date": h, "cloture": [100.1] * 24})
+    e = qualite.ecart_marches(sp, pe)
+    verifier("qualité : écart perpétuel / comptant", e is not None and proche(e["moyen"], 0.001, 1e-9) and e["heures"] == 24)
+
+
 if __name__ == "__main__":
+    test_qualite()
     test_sensibilite_stop()
     test_largeur_stops()
     test_simulation()

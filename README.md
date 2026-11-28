@@ -22,6 +22,12 @@ GitHub Actions lance les scripts tout seul :
 | `data/etat.json` | État et fraîcheur de chaque source au dernier lancement |
 | Onglet **Issues** | Alertes : plans déclenchés, sorties, anomalies du registre |
 
+## Qualité des données
+`qualite.py` contrôle à chaque relevé chaque fichier enregistré : dates en double ou dans le désordre, trous,
+bougies incohérentes, sauts anormaux, valeurs hors bornes, et l'écart entre le perpétuel Kraken et le comptant
+Coinbase. Rien n'est corrigé ni remplacé : le résultat est dans `data/etat.json` (clé `qualite`) et dans la section
+« Qualité des données » de `data/dernier.md`. À la main : `python qualite.py`.
+
 ## Données collectées
 | Fichier | Source | Nature |
 |---|---|---|
@@ -44,6 +50,10 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
 ## Règles du backtest
 - Règles et paramètres fixés à l'avance, rien n'est optimisé sur le passé.
 - Signal à la clôture d'une bougie, entrée à l'ouverture de la suivante, sorties suivies en 4 heures.
+- Données disponibles seulement : à la clôture de 0 h UTC, on-chain (Coin Metrics) et macro sont pris à la veille,
+  car publiés après minuit (délai mesuré sur l'historique du dépôt, voir `RETARD_JOURS` dans `backtest.py`).
+  Corrigé le 28 nov. 2026 : avant, le backtest lisait la valeur du jour même, ce qui flattait S4 (+0,24 R par trade
+  au lieu de +0,07 R).
 - Stop et objectif dans la même bougie : on compte le stop.
 - Frais et glissement déduits. Financement réel quand il existe, jamais supposé.
 - Trades regroupés par épisodes ; intervalles de confiance par bootstrap de blocs.

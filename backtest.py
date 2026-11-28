@@ -34,6 +34,13 @@ from stats import MIN_EPISODES, MIN_TRADES, episodes, ic_episodes, resume, tirag
 STOP, OBJECTIF, DUREE = 0.04, 0.065, 7      # plan type des règles journalières
 M1, M2, BARRES_MAX = 1.2, 2.4, 30           # configurations 4 h : objectifs à 1,2 R et 2,4 R, 5 jours au plus
 TOUCHE, MARGE_STOP, MARGE_CASSURE = 0.003, 0.005, 0.015
+# Disponibilité des données journalières externes (28 nov. 2026). Une décision prise à la clôture du jour J (0 h UTC
+# le lendemain) ne peut utiliser qu'une donnée déjà publiée à cette heure. Mesuré sur l'historique Git du dépôt (heure
+# de première apparition de chaque ligne, du 16 au 28 nov. 2026) : Coin Metrics publie la valeur du jour J 0,6 à 10 h
+# après sa fin (médiane 6,7 h) ; aucune valeur macro du jour J n'a été vue avant 0 h UTC. Hypothèse prudente : on
+# utilise la valeur de la veille. Sans retard : Fear & Greed (la valeur datée J paraît à 0 h UTC le jour J),
+# financement (cumulé heure par heure, complet à la clôture) et prix.
+RETARD_JOURS = {"mvrv": 1, "plateformes": 1, "dxy": 1, "taux10": 1, "ndx": 1, "vix": 1}
 # Sensibilité à la largeur du stop (28 nov. 2026) : grille fixée à l'avance, lue comme un test de robustesse
 ATR_N = 14
 LARGEURS_ATR = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
@@ -62,6 +69,10 @@ def charger():
     joindre("macro.csv", {"dxy": "dxy", "taux_10ans": "taux10", "nasdaq100": "ndx", "vix": "vix"})
     joindre("onchain.csv", {"mvrv": "mvrv", "btc_sur_plateformes": "plateformes"})
     J["fin_jour"] = (J["fin_kraken"].combine_first(J["fin_deribit"])) / 100.0   # part payée par les longs chaque jour
+    jours_j = pd.to_datetime(J["date"])
+    for col, retard in RETARD_JOURS.items():                                 # disponibilité réelle (voir RETARD_JOURS)
+        s = pd.Series(J[col].to_numpy(float), index=jours_j)
+        J[col] = s.shift(retard, freq="D").reindex(jours_j).to_numpy()
     for c in ("dxy", "taux10", "ndx", "vix"):
         J[c] = J[c].ffill(limit=5)                                           # week-ends et jours fériés
 
@@ -536,6 +547,10 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "(Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. "
              "Aucun financement n'est supposé quand il manque.")
     L.append(f"- Moitiés : avant et après le {t_milieu[:10]}. Coûts dégradés : frais doublés, glissement triplé.")
+    L.append("- Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain "
+             "(Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur "
+             "l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction "
+             "(28 nov. 2026), S4 et L7 ne profitent plus d'une information que l'on n'aurait pas eue.")
     L.append("- Verdicts : « candidat » exige un intervalle entièrement positif, deux moitiés positives, "
              "mieux que la référence et un résultat encore positif avec des coûts dégradés.")
     L.append("")

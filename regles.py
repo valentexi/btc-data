@@ -33,7 +33,8 @@ PEUR_EXTREME = 20
 def jour_vivant(J: pd.DataFrame) -> pd.DataFrame:
     """Chaque donnée prend sa dernière valeur connue (3 jours au plus), comme on le ferait en direct.
 
-    Le backtest, lui, n'utilise que la valeur du jour même : les deux ne diffèrent que sur les derniers jours.
+    Le backtest n'utilise que la valeur disponible à la clôture (on-chain et macro : celle de la veille, voir
+    backtest.RETARD_JOURS) : les deux ne diffèrent que sur les derniers jours.
     """
     K = J.copy()
     for col in ("peur", "mvrv", "plateformes", "fin_jour"):
