@@ -1,7 +1,7 @@
-# Backtest BTC, version 2 (28/11/2026 17:16 UTC)
+# Backtest BTC, version 2 (28/11/2026 17:24 UTC)
 
 ## En bref
-**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 115 règles : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,82).
+**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
 
 - 31 règles ou configurations testées, dont 26 avec assez de trades pour conclure (au moins 30 trades et 10 épisodes).
 - **Aucune configuration n'a d'avantage statistique démontré après frais.**
@@ -87,6 +87,50 @@ Mêmes signaux et mêmes objectifs en R (1,2 R et 2,4 R) ; seul le stop change :
 - Configurations avec un plateau : C-L. Une case ne compte qu'avec au moins 30 trades.
 - 84 cases testées : quelques cases positives par hasard sont attendues. Une case isolée ne prouve rien, et retenir la meilleure largeur serait de l'optimisation sur le passé. Un plateau désigne au mieux un candidat à confirmer en mode papier.
 
+## Résultats par régime de marché
+Régime connu à la clôture du signal : tendance (clôture de la veille au-dessus ou au-dessous de la moyenne 200 jours) et volatilité (ATR de 4 h au-dessus ou au-dessous de sa médiane des 180 jours précédents). Définitions fixées à l'avance. Part du temps passé dans chaque régime : haussier calme 27 % ; haussier agité 29 % ; baissier calme 27 % ; baissier agité 17 %.
+
+Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle à 95 % (tirage par épisodes) entièrement positif. Comparer chaque case à la référence du même régime : en tendance haussière, un long gagne souvent sans aucun signal.
+
+| Règle | haussier calme | haussier agité | baissier calme | baissier agité |
+|---|---|---|---|---|
+| *Référence long (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | +0,00 R (1182) | -0,00 R (1107) | -0,03 R (705) |
+| *Référence short (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | -0,10 R (1182) | -0,02 R (1107) | -0,07 R (705) |
+| L0 Référence : long chaque lundi | -0,07 R (186) | +0,20 R (84) | -0,05 R (173) | -0,04 R (44) |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,14 R (159) |
+| L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,13 R (158) |
+| L3 Long en peur extrême, au-dessus de la moyenne 200 jours | +1,52 R (1) | -0,55 R (17) | aucun trade | -1,00 R (1) |
+| L4 Long après une purge (−10 % en 7 jours) | +0,68 R (3) | -0,17 R (88) | -0,06 R (24) | -0,27 R (99) |
+| L5 Long après une purge, sous la moyenne 200 jours | +1,52 R (1) | -0,47 R (9) | -0,06 R (24) | -0,25 R (97) |
+| L6 Long quand le financement est négatif (3 jours) | +0,32 R (26) | +0,01 R (65) | +0,10 R (67) | -0,07 R (115) |
+| L7 Long quand le biais mécanique est ≥ +5 | +0,03 R (27) | +0,26 R (42) | +0,06 R (7) | +0,89 R (4) |
+| S0 Référence : short chaque lundi | +0,07 R (187) | -0,28 R (84) | -0,04 R (173) | -0,02 R (44) |
+| S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | -1,00 R (1) | aucun trade | -0,02 R (34) | -0,20 R (40) |
+| S2 Short en avidité extrême (Fear & Greed ≥ 80) | +0,58 R (7) | -0,20 R (80) | aucun trade | aucun trade |
+| S3 Short chaque lundi sous la moyenne 200 jours | -1,00 R (1) | -0,16 R (3) | -0,04 R (170) | -0,06 R (43) |
+| S4 Short quand le biais mécanique est ≤ −5 | aucun trade | -0,52 R (5) | +0,38 R (13) | +0,03 R (26) |
+| A-L Long sur rejet d'un support (plus bas de 20 jours) | +0,04 R (21) | -0,22 R (28) | +0,04 R (32) | -0,34 R (33) |
+| A-L+ Long sur rejet d'un support (plus bas de 20 jours), dans le sens de la moyenne 200 jours | +0,04 R (21) | -0,22 R (28) | aucun trade | aucun trade |
+| A-S Short sur rejet d'une résistance (plus haut de 20 jours) | -0,05 R (60) | -0,02 R (80) | -0,25 R (36) | -0,03 R (24) |
+| A-S+ Short sur rejet d'une résistance (plus haut de 20 jours), dans le sens de la moyenne 200 jours | aucun trade | aucun trade | -0,27 R (35) | -0,03 R (24) |
+| B-L-mm50 Long sur rebond sur la moyenne 50 jours | +0,01 R (24) | -0,06 R (35) | -0,09 R (34) | +0,39 R (11) |
+| B-S-mm50 Short sur rejet sous la moyenne 50 jours | -0,01 R (29) | +0,13 R (24) | -0,20 R (35) | -0,13 R (16) |
+| B-L-mm200 Long sur rebond sur la moyenne 200 jours | -0,67 R (8) | -0,07 R (20) | aucun trade | aucun trade |
+| B-S-mm200 Short sur rejet sous la moyenne 200 jours | aucun trade | aucun trade | -0,31 R (20) | -0,22 R (15) |
+| B-L-mm200s Long sur rebond sur la moyenne 200 semaines | +0,71 R (3) | +0,16 R (4) | +0,27 R (13) | -0,16 R (9) |
+| B-S-mm200s Short sur rejet sous la moyenne 200 semaines | +0,52 R (1) | +0,05 R (5) | -0,62 R (8) | -0,74 R (10) |
+| C-S Short sur cassure d'un support en clôture journalière | +0,23 R (7) | -0,51 R (20) | -0,38 R (22) | +0,47 R (17) |
+| C-S+ Short sur cassure d'un support en clôture journalière, dans le sens de la moyenne 200 jours | aucun trade | +0,15 R (5) | -0,38 R (22) | +0,47 R (17) |
+| D-S Short sur rebond raté (retour sous un support cassé) | -0,58 R (9) | +0,19 R (7) | -0,21 R (13) | +0,09 R (16) |
+| D-S+ Short sur rebond raté (retour sous un support cassé), dans le sens de la moyenne 200 jours | aucun trade | aucun trade | -0,21 R (13) | +0,09 R (16) |
+| C-L Long sur cassure d'une résistance en clôture journalière | +0,10 R (38) | +0,09 R (40) | -0,01 R (26) | -0,16 R (12) |
+| C-L+ Long sur cassure d'une résistance en clôture journalière, dans le sens de la moyenne 200 jours | +0,10 R (38) | +0,09 R (40) | -1,00 R (2) | -0,74 R (3) |
+| D-L Long sur retour au-dessus d'une résistance cassée | -0,26 R (26) | -0,23 R (37) | -0,07 R (16) | -0,56 R (11) |
+| D-L+ Long sur retour au-dessus d'une résistance cassée, dans le sens de la moyenne 200 jours | -0,26 R (26) | -0,23 R (37) | aucun trade | aucun trade |
+
+- 0 case(s) ✓ sur 124. Avec autant de cases, quelques-unes sortent par hasard : le test global ci-dessous inclut chaque règle filtrée par régime, et c'est lui qui tranche.
+- Un régime où une règle perd nettement est une condition où il vaut mieux ne pas la suivre.
+
 ## Test global : la meilleure règle bat-elle le hasard des tests multiples ?
 Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3619 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
 
@@ -94,6 +138,8 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 |---|---|---|---|---|---|
 | normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,81) | 151 | +0,16 R | p = 0,750 | p = 0,819 |
 | dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,974 | p = 0,969 |
+| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,81) | 151 | +0,16 R | p = 0,788 | p = 0,975 |
+| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,989 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
 
