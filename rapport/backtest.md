@@ -1,4 +1,4 @@
-# Backtest BTC, version 2 (28/11/2026 17:24 UTC)
+# Backtest BTC, version 2 (28/11/2026 17:31 UTC)
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -142,6 +142,46 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 | dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,989 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
+
+## Classement des stratégies
+Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtest entièrement négatif), dégradée (en papier, au moins 30 trades clos et intervalle entièrement négatif), exploratoire, prometteuse (candidat ou positif mais fragile au backtest, ou plateau de sensibilité au stop), en papier, validée hors échantillon (candidat au backtest et meilleure au test global avec SPA p < 0,05). Seuils fixés à l'avance.
+
+| Stratégie | Verdict du backtest | Plateau | Papier (clos comptés) | Statut |
+|---|---|---|---|---|
+| L0 Référence : long chaque lundi | pas d'avantage démontré |  |  | exploratoire |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | pas d'avantage démontré |  |  | exploratoire |
+| L2 Long en peur extrême, sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| L3 Long en peur extrême, au-dessus de la moyenne 200 jours | échantillon insuffisant |  |  | exploratoire |
+| L4 Long après une purge (−10 % en 7 jours) | négatif |  |  | abandonnée |
+| L5 Long après une purge, sous la moyenne 200 jours | négatif |  |  | abandonnée |
+| L6 Long quand le financement est négatif (3 jours) | pas d'avantage démontré |  |  | exploratoire |
+| L7 Long quand le biais mécanique est ≥ +5 | pas d'avantage démontré |  | aucun clos, 0 ouvert(s) | en papier |
+| S0 Référence : short chaque lundi | pas d'avantage démontré |  |  | exploratoire |
+| S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| S2 Short en avidité extrême (Fear & Greed ≥ 80) | pas d'avantage démontré |  |  | exploratoire |
+| S3 Short chaque lundi sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| S4 Short quand le biais mécanique est ≤ −5 | pas d'avantage démontré |  | 1 clos, +1,52 R, 0 ouvert(s) | en papier |
+| A-L Long sur rejet d'un support (plus bas de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
+| A-L+ Long sur rejet d'un support (plus bas de 20 jours), dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| A-S Short sur rejet d'une résistance (plus haut de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
+| A-S+ Short sur rejet d'une résistance (plus haut de 20 jours), dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| B-L-mm50 Long sur rebond sur la moyenne 50 jours | pas d'avantage démontré |  |  | exploratoire |
+| B-S-mm50 Short sur rejet sous la moyenne 50 jours | pas d'avantage démontré |  |  | exploratoire |
+| B-L-mm200 Long sur rebond sur la moyenne 200 jours | échantillon insuffisant |  |  | exploratoire |
+| B-S-mm200 Short sur rejet sous la moyenne 200 jours | négatif |  |  | abandonnée |
+| B-L-mm200s Long sur rebond sur la moyenne 200 semaines | échantillon insuffisant |  |  | exploratoire |
+| B-S-mm200s Short sur rejet sous la moyenne 200 semaines | échantillon insuffisant |  |  | exploratoire |
+| C-S Short sur cassure d'un support en clôture journalière | pas d'avantage démontré |  |  | exploratoire |
+| C-S+ Short sur cassure d'un support en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| D-S Short sur rebond raté (retour sous un support cassé) | pas d'avantage démontré |  | 3 clos, -0,72 R, 1 ouvert(s) | en papier |
+| D-S+ Short sur rebond raté (retour sous un support cassé), dans le sens de la moyenne 200 jours | échantillon insuffisant |  |  | exploratoire |
+| C-L Long sur cassure d'une résistance en clôture journalière | pas d'avantage démontré | oui | aucun clos, 0 ouvert(s) | en papier |
+| C-L+ Long sur cassure d'une résistance en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+| D-L Long sur retour au-dessus d'une résistance cassée | négatif |  |  | abandonnée |
+| D-L+ Long sur retour au-dessus d'une résistance cassée, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
+
+- abandonnée : 4 ; en papier : 4 ; exploratoire : 23.
+- **Aucune stratégie validée hors échantillon.** Les stratégies « en papier » sont suivies pour accumuler des trades, pas parce qu'elles ont fait leurs preuves.
 
 ## Sensibilité à la liquidité (configurations 4 heures)
 | Sens | Entrées en semaine | Entrées le week-end |

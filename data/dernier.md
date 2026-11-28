@@ -1,4 +1,4 @@
-# Dernier relevé BTC (28/11/2026 17:24 UTC)
+# Dernier relevé BTC (28/11/2026 17:31 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,11 +16,11 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 62 293 € (68 254 $) | -12,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-11-28 à 17:24 UTC) : -0,0032 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : 0,0017 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-11-28 à 17:30 UTC) : -0,0032 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : 0,0015 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-11-27 : 0,0018 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0053 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 177 BTC (relevé du 2026-11-28)
+- Intérêt ouvert sur le contrat Kraken : 2 180 BTC (relevé du 2026-11-28)
 - Volatilité implicite (DVOL) : 51,6 le 2026-11-27
-- Options Deribit, rapport puts/calls : 0,81 en positions ouvertes, 0,91 en volume sur 24 h (relevé du 2026-11-28)
+- Options Deribit, rapport puts/calls : 0,81 en positions ouvertes, 0,90 en volume sur 24 h (relevé du 2026-11-28)
 - Échéance d'options la plus chargée : 2026-12-25, 167 865 BTC en positions ouvertes, « max pain » à 63 886 € (70 000 $)
 - Fear & Greed : 10 le 2026-11-28, 12 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,13 le 2026-11-27
@@ -29,6 +29,7 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 - **Biais mécanique à la clôture du 2026-11-27 : -4 sur 10** (structure du prix -2 · positionnement +1 · blockchain -1 · macro +0 · actifs risqués -2). Cinq familles sur sept, seuils fixes ; sans avantage démontré au backtest.
 - Sept derniers jours : 11-21 -4, 11-22 -3, 11-23 -3, 11-24 -3, 11-25 -3, 11-26 -3, 11-27 -4
 - Règles mécaniques suivies en papier : aucune active (S4 : biais ≤ −5 ; L7 : biais ≥ +5). Quand une règle est active, son plan est inscrit d'office dans `papier/plans_regles.csv` (signaux suivis depuis la clôture du 2026-11-15, une position à la fois par règle).
+- Règle CL (long sur cassure en clôture du plus haut des 20 jours, suivie en papier depuis le 2026-11-28) : pas de signal à cette clôture.
 - **Régime de marché (bougie de 4 h du 2026-11-28 12:00 UTC) : baissier agité** (tendance : clôture de la veille face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».
 
 Supports majeurs (définition de la méthode), clôture du 2026-11-27 à 54 630 € (59 858 $) :

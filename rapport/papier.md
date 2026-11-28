@@ -1,4 +1,4 @@
-# Mode papier (28/11/2026 17:24 UTC)
+# Mode papier (28/11/2026 17:31 UTC)
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-11-28 16:00 UTC.
 
@@ -17,10 +17,13 @@ Bilans à dates fixes : à 30, 60, 100 plans comptés clos, puis tous les 50. Un
 - **Verdict : CRITÈRE NON ATTEINT, rester en mode papier.**
 
 ## Règles mécaniques inscrites d'office (sans jugement)
-S4 : short quand le biais mécanique est ≤ −5. L7 : long quand il est ≥ +5. Plan identique au backtest (stop 4 %, objectif 6,5 %, 7 jours au plus), entrée à 0 h UTC, à l'ouverture qui suit la clôture du signal (même si le robot passe en retard, 24 h au plus), une position à la fois par règle. Elles servent d'étalon : le jugement de Claude n'a d'intérêt que s'il fait mieux qu'elles.
+S4 : short quand le biais mécanique est ≤ −5. L7 : long quand il est ≥ +5. Plan identique au backtest (stop 4 %, objectif 6,5 %, 7 jours au plus), entrée à 0 h UTC, à l'ouverture qui suit la clôture du signal (même si le robot passe en retard, 24 h au plus), une position à la fois par règle. Elles servent d'étalon : le jugement de Claude n'a d'intérêt que s'il fait mieux qu'elles. Depuis le 28 nov. 2026, biais en version 2 (on-chain et macro de la veille).
+
+CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backtest telle quelle, long quand la clôture journalière casse le plus haut des 20 jours précédents ; stop 1,5 % sous le niveau cassé (distance entre 1,5 % et 6 %, sinon pas de trade), moitié à 1,2 R, reste à 2,4 R, 5 jours au plus. Seule configuration avec un plateau de sensibilité au stop, sans avantage démontré au test global : suivie pour accumuler des trades, pas parce qu'elle est validée.
 
 - S4 : 1 clos, 100 % gagnants, +1,52 R par trade, +1,52 R au total (3,81 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
+- CL : aucun plan clos ; ouverts 0.
 - Comparaison, plans clos : Claude (comptés) -0,72 R sur 3 ; règles +1,52 R sur 1. Pour mémoire, long systématique à chaque plan de Claude -0,53 R, short systématique +0,48 R.
 
 ## Largeur des stops face à la volatilité
@@ -46,9 +49,11 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 | Claude · D-S : short sur rebond raté | 3 | -0,72 R | -2,16 R | 1 |
 | Claude · entrées en semaine | 1 | -1,00 R | -1,00 R | 1 |
 | Claude · entrées le week-end | 2 | -0,58 R | -1,16 R | 0 |
+| Claude · régime baissier agité à la création | 3 | -0,72 R | -2,16 R | 1 |
 | Règle S4 | 1 | +1,52 R | +1,52 R | 0 |
 | Règle S4 · entrées en semaine | 1 | +1,52 R | +1,52 R | 0 |
 | Règle L7 | 0 | n.d. | n.d. | 0 |
+| Règle CL | 0 | n.d. | n.d. | 0 |
 
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
