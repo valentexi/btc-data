@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-28T16:51:37+00:00",
+  "execution_utc": "2026-11-28T17:08:24+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-11-28 12:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.05,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1749,
-      "derniere_date": "2026-11-28 15:00",
+      "lignes": 1750,
+      "derniere_date": "2026-11-28 16:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -127,5 +127,227 @@
       "age_jours": 1,
       "fraicheur": "à jour"
     }
+  },
+  "qualite": {
+    "sources": [
+      {
+        "source": "prix",
+        "lignes": 3618,
+        "debut": "2017-01-01",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": [],
+        "exemples_incoherences": []
+      },
+      {
+        "source": "h4",
+        "lignes": 21707,
+        "debut": "2017-01-01 00:00",
+        "fin": "2026-11-28 12:00",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 5,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [
+          "2017-09-15 12:00 (+27%)"
+        ],
+        "hors_bornes": {},
+        "verdict": "à vérifier",
+        "dates_illisibles": 0,
+        "exemples_trous": [
+          "2018-08-10 08:00",
+          "2018-08-10 12:00",
+          "2025-10-25 16:00"
+        ],
+        "exemples_incoherences": []
+      },
+      {
+        "source": "h1_kraken",
+        "lignes": 1750,
+        "debut": "2026-09-16 19:00",
+        "fin": "2026-11-28 16:00",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": [],
+        "exemples_incoherences": []
+      },
+      {
+        "source": "h1_coinbase",
+        "lignes": 1761,
+        "debut": "2026-09-16 08:00",
+        "fin": "2026-11-28 16:00",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": [],
+        "exemples_incoherences": []
+      },
+      {
+        "source": "financement_kraken",
+        "lignes": 381,
+        "debut": "2025-11-12",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": []
+      },
+      {
+        "source": "financement_kraken_h",
+        "lignes": 3209,
+        "debut": "2026-07-18 00:00",
+        "fin": "2026-11-28 17:00",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 1,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "à vérifier",
+        "dates_illisibles": 0,
+        "exemples_trous": [
+          "2026-10-30 03:00"
+        ]
+      },
+      {
+        "source": "financement_deribit",
+        "lignes": 2768,
+        "debut": "2019-05-01",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": []
+      },
+      {
+        "source": "dvol",
+        "lignes": 2075,
+        "debut": "2021-03-24",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": [],
+        "exemples_incoherences": []
+      },
+      {
+        "source": "peur_avidite",
+        "lignes": 3219,
+        "debut": "2018-02-01",
+        "fin": "2026-11-28",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 4,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "à vérifier",
+        "dates_illisibles": 0,
+        "exemples_trous": [
+          "2018-04-15 00:00",
+          "2018-04-16 00:00",
+          "2024-10-26 00:00"
+        ]
+      },
+      {
+        "source": "eurusd",
+        "lignes": 2536,
+        "debut": "2017-01-02",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0
+      },
+      {
+        "source": "macro",
+        "lignes": 2527,
+        "debut": "2017-01-03",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0
+      },
+      {
+        "source": "onchain",
+        "lignes": 3618,
+        "debut": "2017-01-01",
+        "fin": "2026-11-27",
+        "doublons": 0,
+        "desordre": 0,
+        "trous": 0,
+        "trous_recents": 0,
+        "incoherences": 0,
+        "sauts": [],
+        "hors_bornes": {},
+        "verdict": "ok",
+        "dates_illisibles": 0,
+        "exemples_trous": []
+      }
+    ],
+    "ecart_spot_perp": {
+      "heures": 1750,
+      "debut": "2026-09-16 19:00",
+      "fin": "2026-11-28 16:00",
+      "moyen": 0.0001217014085706716,
+      "median_abs": 0.00011734010879238532,
+      "p95_abs": 0.0003835863371456582,
+      "max_abs": 0.00299708243226382
+    },
+    "anomalies": 0,
+    "a_verifier": 3
   }
 }

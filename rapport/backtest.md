@@ -1,12 +1,12 @@
-# Backtest BTC, version 2 (28/11/2026 16:51 UTC)
+# Backtest BTC, version 2 (28/11/2026 17:08 UTC)
 
 ## En bref
 - 31 règles ou configurations testées, dont 26 avec assez de trades pour conclure (au moins 30 trades et 10 épisodes).
 - **Aucune configuration n'a d'avantage statistique démontré après frais.**
 - 4 nettement perdante(s) : L4 Long après une purge (−10 % en 7 jours) ; L5 Long après une purge, sous la moyenne 200 jours ; B-S-mm200 Short sur rejet sous la moyenne 200 jours ; D-L Long sur retour au-dessus d'une résistance cassée.
 - Avec 26 tests, le hasard seul ferait ressortir environ 0,7 faux « positif ». Un résultat isolé ne prouve rien.
-- Hors échantillon (règle choisie chaque année sur le passé, puis suivie) : 56 trades, -0,09 R par trade, intervalle -0,36 R à +0,17 R.
-- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,06, intervalle -0,03 à 0,13).
+- Hors échantillon (règle choisie chaque année sur le passé, puis suivie) : 80 trades, -0,11 R par trade, intervalle -0,29 R à +0,11 R.
+- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,05, intervalle -0,03 à 0,13).
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
@@ -16,6 +16,7 @@
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
 - Avec financement réel : résultat sur les seuls trades dont le financement est connu (Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. Aucun financement n'est supposé quand il manque.
 - Moitiés : avant et après le 2021-12-15. Coûts dégradés : frais doublés, glissement triplé.
+- Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain (Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction (28 nov. 2026), S4 et L7 ne profitent plus d'une information que l'on n'aurait pas eue.
 - Verdicts : « candidat » exige un intervalle entièrement positif, deux moitiés positives, mieux que la référence et un résultat encore positif avec des coûts dégradés.
 
 ## Règles journalières
@@ -30,12 +31,12 @@ Stop 4 %, objectif 6,5 %, 7 jours au plus, sortie unique.
 | L4 Long après une purge (−10 % en 7 jours) | 231 | 65 | 33 % | -0,17 R | -0,32 R à -0,00 R | +0,01 R | -0,16 R sur 135 (contre -0,16 R sans) | -0,16 R | -0,21 R | -0,23 R | négatif |
 | L5 Long après une purge, sous la moyenne 200 jours | 131 | 39 | 31 % | -0,22 R | -0,39 R à -0,02 R | +0,01 R | -0,21 R sur 86 (contre -0,22 R sans) | -0,16 R | -0,30 R | -0,28 R | négatif |
 | L6 Long quand le financement est négatif (3 jours) | 273 | 64 | 43 % | +0,03 R | -0,11 R à +0,18 R | +0,01 R | +0,03 R sur 273 (contre +0,03 R sans) | +0,05 R | +0,01 R | -0,02 R | pas d'avantage démontré |
-| L7 Long quand le biais mécanique est ≥ +5 | 89 | 37 | 52 % | +0,11 R | -0,11 R à +0,29 R | +0,01 R | +0,08 R sur 86 (contre +0,10 R sans) | +0,21 R | +0,08 R | +0,06 R | pas d'avantage démontré |
+| L7 Long quand le biais mécanique est ≥ +5 | 80 | 34 | 56 % | +0,20 R | -0,05 R à +0,42 R | +0,01 R | +0,15 R sur 76 (contre +0,17 R sans) | +0,48 R | +0,10 R | +0,15 R | pas d'avantage démontré |
 | S0 Référence : short chaque lundi | 517 | 104 | 42 % | -0,05 R | -0,15 R à +0,04 R | -0,07 R | -0,04 R sur 395 (contre -0,05 R sans) | -0,08 R | -0,02 R | -0,10 R | pas d'avantage démontré |
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | 75 | 34 | 36 % | -0,13 R | -0,32 R à +0,07 R | -0,07 R | -0,29 R sur 49 (contre -0,29 R sans) | -0,07 R | -0,26 R | -0,19 R | pas d'avantage démontré |
 | S2 Short en avidité extrême (Fear & Greed ≥ 80) | 87 | 16 | 33 % | -0,14 R | -0,37 R à +0,20 R | -0,07 R | -0,10 R sur 87 (contre -0,14 R sans) | -0,17 R | -0,02 R | -0,19 R | pas d'avantage démontré |
 | S3 Short chaque lundi sous la moyenne 200 jours | 217 | 52 | 42 % | -0,05 R | -0,19 R à +0,09 R | -0,07 R | -0,06 R sur 161 (contre -0,07 R sans) | +0,02 R | -0,10 R | -0,10 R | pas d'avantage démontré |
-| S4 Short quand le biais mécanique est ≤ −5 | 49 | 21 | 55 % | +0,24 R | -0,17 R à +0,55 R | -0,07 R | +0,26 R sur 43 (contre +0,26 R sans) | +0,06 R | +0,30 R | +0,20 R | pas d'avantage démontré |
+| S4 Short quand le biais mécanique est ≤ −5 | 44 | 19 | 48 % | +0,07 R | -0,37 R à +0,36 R | -0,07 R | +0,06 R sur 38 (contre +0,06 R sans) | -0,08 R | +0,12 R | +0,03 R | pas d'avantage démontré |
 
 ## Configurations de la méthode, en bougies de 4 heures
 Entrée à l'ouverture de la bougie qui suit le signal. Stop derrière l'extrême des 3 dernières bougies (entre 1,5 % et 6 % ; au-delà, pas de trade). Moitié de la position sortie à 1,2 R, stop ramené à l'entrée, reste à 2,4 R, 5 jours au plus.
@@ -95,11 +96,11 @@ Approximation du biais de la méthode sur cinq familles (structure, positionneme
 
 | Biais | Jours | Épisodes | Variation à 7 jours | Médiane | Hausse | À 14 jours | Écart à la moyenne | Intervalle à 95 % de l'écart |
 |---|---|---|---|---|---|---|---|---|
-| ≤ −5 (baissier) | 109 | 22 | -2,5 % | -1,2 % | 35 % | -6,0 % | -3,3 % | -6,6 % à +0,7 % |
-| −4 à −2 | 674 | 54 | +0,4 % | +0,4 % | 53 % | +0,9 % | -0,4 % | -1,8 % à +0,7 % |
-| −1 à +1 (neutre) | 1208 | 74 | +0,9 % | +0,1 % | 51 % | +2,1 % | +0,1 % | -0,7 % à +0,9 % |
-| +2 à +4 | 965 | 57 | +1,3 % | +0,4 % | 53 % | +2,4 % | +0,5 % | -0,4 % à +1,4 % |
-| ≥ +5 (haussier) | 255 | 32 | +1,2 % | +0,9 % | 56 % | +2,0 % | +0,4 % | -0,9 % à +1,8 % |
+| ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,7 % à +1,2 % |
+| −4 à −2 | 684 | 55 | +0,0 % | -0,1 % | 50 % | +0,4 % | -0,8 % | -2,1 % à +0,2 % |
+| −1 à +1 (neutre) | 1200 | 74 | +1,2 % | +0,5 % | 53 % | +2,4 % | +0,3 % | -0,5 % à +1,2 % |
+| +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,5 % à +1,1 % |
+| ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,0 % |
 
 Si l'intervalle de l'écart contient zéro, la classe ne se distingue pas d'un jour quelconque. Blocs de 30 jours pour le bootstrap.
 
@@ -109,10 +110,10 @@ Si l'intervalle de l'écart contient zéro, la classe ne se distingue pas d'un j
 | 2020 | C-L Long sur cassure d'une résistance en clôture journalière | +0,40 R | 24 | +0,07 R |
 | 2021 | C-L Long sur cassure d'une résistance en clôture journalière | +0,25 R | 14 | -0,37 R |
 | 2022 | C-L Long sur cassure d'une résistance en clôture journalière | +0,15 R | 7 | -0,41 R |
-| 2023 | S4 Short quand le biais mécanique est ≤ −5 | +0,28 R | 4 | -0,24 R |
-| 2024 | S4 Short quand le biais mécanique est ≤ −5 | +0,23 R | 0 | n.d. |
-| 2025 | S4 Short quand le biais mécanique est ≤ −5 | +0,23 R | 1 | +1,52 R |
-| 2026 | S4 Short quand le biais mécanique est ≤ −5 | +0,26 R | 6 | +0,07 R |
+| 2023 | S4 Short quand le biais mécanique est ≤ −5 | +0,12 R | 3 | -0,35 R |
+| 2024 | L7 Long quand le biais mécanique est ≥ +5 | +0,33 R | 14 | -0,05 R |
+| 2025 | L7 Long quand le biais mécanique est ≥ +5 | +0,26 R | 17 | -0,06 R |
+| 2026 | L7 Long quand le biais mécanique est ≥ +5 | +0,19 R | 1 | +0,58 R |
 
 ## Robustesse des règles journalières
 R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nombre de trades entre parenthèses.
