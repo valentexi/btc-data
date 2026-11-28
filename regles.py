@@ -12,7 +12,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from backtest import DUREE, FAMILLES, OBJECTIF, STOP, charger, familles_mecaniques
+from backtest import (BARRES_MAX, DUREE, FAMILLES, M1, M2, MARGE_CASSURE, OBJECTIF, STOP, charger,
+                      familles_mecaniques)
 
 # Règles mécaniques suivies en papier à partir de la clôture du 15 nov. 2026 (première entrée possible le 16).
 DEBUT_REGLES = "2026-11-15"
@@ -21,6 +22,16 @@ REGLES_PAPIER = [
     {"id": "L7", "nom": "Long quand le biais mécanique est ≥ +5", "sens": 1, "seuil": 5},
 ]
 STOP_PCT, OBJ_PCT, DUREE_H = STOP, OBJECTIF, DUREE * 24
+VERSION_BIAIS = "v2"      # v2 depuis le 28 nov. 2026 : on-chain et macro de la veille (v1 : valeur du jour même)
+
+# C-L suivie en papier à partir de la clôture du 28 nov. 2026 (première entrée possible le 29) : la configuration du
+# backtest telle quelle (long sur cassure en clôture journalière du plus haut des 20 jours précédents, stop 1,5 %
+# sous le niveau cassé, distance bornée entre 1,5 % et 6 %, moitié à 1,2 R, reste à 2,4 R, 5 jours au plus).
+# Seule configuration avec un plateau à la sensibilité du stop ; sans avantage démontré (test global p ≈ 0,8).
+# Paramètres figés : on ne retient pas la meilleure largeur de la grille.
+DEBUT_CL = "2026-11-28"
+VERSION_CL = "v1"
+D_MIN_CL, D_MAX_CL = 0.015, 0.06
 
 # Supports majeurs : fenêtres et seuils fixés le 15 nov. 2026, non optimisés.
 FENETRE_BAS = 90          # plus bas des 90 jours précédents (bas journaliers, jusqu'à la veille)
@@ -65,6 +76,30 @@ def biais_du_jour(J: pd.DataFrame | None = None, jours: int = 7) -> dict | None:
         "historique": F.iloc[-jours:][["date", "biais", *FAMILLES]].reset_index(drop=True),
         "table": F,
     }
+
+
+def signal_cassure_resistance(J: pd.DataFrame) -> dict | None:
+    """Signal C-L à la dernière clôture journalière, calculé exactement comme au backtest (configurations_h4).
+
+    Renvoie le niveau cassé, la clôture et le plan (stop, objectifs, en dollars), ou None sans signal. L'entrée
+    réelle est l'ouverture de 0 h UTC ; le plan est calculé sur la clôture, son équivalent sur un marché continu."""
+    if J is None or len(J) < 3:
+        return None
+    c, niv = J["cloture"], J["res20_prec"]
+    k = len(J) - 1
+    if not (c.iat[k] > niv.iat[k] and c.iat[k - 1] <= niv.iat[k - 1]):
+        return None
+    E, L_ = float(c.iat[k]), float(niv.iat[k])
+    stop = L_ * (1 - MARGE_CASSURE)
+    d = (E - stop) / E
+    if d > D_MAX_CL:
+        return {"jour": str(J["date"].iat[k]), "niveau": L_, "cloture": E, "plan": None,
+                "raison": f"stop trop loin ({d:.1%}), pas de trade comme au backtest"}
+    if d < D_MIN_CL:
+        d, stop = D_MIN_CL, E * (1 - D_MIN_CL)
+    return {"jour": str(J["date"].iat[k]), "niveau": L_, "cloture": E, "raison": "",
+            "plan": {"stop": round(stop, 1), "obj1": round(E * (1 + M1 * d), 1), "obj2": round(E * (1 + M2 * d), 1),
+                     "duree_h": BARRES_MAX * 4, "d": d}}
 
 
 def signal(regle: dict, biais: float) -> bool:

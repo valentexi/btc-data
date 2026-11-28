@@ -876,6 +876,14 @@ def lecture_mecanique(p: pd.DataFrame | None, der: pd.DataFrame | None, pa: pd.D
              + f". Quand une règle est active, son plan est inscrit d'office dans `papier/plans_regles.csv` "
                f"(signaux suivis depuis la clôture du {regles.DEBUT_REGLES}, une position à la fois par règle).")
     try:
+        cl = regles.signal_cassure_resistance(J)
+        L.append("- Règle CL (long sur cassure en clôture du plus haut des 20 jours, suivie en papier depuis le "
+                 f"{regles.DEBUT_CL}) : " + ("pas de signal à cette clôture" if cl is None else
+                 (f"**signal** (cassure de {prix(cl['niveau'], fx)}), plan inscrit d'office" if cl["plan"] else
+                  f"cassure de {prix(cl['niveau'], fx)} mais {cl['raison']}")) + ".")
+    except Exception as e:  # noqa: BLE001
+        L.append(f"- Règle CL : indisponible ({e}).")
+    try:
         d_reg, nom_reg = backtest.regime_actuel(donnees[1])
         L.append(f"- **Régime de marché (bougie de 4 h du {d_reg} UTC) : {nom_reg}** (tendance : clôture de la veille "
                  "face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont "

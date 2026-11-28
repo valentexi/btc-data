@@ -658,11 +658,13 @@ def test_backtest():
     verifier("backtest : sections attendues", all(s in texte for s in (
         "## En bref", "Intervalle à 95 %", "Hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
         "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen",
-        "Résultats par régime de marché", "avec filtres de régime")))
+        "Résultats par régime de marché", "avec filtres de régime", "Classement des stratégies")))
     verifier("backtest : verdict global en tête", "N'A DÉMONTRÉ D'AVANTAGE" in texte.split("## Comment lire")[0]
              or "dépasse le hasard des tests multiples" in texte.split("## Comment lire")[0])
     verifier("backtest : pas de 'nan' dans le rapport", re.search(r"\bnan\b", texte.lower()) is None)
-    verifier("backtest : aucun verdict « validé »", "validé" not in texte.replace("n'est pas validé", ""))
+    hors_classement = texte.split("## Classement des stratégies")[0] + texte.split("## Classement des stratégies")[1].split("\n## ", 1)[-1]
+    verifier("backtest : aucun verdict « validé »", "validé" not in hors_classement.replace("n'est pas validé", "")
+             and ("| validée hors échantillon |" not in texte or "dépasse le hasard des tests multiples" in texte))
 
     # Aucun regard vers l'avenir : tronquer l'historique ne change aucun trade déjà dénoué
     J, B = backtest.charger()
@@ -987,7 +989,49 @@ def test_regimes():
     verifier("régime actuel", backtest.regime_actuel(B)[1] == "baissier agité")
 
 
+def test_papier_cl_et_classement():
+    import regles
+    J = pd.DataFrame({"date": ["2024-01-01", "2024-01-02", "2024-01-03"], "cloture": [99.0, 100.0, 104.0],
+                      "res20_prec": [101.0, 101.0, 102.0]})
+    sig = regles.signal_cassure_resistance(J)
+    pl = sig["plan"] if sig else {}
+    verifier("C-L : cassure en clôture du plus haut des 20 jours précédents",
+             sig is not None and proche(pl["stop"], round(102 * 0.985, 1)) and proche(pl["d"], (104 - 100.47) / 104, 1e-3)
+             and pl["obj2"] > pl["obj1"] > 104, str(pl))
+    verifier("C-L : pas de signal si la veille était déjà au-dessus",
+             regles.signal_cassure_resistance(J.assign(cloture=[99.0, 103.0, 104.0])) is None)
+    loin = regles.signal_cassure_resistance(J.assign(cloture=[99.0, 100.0, 120.0]))
+    verifier("C-L : stop à plus de 6 % = pas de trade", loin is not None and loin["plan"] is None)
+    juste = regles.signal_cassure_resistance(J.assign(cloture=[99.0, 100.0, 102.01]))
+    verifier("C-L : distance au stop d'au moins 1,5 %", juste["plan"]["d"] >= 0.015, f"{juste['plan']['d']:.4f}")
+    # Plan C-L à niveaux, rejoué en papier (stop et objectifs en dollars, sortie à 5 jours)
+    B = bougies([(104, 105, 103.5, 104.5), (104.5, 110, 104, 109.5), (109.5, 113, 109, 112.5), (112.5, 112.5, 112.5, 112.5)])
+    plan = {"id": "CL-x", "regle": "CL", "cree_utc": "2024-01-01T00:00", "sens": "long", "declencheur": "immediat",
+            "stop": "100.5", "obj1": "108.2", "obj2": "112.4", "sortie_utc": "2024-01-06T00:00",
+            "expire_utc": "2024-01-01T06:00", "risque_eur": "2.5", "stop_pct": "", "obj_pct": "", "duree_h": ""}
+    r = papier.evaluer(plan, B)
+    verifier("C-L en papier : moitié à 1,2 R puis reste à 2,4 R", r["etat"] == "clos" and r["motif"] == "objectif"
+             and r["R"] > 1.5, f"{r['etat']} {r['motif']} {r['R']}")
+    B["regime"] = np.array([0, 1, 2, 3])
+    verifier("régime à la création : dernière bougie de 4 h close",
+             papier.regime_a(B, pd.Timestamp("2024-01-01T08:30", tz="UTC")) == backtest.REGIMES[1]
+             and papier.regime_a(B, pd.Timestamp("2024-01-01T02:00", tz="UTC")) == "")
+    v = [("D-S Short", "pas d'avantage démontré", {}), ("L4 Long", "négatif", {}), ("C-L Long", "pas d'avantage démontré", {}),
+         ("A-L Long", "positif mais fragile", {}), ("S4 Short", "candidat, à confirmer en papier", {})]
+    pp = {"D-S": {"n": 40, "r": -0.5, "hi": -0.1, "ouverts": 0}, "C-L": {"n": 0, "r": float("nan"), "hi": float("nan"),
+                                                                        "ouverts": 1}}
+    L = "\n".join(backtest.classer(v, ["C-L"], {"R": {"p_spa": 0.5, "nom": "S4 Short"}}, pp))
+    verifier("classement : dégradée, abandonnée, en papier, prometteuse ; jamais validée sans le test global",
+             "| D-S Short | pas d'avantage démontré |  | 40 clos, -0,50 R, 0 ouvert(s) | dégradée |" in L
+             and "| L4 Long | négatif |  |  | abandonnée |" in L and "| C-L Long | pas d'avantage démontré | oui |" in L
+             and "en papier |" in L and "| A-L Long | positif mais fragile |  |  | prometteuse |" in L
+             and "| S4 Short | candidat, à confirmer en papier |  |  | prometteuse |" in L and "Aucune stratégie validée" in L)
+    L = "\n".join(backtest.classer(v, [], {"R": {"p_spa": 0.01, "nom": "S4 Short"}}, {}))
+    verifier("classement : validée seulement si candidat et meilleure au test global", "| validée hors échantillon |" in L)
+
+
 if __name__ == "__main__":
+    test_papier_cl_et_classement()
     test_regimes()
     test_tests_multiples()
     test_qualite()

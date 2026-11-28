@@ -5,7 +5,8 @@ Mode papier : suivi automatique des plans, sans argent réel.
 
 Deux registres de plans, rejoués heure par heure (clôtures jugées sur les bougies de 4 heures) :
 - papier/plans.csv : plans des analyses de Claude ;
-- papier/plans_regles.csv : plans des règles mécaniques S4 et L7, inscrits d'office par ce script.
+- papier/plans_regles.csv : plans des règles mécaniques S4, L7 et CL (depuis le 28 nov. 2026), inscrits d'office
+  par ce script.
 
 Intégrité (version 3, 15 nov. 2026) :
 - papier/registre.csv garde, pour chaque plan et chaque annulation, l'heure où le robot l'a vu pour la première
@@ -18,7 +19,10 @@ Intégrité (version 3, 15 nov. 2026) :
 
 Colonnes de plans.csv (heures en UTC, prix en dollars) :
   id, cree_utc, source, sens (long|short), declencheur, zone_bas, zone_haut, niveau,
-  entree, stop, obj1, obj2, expire_utc, sortie_utc, risque_eur, biais, note, condition_financement
+  entree, stop, obj1, obj2, expire_utc, sortie_utc, risque_eur, biais, note, condition_financement,
+  strategie, version (facultatives, depuis le 28 nov. 2026 : code de la stratégie, par exemple D-S, et sa version)
+Régime de marché à la création (resultats.csv, colonne regime) : calculé par le robot à partir des seules bougies
+closes à l'heure de création (définition du backtest), pour comparer les résultats d'un régime à l'autre.
 
 Déclencheurs :
   immediat         entrée à l'ouverture de la première bougie après la création
@@ -74,9 +78,12 @@ PALIERS = (30, 60, 100)    # bilans à dates fixes (nombre de plans comptés clo
 ECART_MAX = 0.005          # entrée théorique plus de 0,5 % moins bonne que prévu : plan annulé
 REF_STOP, REF_OBJ, REF_BARRES = 0.04, 0.065, 42
 COLONNES = ["id", "cree_utc", "source", "sens", "declencheur", "zone_bas", "zone_haut", "niveau", "entree", "stop",
-            "obj1", "obj2", "expire_utc", "sortie_utc", "risque_eur", "biais", "note", "condition_financement"]
+            "obj1", "obj2", "expire_utc", "sortie_utc", "risque_eur", "biais", "note", "condition_financement",
+            "strategie", "version"]
+# Colonnes ajoutées le 28 nov. 2026 (strategie, version ; stop, obj1, obj2, sortie_utc pour les règles à niveaux) :
+# vides sur les lignes antérieures, elles ne changent pas leur empreinte (voir `empreinte`).
 COLONNES_REGLES = ["id", "regle", "cree_utc", "source", "sens", "declencheur", "stop_pct", "obj_pct", "duree_h",
-                   "expire_utc", "risque_eur", "biais", "note"]
+                   "expire_utc", "risque_eur", "biais", "note", "stop", "obj1", "obj2", "sortie_utc", "version"]
 ENTRES = ("clos", "ouvert")
 
 # Depuis cette heure (UTC), les nouveaux plans sont rejoués sur les bougies du contrat perpétuel Kraken.
@@ -461,7 +468,27 @@ def generer_regles(regles_df: pd.DataFrame, evals: dict, quand: pd.Timestamp) ->
             "declencheur": "immediat", "stop_pct": regles.STOP_PCT, "obj_pct": regles.OBJ_PCT,
             "duree_h": regles.DUREE_H, "expire_utc": (cloture + pd.Timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M"),
             "risque_eur": 2.5, "biais": int(b["biais"]), "note": f"signal de la clôture du {jour}",
+            "version": regles.VERSION_BIAIS,
         })
+    # C-L : long sur cassure d'une résistance en clôture journalière, plan à niveaux (stop et objectifs en dollars)
+    cl = regles.signal_cassure_resistance(donnees[0]) if jour >= regles.DEBUT_CL else None
+    ident = f"CL-{jour}"
+    if cl is not None and cl["plan"] is not None and ident not in set(regles_df["id"]):
+        en_cours = [p for p in regles_df[regles_df["regle"] == "CL"]["id"]
+                    if evals.get(p, {}).get("etat", "") not in ("clos", "expiré sans entrée", "annulé avant entrée")
+                    and not str(evals.get(p, {}).get("etat", "")).startswith("annulé")]
+        if not en_cours:
+            pl = cl["plan"]
+            nouveaux.append({
+                "id": ident, "regle": "CL", "cree_utc": cloture.strftime("%Y-%m-%dT%H:%M"),
+                "source": "règle C-L : long sur cassure d'une résistance en clôture journalière", "sens": "long",
+                "declencheur": "immediat", "stop": pl["stop"], "obj1": pl["obj1"], "obj2": pl["obj2"],
+                "sortie_utc": (cloture + pd.Timedelta(hours=pl["duree_h"])).strftime("%Y-%m-%dT%H:%M"),
+                "expire_utc": (cloture + pd.Timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M"), "risque_eur": 2.5,
+                "biais": int(b["biais"]) if b["biais"] == b["biais"] else "",
+                "note": f"cassure du plus haut des 20 jours ({cl['niveau']:.0f} $) en clôture du {jour} à "
+                        f"{cl['cloture']:.0f} $ ; stop à {pl['d']:.2%}", "version": regles.VERSION_CL,
+            })
     if not nouveaux:
         return regles_df
     out = pd.concat([regles_df, pd.DataFrame(nouveaux).astype(str)], ignore_index=True)
@@ -483,6 +510,16 @@ def choisir_bougies(pl: dict, B1: dict | None, B4: dict, BK: dict | None) -> tup
         if B1 is not None and _np(cree) >= B1["t"][0]:
             return B1, "Coinbase"
     return B4, "Coinbase"
+
+
+# ------------------------------------------------------ régime de marché
+def regime_a(B: dict | None, t: pd.Timestamp | None) -> str:
+    """Régime du backtest (tendance × volatilité) de la dernière bougie de 4 h close à l'heure t."""
+    if B is None or t is None or "regime" not in B:
+        return ""
+    import backtest
+    k = int(np.searchsorted(B["t"], _np(t) - np.timedelta64(4, "h"), side="right")) - 1
+    return backtest.REGIMES[int(B["regime"][k])] if 0 <= k < B["n"] and B["regime"][k] >= 0 else ""
 
 
 # ------------------------------------------------------ largeur des stops
@@ -753,9 +790,11 @@ def main() -> int:
     BK = barres(hk.sort_values("date").reset_index(drop=True), fin, pas_h=1) if hk is not None and len(hk) > 48 else None
     scenarios = _lire(SCENARIOS, COLONNES_SCENARIOS)
     controle = None
+    B_reg = None                                     # bougies du backtest, pour le régime à la création des plans
     try:
         import backtest
         donnees = backtest.charger()
+        B_reg = donnees[1] if donnees is not None else None
         controle = controle_short(donnees[0] if donnees is not None else None, lire("peur_avidite.csv"), fin_h)
     except Exception as e:  # noqa: BLE001 - sans contrôle, les shorts déclenchés sont abandonnés (donnée absente)
         print(f"Contrôle du short : données indisponibles ({e})")
@@ -849,6 +888,12 @@ def main() -> int:
                 else str(pl.get("regle", ""))
             t_e = _t(r["t_entree"]) if r.get("t_entree") else None
             r["week_end"] = "" if t_e is None else ("oui" if t_e.dayofweek >= 5 else "non")   # jour UTC, comme au backtest
+            try:
+                r["regime"] = regime_a(B_reg, _t(pl.get("cree_utc")))
+            except Exception:  # noqa: BLE001 - date de création illisible : régime inconnu, la ligne reste suivie
+                r["regime"] = ""
+            r["strategie"] = str(pl.get("strategie", "") or "") if registre_nom == "claude" else str(pl.get("regle", ""))
+            r["version"] = str(pl.get("version", "") or "")
             r.update({"registre": registre_nom, "compte": compte, "raison": raison, "cree_utc": pl.get("cree_utc", ""),
                       "source": pl.get("source", ""), "note": pl.get("note", ""), "risque_eur": pl.get("risque_eur", ""),
                       "entree_prevue": pl.get("entree", ""), "stop": pl.get("stop", ""), "obj1": pl.get("obj1", ""),
@@ -919,9 +964,15 @@ def main() -> int:
              "(stop 4 %, objectif 6,5 %, 7 jours au plus), entrée à 0 h UTC, à l'ouverture qui suit la clôture du signal (même si le "
              "robot passe en retard, 24 h au plus), "
              "une position à la fois par règle. Elles servent d'étalon : le jugement de Claude n'a d'intérêt que s'il "
-             "fait mieux qu'elles.")
+             "fait mieux qu'elles. Depuis le 28 nov. 2026, biais en version 2 (on-chain et macro de la veille).")
     L.append("")
-    for ident in ("S4", "L7"):
+    L.append("CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backtest telle quelle, long quand "
+             "la clôture journalière casse le plus haut des 20 jours précédents ; stop 1,5 % sous le niveau cassé "
+             "(distance entre 1,5 % et 6 %, sinon pas de trade), moitié à 1,2 R, reste à 2,4 R, 5 jours au plus. "
+             "Seule configuration avec un plateau de sensibilité au stop, sans avantage démontré au test global : "
+             "suivie pour accumuler des trades, pas parce qu'elle est validée.")
+    L.append("")
+    for ident in ("S4", "L7", "CL"):
         L.append(f"- {ident} : {_resume(G[G['id'].str.startswith(ident + '-')])}"
                  f" ; ouverts {int(((G['etat'] == 'ouvert') & G['id'].str.startswith(ident + '-')).sum())}.")
     L.append(f"- Comparaison, plans clos : Claude (comptés) {r_(comptes_clos['R'].mean()) if n else 'n.d.'} sur {n} ; "
@@ -951,7 +1002,9 @@ def main() -> int:
         ligne_groupe(f"Claude · {code + ' : ' if code else ''}{nom}", Cc[Cc["configuration"] == code])
     for we, nom in (("non", "entrées en semaine"), ("oui", "entrées le week-end")):
         ligne_groupe(f"Claude · {nom}", Cc[Cc["week_end"] == we])
-    for ident in ("S4", "L7"):
+    for reg in sorted({x for x in Cc["regime"] if x}):
+        ligne_groupe(f"Claude · régime {reg} à la création", Cc[Cc["regime"] == reg])
+    for ident in ("S4", "L7", "CL"):
         Gi = G[G["id"].str.startswith(ident + "-")]
         ligne_groupe(f"Règle {ident}", Gi)
         for we, nom in (("non", "entrées en semaine"), ("oui", "entrées le week-end")):

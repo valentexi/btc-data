@@ -76,7 +76,7 @@ Deux registres de plans, rejoués heure par heure par `papier.py` (résultat net
 | Fichier | Contenu |
 |---|---|
 | `papier/plans.csv` | Plans des analyses de Claude (format en tête de `papier.py`) |
-| `papier/plans_regles.csv` | Plans des règles mécaniques S4 (short si biais ≤ −5) et L7 (long si biais ≥ +5), inscrits d'office par le robot : l'étalon que le jugement de Claude doit battre |
+| `papier/plans_regles.csv` | Plans des règles mécaniques S4 (short si biais ≤ −5), L7 (long si biais ≥ +5) et, depuis le 28 nov. 2026, CL (configuration C-L du backtest telle quelle : long sur cassure en clôture du plus haut des 20 jours), inscrits d'office par le robot : l'étalon que le jugement de Claude doit battre |
 | `papier/annulations.csv` | Annulations (`id,annule_utc,motif`), jamais rétroactives |
 | `papier/registre.csv` | Heure de première apparition et empreinte de chaque ligne (tenu par le robot ; fusionné ligne à ligne si deux passages se croisent, la vue la plus ancienne fait foi) |
 | `papier/alertes.csv` | Alertes déjà envoyées |
@@ -95,6 +95,12 @@ Largeur des stops (`rapport/papier.md`, depuis le 28 nov. 2026) : pour chaque pl
 initial est rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée), avec la meilleure avance (MFE)
 et le pire recul (MAE) en R. Un stop sous 1 ATR est signalé (⚠ dans le rapport, ligne dans l'alerte de déclenchement).
 Diagnostic seulement : il ne change ni les résultats ni le critère.
+
+Depuis le 28 nov. 2026 : chaque plan porte, dans `papier/resultats.csv`, le régime de marché à sa création (calculé
+par le robot sur les seules bougies closes) ; les plans peuvent indiquer leur `strategie` et leur `version`
+(colonnes facultatives, vides sur les lignes antérieures, ce qui ne change pas leur empreinte). Le rapport de
+backtest classe chaque stratégie (abandonnée, dégradée, exploratoire, prometteuse, en papier, validée hors
+échantillon) avec des seuils écrits dans `backtest.py`.
 
 Critère de passage en réel (`rapport/papier.md`) : bilans à 30, 60 et 100 plans comptés clos, puis tous les 50 ;
 un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entièrement au-dessus de 0 R, avec au moins

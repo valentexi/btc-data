@@ -27,7 +27,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from outils import RAPPORT, lire, lire_h4, nb, pct
+from outils import RACINE, RAPPORT, lire, lire_h4, nb, pct
 from simulation import FRAIS, FRAIS_STRESS, GLISSEMENT, GLISSEMENT_STRESS, barres, plan_structure, simuler
 from stats import (BLOC_MOYEN_J, MIN_EPISODES, MIN_TRADES, N_TIRAGES_SPA, episodes, ic_episodes, resume,
                    serie_journaliere, tests_multiples, tirages_blocs, verdict)
@@ -452,7 +452,8 @@ def ligne(nom, s, ref) -> str:
             f"{r_(s.get('r2', float('nan')))} | {r_(s['r_stress'])} | {verdict(s, ref)} |")
 
 
-def sensibilite_stop(confs: list[dict], B: dict, univers: dict | None = None) -> list[str]:
+def sensibilite_stop(confs: list[dict], B: dict, univers: dict | None = None,
+                     plateaux_out: list | None = None) -> list[str]:
     """Même signal, stop à k fois l'ATR de 4 h (grille LARGEURS_ATR), objectifs en R. Un avantage réel doit tenir sur
     plusieurs largeurs voisines (un plateau), pas sur une seule : on ne choisit pas la meilleure case."""
     L = ["## Sensibilité à la largeur du stop (configurations 4 heures)",
@@ -487,6 +488,8 @@ def sensibilite_stop(confs: list[dict], B: dict, univers: dict | None = None) ->
         plateau = suite >= 3
         if plateau:
             plateaux.append(cf["id"])
+            if plateaux_out is not None:
+                plateaux_out.append(cf["id"])
         L.append(f"| {cf['id']} {cf['nom']} | {actuel} | " + " | ".join(cases) + f" | {'oui' if plateau else 'non'} |")
     L.append("")
     L.append(f"- Configurations avec un plateau : {', '.join(plateaux) if plateaux else 'aucune'}. "
@@ -512,6 +515,81 @@ def test_global(univers: dict[str, list[dict]], B: dict) -> dict:
             r["n_trades"], r["r_trade"] = len(tr), float(np.mean([t[cle] for t in tr]))
         out[cle] = r
     return out
+
+
+# Classement des stratégies (28 nov. 2026). Seuils fixés à l'avance, prudents :
+# - abandonnée : intervalle à 95 % du backtest entièrement négatif ;
+# - dégradée : suivie en papier, au moins 30 trades clos comptés et intervalle à 95 % entièrement négatif ;
+# - validée hors échantillon : « candidat » au backtest ET meilleure au test global avec SPA p < 0,05 ;
+# - en papier : suivie en papier (règle inscrite d'office ou plans de Claude de cette configuration) ;
+# - prometteuse : « candidat » ou « positif mais fragile » au backtest, ou plateau de sensibilité au stop ;
+# - exploratoire : tout le reste (pas d'avantage démontré, ou échantillon insuffisant).
+SUIVIES_PAPIER = {"S4": ("regle", "S4-"), "L7": ("regle", "L7-"), "C-L": ("regle", "CL-"), "D-S": ("claude", "D-S")}
+MIN_PAPIER = 30
+
+
+def resultats_papier() -> dict[str, dict]:
+    """Résultats papier clos et comptés, par code de stratégie suivie (lit papier/resultats.csv s'il existe)."""
+    dossier = os.path.dirname(os.environ.get("BTC_PLANS", os.path.join(RACINE, "papier", "plans.csv")))
+    chemin_ = os.path.join(dossier, "resultats.csv")
+    out = {}
+    if not os.path.exists(chemin_):
+        return out
+    R = pd.read_csv(chemin_, dtype=str).fillna("")
+    for code, (registre, cle) in SUIVIES_PAPIER.items():
+        if registre == "regle":
+            x = R[(R["registre"] == "regle") & R["id"].str.startswith(cle)]
+            clos = x[x["etat"] == "clos"]
+        else:
+            x = R[(R["registre"] == "claude") & (R.get("configuration", "") == cle)]
+            clos = x[(x["etat"] == "clos") & (x["compte"] == "oui")]
+        r = pd.to_numeric(clos["R"], errors="coerce").dropna().to_numpy()
+        d = {"n": len(r), "r": float(r.mean()) if len(r) else float("nan"), "hi": float("nan"),
+             "ouverts": int((x["etat"] == "ouvert").sum())}
+        if len(r) >= 5:
+            d["lo"], d["hi"] = ic_episodes(r, episodes(clos["t_entree"][pd.to_numeric(clos["R"], errors="coerce").notna()]))
+        out[code] = d
+    return out
+
+
+def classer(verdicts: list, plateaux: list[str], tg_tout: dict, papier_: dict[str, dict]) -> list[str]:
+    """Section « Classement des stratégies »."""
+    meilleure = tg_tout.get("R", {}).get("nom", "")
+    p_spa = tg_tout.get("R", {}).get("p_spa", 1.0)
+    L = ["## Classement des stratégies",
+         "Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtest entièrement négatif), dégradée "
+         f"(en papier, au moins {MIN_PAPIER} trades clos et intervalle entièrement négatif), exploratoire, prometteuse "
+         "(candidat ou positif mais fragile au backtest, ou plateau de sensibilité au stop), en papier, validée hors "
+         "échantillon (candidat au backtest et meilleure au test global avec SPA p < 0,05). Seuils fixés à l'avance.",
+         "", "| Stratégie | Verdict du backtest | Plateau | Papier (clos comptés) | Statut |", "|---|---|---|---|---|"]
+    compte = {}
+    for nom, v, s in verdicts:
+        code = nom.split()[0]
+        pp = papier_.get(code) if code in SUIVIES_PAPIER else None
+        plateau = code in plateaux
+        if v == "négatif":
+            statut = "abandonnée"
+        elif pp and pp["n"] >= MIN_PAPIER and pp.get("hi", float("nan")) < 0:
+            statut = "dégradée"
+        elif v.startswith("candidat") and p_spa < 0.05 and meilleure.startswith(code + " "):
+            statut = "validée hors échantillon"
+        elif pp is not None:
+            statut = "en papier"
+        elif v.startswith("candidat") or v == "positif mais fragile" or plateau:
+            statut = "prometteuse"
+        else:
+            statut = "exploratoire"
+        compte[statut] = compte.get(statut, 0) + 1
+        txt_p = "" if pp is None else (f"{pp['n']} clos, {r_(pp['r'])}, {pp['ouverts']} ouvert(s)" if pp["n"]
+                                       else f"aucun clos, {pp['ouverts']} ouvert(s)")
+        L.append(f"| {nom} | {v} | {'oui' if plateau else ''} | {txt_p} | {statut} |")
+    L.append("")
+    L.append("- " + " ; ".join(f"{k} : {v}" for k, v in sorted(compte.items())) + ".")
+    if not compte.get("validée hors échantillon"):
+        L.append("- **Aucune stratégie validée hors échantillon.** Les stratégies « en papier » sont suivies pour "
+                 "accumuler des trades, pas parce qu'elles ont fait leurs preuves.")
+    L.append("")
+    return L
 
 
 def trades_reference_h4(B: dict, sens: int, d: float = 0.03) -> list[dict]:
@@ -636,7 +714,8 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
 
     wf = walk_forward(candidats)
     base = dict(univers)                             # règles et configurations, avant la grille de sensibilité
-    L_sens = sensibilite_stop(confs, B, univers)
+    plateaux: list[str] = []
+    L_sens = sensibilite_stop(confs, B, univers, plateaux)
     tg = test_global(univers, B)
     par_regime = {f"{n} · {REGIMES[k]}": [t for t in tr if regime_trade(t, B) == k]
                   for n, tr in base.items() for k in range(len(REGIMES))}
@@ -728,6 +807,7 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
     L += L_sens
     L += section_regimes(base, B)
     L += section_test_global(tg, tg_tout)
+    L += classer(verdicts, plateaux, tg_tout, resultats_papier())
 
     # Liquidité
     L.append("## Sensibilité à la liquidité (configurations 4 heures)")
