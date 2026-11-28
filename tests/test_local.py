@@ -657,7 +657,8 @@ def test_backtest():
              f"{trades['R_fin'].notna().mean():.2f}")
     verifier("backtest : sections attendues", all(s in texte for s in (
         "## En bref", "Intervalle à 95 %", "Hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
-        "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen")))
+        "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen",
+        "Résultats par régime de marché", "avec filtres de régime")))
     verifier("backtest : verdict global en tête", "N'A DÉMONTRÉ D'AVANTAGE" in texte.split("## Comment lire")[0]
              or "dépasse le hasard des tests multiples" in texte.split("## Comment lire")[0])
     verifier("backtest : pas de 'nan' dans le rapport", re.search(r"\bnan\b", texte.lower()) is None)
@@ -968,7 +969,26 @@ def test_tests_multiples():
     verifier("tests multiples : règle sans trade écartée", stats.tests_multiples(X, n_tirages=50)["regles"] == 39)
 
 
+def test_regimes():
+    n = 1300
+    c = np.r_[np.full(650, 100.0), np.full(650, 100.0)]
+    ecart = np.r_[np.full(1000, 1.0), np.full(300, 3.0)]              # volatilité qui triple sur la fin
+    B = {"o": c, "h": c + ecart, "l": c - ecart, "c": c, "n": n,
+         "sur200": np.r_[np.ones(n - 100, bool), np.zeros(100, bool)],
+         "sous200": np.r_[np.zeros(n - 100, bool), np.ones(100, bool)], "date": np.array(["x"] * n)}
+    B["atr"] = backtest.atr_barres(B)
+    g = backtest.regimes_barres(B)
+    verifier("régimes : inconnus tant que l'historique manque", (g[:backtest.VOL_FENETRE // 2 - 1] == -1).all())
+    verifier("régimes : haussier calme, puis agité quand l'ATR dépasse sa médiane, puis baissier agité",
+             g[600] == 0 and g[1100] == 1 and g[-1] == 3, f"{g[600]} {g[1100]} {g[-1]}")
+    B["regime"] = g
+    verifier("régime d'un trade : celui de la bougie du signal", backtest.regime_trade({"i": 1101}, B) == 1
+             and backtest.regime_trade({"i": 0}, B) == -1)
+    verifier("régime actuel", backtest.regime_actuel(B)[1] == "baissier agité")
+
+
 if __name__ == "__main__":
+    test_regimes()
     test_tests_multiples()
     test_qualite()
     test_sensibilite_stop()

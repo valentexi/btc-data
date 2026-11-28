@@ -875,6 +875,13 @@ def lecture_mecanique(p: pd.DataFrame | None, der: pd.DataFrame | None, pa: pd.D
                 else "aucune active (S4 : biais ≤ −5 ; L7 : biais ≥ +5)")
              + f". Quand une règle est active, son plan est inscrit d'office dans `papier/plans_regles.csv` "
                f"(signaux suivis depuis la clôture du {regles.DEBUT_REGLES}, une position à la fois par règle).")
+    try:
+        d_reg, nom_reg = backtest.regime_actuel(donnees[1])
+        L.append(f"- **Régime de marché (bougie de 4 h du {d_reg} UTC) : {nom_reg}** (tendance : clôture de la veille "
+                 "face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont "
+                 "donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».")
+    except Exception as e:  # noqa: BLE001 - le régime ne doit jamais bloquer le relevé
+        L.append(f"- Régime de marché : indisponible ({e}).")
     L.append("")
     s = regles.supports_majeurs(J)
     L.append(f"Supports majeurs (définition de la méthode), clôture du {s['date']} à {prix(s['cloture'], fx)} :")

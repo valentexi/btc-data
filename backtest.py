@@ -45,6 +45,12 @@ RETARD_JOURS = {"mvrv": 1, "plateformes": 1, "dxy": 1, "taux10": 1, "ndx": 1, "v
 # Sensibilité à la largeur du stop (28 nov. 2026) : grille fixée à l'avance, lue comme un test de robustesse
 ATR_N = 14
 LARGEURS_ATR = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
+# Régimes de marché (28 nov. 2026), définis à l'avance et connus à la clôture de la bougie du signal :
+# tendance = dernière clôture journalière au-dessus ou au-dessous de la moyenne 200 jours (veille) ;
+# volatilité = ATR(14) des bougies de 4 h rapporté au prix, au-dessus (« agité ») ou au-dessous (« calme ») de sa
+# médiane des 180 jours précédents. Pas d'optimisation : seuils naturels (moyenne 200 jours, médiane).
+VOL_FENETRE = 1080                     # 180 jours de bougies de 4 h
+REGIMES = ("haussier calme", "haussier agité", "baissier calme", "baissier agité")
 
 
 # ------------------------------------------------------------------- données
@@ -98,6 +104,7 @@ def charger():
     B["sous200"] = B["j_cloture"] < B["j_mm200"]
     B["week_end"] = pd.to_datetime(H["date"]).dt.dayofweek.to_numpy() >= 5
     B["atr"] = atr_barres(B)
+    B["regime"] = regimes_barres(B)
     ouv = {d[:10]: k for k, d in enumerate(H["date"]) if d.endswith("00:00")}
     lendemain = (pd.to_datetime(J["date"]) + pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")
     J["i_entree"] = [ouv.get(d, -1) for d in lendemain]                       # bougie de 0 h du lendemain
@@ -170,6 +177,31 @@ def atr_barres(B: dict, n: int = ATR_N) -> np.ndarray:
     pc = np.r_[np.nan, c[:-1]]
     tr = np.fmax(h - l, np.fmax(np.abs(h - pc), np.abs(l - pc)))
     return pd.Series(tr).rolling(n).mean().to_numpy()
+
+
+def regimes_barres(B: dict) -> np.ndarray:
+    """Code du régime de chaque bougie (indice dans REGIMES), -1 si inconnu. N'utilise que le passé de la bougie."""
+    rel = B["atr"] / B["c"]
+    med = pd.Series(rel).rolling(VOL_FENETRE, min_periods=VOL_FENETRE // 2).median().to_numpy()
+    agite = rel > med
+    code = np.full(B["n"], -1)
+    connu = (med == med) & (rel == rel)
+    for k, (tendance, vol) in enumerate(((B["sur200"], False), (B["sur200"], True), (B["sous200"], False),
+                                         (B["sous200"], True))):
+        code[connu & tendance & (agite == vol)] = k
+    return code
+
+
+def regime_actuel(B: dict) -> tuple[str, str]:
+    """Régime de la dernière bougie de 4 h close : (date de début de la bougie, nom ou « indéterminé »)."""
+    k = int(B["regime"][-1]) if B["n"] else -1
+    return (str(B["date"][-1]) if B["n"] else ""), (REGIMES[k] if k >= 0 else "indéterminé")
+
+
+def regime_trade(t: dict, B: dict) -> int:
+    """Régime connu à la clôture de la bougie qui précède l'entrée (celle du signal)."""
+    j = int(t["i"]) - 1
+    return int(B["regime"][j]) if 0 <= j < B["n"] and "regime" in B else -1
 
 
 def trades_h4(B, signaux, sens, k_atr: float | None = None) -> list[dict]:
@@ -482,7 +514,62 @@ def test_global(univers: dict[str, list[dict]], B: dict) -> dict:
     return out
 
 
-def section_test_global(tg: dict) -> list[str]:
+def trades_reference_h4(B: dict, sens: int, d: float = 0.03) -> list[dict]:
+    """Entrées régulières sans signal (toutes les 20 heures), plan des configurations 4 h : la référence par régime."""
+    out = []
+    for i in range(1200, B["n"] - BARRES_MAX, 5):
+        E = B["o"][i]
+        t = simuler(B, i, sens, E * (1 - sens * d), E * (1 + sens * M1 * d), E * (1 + sens * M2 * d), i + BARRES_MAX - 1)
+        if t:
+            out.append(t)
+    return out
+
+
+def section_regimes(base: dict[str, list[dict]], B: dict) -> list[str]:
+    """R moyen de chaque règle selon le régime de marché au moment du signal."""
+    codes = B["regime"][B["regime"] >= 0]
+    part = [float(np.mean(codes == k)) if len(codes) else float("nan") for k in range(len(REGIMES))]
+    L = ["## Résultats par régime de marché",
+         "Régime connu à la clôture du signal : tendance (clôture de la veille au-dessus ou au-dessous de la moyenne "
+         "200 jours) et volatilité (ATR de 4 h au-dessus ou au-dessous de sa médiane des 180 jours précédents). "
+         "Définitions fixées à l'avance. Part du temps passé dans chaque régime : "
+         + " ; ".join(f"{REGIMES[k]} {nb(part[k] * 100)} %" for k in range(len(REGIMES))) + ".",
+         "",
+         "Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle à 95 % (tirage par épisodes) "
+         "entièrement positif. Comparer chaque case à la référence du même régime : en tendance haussière, un long "
+         "gagne souvent sans aucun signal.",
+         "",
+         "| Règle | " + " | ".join(REGIMES) + " |",
+         "|---|" + "---|" * len(REGIMES)]
+
+    def case(tr):
+        if not tr:
+            return "aucun trade"
+        r = np.array([t["R"] for t in tr], float)
+        ok = ""
+        if len(r) >= MIN_TRADES:
+            lo, _ = ic_episodes(r, episodes([t["t_entree"] for t in tr]))
+            ok = " ✓" if lo > 0 else ""
+        return f"{r_(float(r.mean()))} ({len(r)}){ok}"
+
+    for sens, lib in ((1, "Référence long"), (-1, "Référence short")):
+        tr = trades_reference_h4(B, sens)
+        L.append(f"| *{lib} (entrées toutes les 20 h, stop 3 %)* | "
+                 + " | ".join(case([t for t in tr if regime_trade(t, B) == k]) for k in range(len(REGIMES))) + " |")
+    n_ok = 0
+    for nom, tr in base.items():
+        cases = [case([t for t in tr if regime_trade(t, B) == k]) for k in range(len(REGIMES))]
+        n_ok += sum(c.endswith("✓") for c in cases)
+        L.append(f"| {nom} | " + " | ".join(cases) + " |")
+    L.append("")
+    L.append(f"- {n_ok} case(s) ✓ sur {len(base) * len(REGIMES)}. Avec autant de cases, quelques-unes sortent par hasard : "
+             "le test global ci-dessous inclut chaque règle filtrée par régime, et c'est lui qui tranche.")
+    L.append("- Un régime où une règle perd nettement est une condition où il vaut mieux ne pas la suivre.")
+    L.append("")
+    return L
+
+
+def section_test_global(tg: dict, tg_tout: dict | None = None) -> list[str]:
     L = ["## Test global : la meilleure règle bat-elle le hasard des tests multiples ?"]
     r, rs = tg.get("R", {}), tg.get("R_stress", {})
     if not r.get("regles"):
@@ -495,7 +582,11 @@ def section_test_global(tg: dict) -> list[str]:
     L.append("")
     L.append("| Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |")
     L.append("|---|---|---|---|---|---|")
-    for lib, x in (("normaux", r), ("dégradés", rs)):
+    lignes = [("normaux", r), ("dégradés", rs)]
+    if tg_tout:
+        lignes += [(f"normaux, avec filtres de régime ({tg_tout['R'].get('regles', 0)} séries)", tg_tout.get("R", {})),
+                   ("dégradés, avec filtres de régime", tg_tout.get("R_stress", {}))]
+    for lib, x in lignes:
         if x.get("regles"):
             L.append(f"| {lib} | {x['nom']} ({nb(x['t_spa'], 2)}) | {x['n_trades']} | {r_(x['r_trade'])} | "
                      f"p = {nb(x['p_rc'], 3)} | p = {nb(x['p_spa'], 3)} |")
@@ -544,8 +635,12 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
         candidats[f"{cf['id']} {cf['nom']}"] = tr
 
     wf = walk_forward(candidats)
+    base = dict(univers)                             # règles et configurations, avant la grille de sensibilité
     L_sens = sensibilite_stop(confs, B, univers)
     tg = test_global(univers, B)
+    par_regime = {f"{n} · {REGIMES[k]}": [t for t in tr if regime_trade(t, B) == k]
+                  for n, tr in base.items() for k in range(len(REGIMES))}
+    tg_tout = test_global({**univers, **par_regime}, B)   # tout ce qui a été regardé : c'est lui qui fait foi
     eb = etude_biais(J)
     testees = [v for v in verdicts if v[1] != "échantillon insuffisant"]
     cand = [v for v in verdicts if v[1].startswith("candidat")]
@@ -556,13 +651,13 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
     L.append(f"# Backtest BTC, version 2 ({dt.datetime.now(dt.timezone.utc).strftime('%d/%m/%Y %H:%M')} UTC)")
     L.append("")
     L.append("## En bref")
-    p_spa = tg.get("R", {}).get("p_spa", 1.0)
+    p_spa = tg_tout.get("R", {}).get("p_spa", 1.0)
     if p_spa >= 0.05:
         L.append("**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** "
-                 f"Test global sur {tg['R'].get('regles', 0)} règles : la meilleure ne bat pas le hasard des tests "
-                 f"multiples (SPA de Hansen, p = {nb(p_spa, 2)}).")
+                 f"Test global sur {tg_tout['R'].get('regles', 0)} règles, filtres de régime compris : la meilleure ne "
+                 f"bat pas le hasard des tests multiples (SPA de Hansen, p = {nb(p_spa, 2)}).")
     else:
-        L.append(f"**La meilleure règle, {tg['R']['nom']}, dépasse le hasard des tests multiples (SPA de Hansen, "
+        L.append(f"**La meilleure règle, {tg_tout['R']['nom']}, dépasse le hasard des tests multiples (SPA de Hansen, "
                  f"p = {nb(p_spa, 3)}).** Candidate à confirmer en mode papier, pas une stratégie validée.")
     L.append("")
     L.append(f"- {len(verdicts)} règles ou configurations testées, dont {len(testees)} avec assez de trades pour conclure "
@@ -631,7 +726,8 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "du mauvais côté.")
     L.append("")
     L += L_sens
-    L += section_test_global(tg)
+    L += section_regimes(base, B)
+    L += section_test_global(tg, tg_tout)
 
     # Liquidité
     L.append("## Sensibilité à la liquidité (configurations 4 heures)")
