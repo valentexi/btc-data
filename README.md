@@ -71,6 +71,11 @@ Règles d'intégrité :
 - pour remplacer un plan : une annulation, puis un nouveau plan.
 - depuis le 20 nov. 2026 à 13 h UTC, au déclenchement d'un short de Claude, le robot refait le test « condition éliminatoire du short » du relevé (prix posé sur un support majeur, financement Kraken négatif, Fear & Greed ≤ 20) ; active ou indéterminée : plan abandonné (alerte). Les règles S4 et L7 n'y sont pas soumises.
 
+Largeur des stops (`rapport/papier.md`, depuis le 28 nov. 2026) : pour chaque plan entré ou en attente, le stop
+initial est rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée), avec la meilleure avance (MFE)
+et le pire recul (MAE) en R. Un stop sous 1 ATR est signalé (⚠ dans le rapport, ligne dans l'alerte de déclenchement).
+Diagnostic seulement : il ne change ni les résultats ni le critère.
+
 Critère de passage en réel (`rapport/papier.md`) : bilans à 30, 60 et 100 plans comptés clos, puis tous les 50 ;
 un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entièrement au-dessus de 0 R, avec au moins
 10 épisodes de marché. Pas de conclusion entre deux bilans.

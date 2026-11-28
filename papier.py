@@ -98,6 +98,11 @@ ISSUES = ("baissier", "neutre", "haussier")
 DELAI_SCENARIO_H = 6       # une prévision ne compte que si elle est enregistrée dans les 6 heures
 MIN_SCENARIOS = 20         # aucune conclusion avant 20 prévisions comptées résolues
 
+# Largeur des stops (diagnostic, 28 nov. 2026) : stop initial rapporté à l'ATR des bougies de 4 heures, et excursions
+# en R pendant le trade. Ne change ni l'évaluation ni le critère : c'est un repère pour écrire les plans.
+ATR_N = 14                 # ATR sur 14 bougies de 4 heures complètes
+STOP_ATR_MIN = 1.0         # repère : un stop plus étroit qu'une bougie de 4 h moyenne est signalé
+
 
 def maintenant() -> pd.Timestamp:
     t = os.environ.get("BTC_MAINTENANT")              # pour les tests
@@ -480,6 +485,107 @@ def choisir_bougies(pl: dict, B1: dict | None, B4: dict, BK: dict | None) -> tup
     return B4, "Coinbase"
 
 
+# ------------------------------------------------------ largeur des stops
+def atr_4h(B: dict) -> pd.Series:
+    """ATR(ATR_N) des bougies de 4 heures, en fraction du prix de clôture.
+
+    Indexé par l'heure où se termine la dernière bougie de 4 h prise en compte : la valeur lue à l'heure t n'utilise
+    que des bougies closes à t. Des bougies d'une heure sont regroupées en bougies de 4 h complètes."""
+    pas = int(B.get("pas_h", 4))
+    df = pd.DataFrame({"o": B["o"], "h": B["h"], "l": B["l"], "c": B["c"]}, index=pd.DatetimeIndex(B["t"]))
+    if pas < 4:
+        g = df.resample("4h").agg({"o": "first", "h": "max", "l": "min", "c": "last"})
+        g = g[df["c"].resample("4h").count() >= 4 // pas]
+        duree = pd.Timedelta(hours=4)
+    else:
+        g, duree = df, pd.Timedelta(hours=pas)
+    g = g.dropna()
+    pc = g["c"].shift()
+    tr = pd.concat([g["h"] - g["l"], (g["h"] - pc).abs(), (g["l"] - pc).abs()], axis=1).max(axis=1)
+    a = (tr.rolling(ATR_N).mean() / g["c"]).dropna()
+    a.index = a.index + duree
+    return a
+
+
+def diagnostic_stop(r: dict, pl: dict, B: dict, atr: pd.Series | None, quand: pd.Timestamp) -> dict:
+    """Largeur du stop initial (fraction de l'entrée), ATR de 4 h juste avant l'entrée, leur rapport, et pour un plan
+    entré les excursions favorable (MFE) et défavorable (MAE) en R. Plan en attente : entrée prévue et ATR actuel."""
+    vide = {"stop_pct": np.nan, "atr4h_pct": np.nan, "stop_atr": np.nan, "mfe_R": np.nan, "mae_R": np.nan}
+    etat = str(r.get("etat", ""))
+    entre = etat in ENTRES
+    if not (entre or etat.startswith("en attente") or etat.startswith("déclenché")):
+        return vide
+    sens = 1 if str(r.get("sens", "")).strip().lower() == "long" else -1
+    E = _f(r.get("prix_entree")) if entre else None
+    E = E if E is not None else _f(pl.get("entree"))
+    stop = _f(r.get("stop_calcule"))
+    stop = stop if stop is not None else _f(pl.get("stop"))
+    if E is None or stop is None or not sens * (E - stop) > 0:
+        return vide
+    d = sens * (E - stop) / E
+    out = dict(vide, stop_pct=d)
+    t_ref = _t(r.get("t_entree")) if entre else quand
+    if atr is not None and t_ref is not None and len(atr):
+        avant = atr[atr.index <= t_ref.tz_convert(None)]
+        if len(avant):
+            out["atr4h_pct"] = float(avant.iloc[-1])
+            out["stop_atr"] = d / out["atr4h_pct"]
+    if entre:
+        t0, t1 = _np(_t(r["t_entree"])), _t(r.get("t_sortie"))
+        k = (B["t"] >= t0) & (B["t"] <= (_np(t1) if t1 is not None else B["t"][-1]))
+        if k.any():
+            fav = (B["h"][k].max() - E) if sens == 1 else (E - B["l"][k].min())
+            adv = (E - B["l"][k].min()) if sens == 1 else (B["h"][k].max() - E)
+            out["mfe_R"], out["mae_R"] = max(fav, 0.0) / (E * d), max(adv, 0.0) / (E * d)
+    return out
+
+
+def section_stops(C: pd.DataFrame, G: pd.DataFrame) -> list[str]:
+    """Section du rapport : largeur des stops face à la volatilité."""
+    def x_(v, d=2):
+        return "n.d." if v != v else f"{v:.{d}f}".replace(".", ",")
+
+    def p_(v):
+        return "n.d." if v != v else f"{v * 100:.2f}".replace(".", ",") + " %"
+
+    L = ["## Largeur des stops face à la volatilité",
+         f"Stop initial rapporté à l'ATR des bougies de 4 heures ({ATR_N} bougies closes avant l'entrée) : à 1, le stop "
+         "est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure "
+         "avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici "
+         f"ne change les résultats ni le critère. Repère : stop d'au moins {x_(STOP_ATR_MIN, 1)} ATR.", ""]
+    E = pd.concat([C.assign(groupe="Claude"), G.assign(groupe="règle")])
+    E = E[E["etat"].isin(ENTRES) & E["stop_atr"].notna()]
+    if len(E):
+        etroits = E[E["stop_atr"] < STOP_ATR_MIN]
+        clos = E[E["etat"] == "clos"]
+        ce, cl = clos[clos["stop_atr"] < STOP_ATR_MIN], clos[clos["stop_atr"] >= STOP_ATR_MIN]
+        L.append(f"- Plans entrés : {len(E)}, dont {len(etroits)} avec un stop sous {x_(STOP_ATR_MIN, 1)} ATR. "
+                 f"Plans clos : stop étroit {r_(ce['R'].astype(float).mean()) if len(ce) else 'n.d.'} sur {len(ce)}, "
+                 f"stop large {r_(cl['R'].astype(float).mean()) if len(cl) else 'n.d.'} sur {len(cl)}. "
+                 "Trop peu de plans pour conclure : à relire au premier bilan.")
+        L.append("")
+        L.append("| Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        for x in E.sort_values("t_entree", ascending=False).to_dict("records"):
+            marque = " ⚠" if x["stop_atr"] < STOP_ATR_MIN else ""
+            L.append(f"| {x['id']} | {x['groupe']} | {x['sens']} | {x['etat']} | {x['motif'] or ''} | "
+                     f"{r_(float(x['R']))} | {p_(x['stop_pct'])} | {p_(x['atr4h_pct'])} | {x_(x['stop_atr'])}{marque} | "
+                     f"{x_(x['mfe_R'])} R | {x_(x['mae_R'])} R |")
+    else:
+        L.append("- Aucun plan entré avec un ATR connu.")
+    A = C[C["etat"].astype(str).str.startswith(("en attente", "déclenché")) & C["stop_atr"].notna()]
+    if len(A):
+        L.append("")
+        L.append("Plans en attente (entrée prévue, ATR actuel) :")
+        for x in A.to_dict("records"):
+            alerte = (f" : **plus étroit que le repère de {x_(STOP_ATR_MIN, 1)} ATR**"
+                      if x["stop_atr"] < STOP_ATR_MIN else "")
+            L.append(f"- {x['id']} ({x['sens']}) : stop {p_(x['stop_pct'])}, ATR 4 h {p_(x['atr4h_pct'])}, "
+                     f"soit {x_(x['stop_atr'])} ATR{alerte}.")
+    L.append("")
+    return L
+
+
 def configuration(ident: str, note: str, table: dict[str, str]) -> str:
     """Code de la configuration du backtest (A-L, C-S, D-S...) : fichier configurations.csv, sinon lu dans la note."""
     if table.get(ident):
@@ -659,6 +765,17 @@ def main() -> int:
     def bougies_pour(pl):
         return choisir_bougies(pl, B1, B4, BK)[0]
 
+    atrs: dict[int, pd.Series | None] = {}
+
+    def atr_de(Bp):                                  # ATR de 4 h, calculé une fois par jeu de bougies
+        if id(Bp) not in atrs:
+            try:
+                atrs[id(Bp)] = atr_4h(Bp)
+            except Exception as e:  # noqa: BLE001 - le diagnostic ne doit jamais bloquer le suivi
+                print(f"ATR de 4 h : échec ({e})")
+                atrs[id(Bp)] = None
+        return atrs[id(Bp)]
+
     B = B1 if B1 is not None else B4
     fx = float(p["eurusd"].dropna().iloc[-1]) if p is not None and "eurusd" in p.columns else float("nan")
 
@@ -706,6 +823,14 @@ def main() -> int:
                 r["ref_long"], r["ref_short"] = reference(pl, Bp, 1), reference(pl, Bp, -1)
             else:
                 r["ref_long"], r["ref_short"] = np.nan, np.nan
+            diag = {"stop_pct": np.nan, "atr4h_pct": np.nan, "stop_atr": np.nan, "mfe_R": np.nan, "mae_R": np.nan}
+            if not str(r["etat"]).startswith("ligne illisible"):
+                try:
+                    Bp = bougies_pour(pl)
+                    diag = diagnostic_stop(r, pl, Bp, atr_de(Bp), quand)
+                except Exception as e:  # noqa: BLE001 - le diagnostic ne doit jamais bloquer le suivi
+                    print(f"Largeur du stop de {pl.get('id', '?')} : échec ({e})")
+            r.update(diag)
             v = vue(pl["id"])
             r["enregistre_utc"] = "" if v is None else v.strftime("%Y-%m-%d %H:%M")
             compte, raison = "", ""
@@ -805,6 +930,7 @@ def main() -> int:
              f"{r_(C['ref_long'].mean()) if C['ref_long'].notna().any() else 'n.d.'}, short systématique "
              f"{r_(C['ref_short'].mean()) if C['ref_short'].notna().any() else 'n.d.'}.")
     L.append("")
+    L.extend(section_stops(C, G))
     L.append("## Par configuration et par jour d'entrée")
     L.append("Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premier bilan (30 plans) : "
              "avec quelques plans par ligne, ces moyennes ne veulent rien dire.")

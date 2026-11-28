@@ -859,7 +859,37 @@ def test_controle_short():
                  reg["P9"]["premiere_vue_utc"] == "2026-11-18T14:52:02Z" and not anom, str(reg["P9"]))
 
 
+def test_largeur_stops():
+    B = bougies([(100, 101, 99, 100)] * 20)                     # écart haut-bas constant de 2 : ATR = 2 %
+    a = papier.atr_4h(B)
+    verifier("ATR de 4 h : 2 % d'un prix de 100", proche(float(a.iloc[-1]), 0.02), f"{a.iloc[-1]:.4f}")
+    debut = pd.Timestamp("2024-01-01 00:00")
+    verifier("ATR de 4 h : première valeur après 14 bougies closes",
+             a.index[0] == debut + pd.Timedelta(hours=4 * papier.ATR_N), str(a.index[0]))
+    h1 = pd.DataFrame({"ouverture": 100.0, "haut": 101.0, "bas": 99.0, "cloture": 100.0,
+                       "date": [(debut + pd.Timedelta(hours=i)).strftime("%Y-%m-%d %H:%M") for i in range(81)]})
+    a1 = papier.atr_4h(sim.barres(h1, None, pas_h=1))           # 81 h : la dernière bougie de 4 h est incomplète
+    verifier("ATR depuis des bougies d'une heure, bougies de 4 h complètes seulement",
+             proche(float(a1.iloc[-1]), 0.02) and a1.index[-1] == debut + pd.Timedelta(hours=80), str(a1.index[-1]))
+    quand = pd.Timestamp("2024-01-05 00:00", tz="UTC")
+    r = {"etat": "clos", "sens": "short", "prix_entree": 100.0, "t_entree": "2024-01-03 16:00",
+         "t_sortie": "2024-01-04 00:00", "stop_calcule": np.nan}
+    d = papier.diagnostic_stop(r, {"stop": "101", "entree": "100"}, B, a, quand)
+    verifier("stop de 1 % pour un ATR de 2 % : 0,5 ATR", proche(d["stop_pct"], 0.01) and proche(d["stop_atr"], 0.5),
+             f"{d['stop_atr']:.3f}")
+    verifier("MFE et MAE en R", proche(d["mfe_R"], 1.0) and proche(d["mae_R"], 1.0), f"{d['mfe_R']} {d['mae_R']}")
+    d = papier.diagnostic_stop({**r, "etat": "en attente du déclencheur", "prix_entree": np.nan},
+                               {"stop": "104", "entree": "100"}, B, a, quand)
+    verifier("plan en attente : entrée prévue et ATR actuel, pas d'excursion",
+             proche(d["stop_atr"], 2.0) and d["mfe_R"] != d["mfe_R"], f"{d['stop_atr']}")
+    d = papier.diagnostic_stop({**r, "etat": "expiré sans entrée"}, {"stop": "101"}, B, a, quand)
+    verifier("plan expiré : pas de diagnostic", d["stop_atr"] != d["stop_atr"])
+    d = papier.diagnostic_stop({**r, "sens": "long"}, {"stop": "101"}, B, a, quand)
+    verifier("stop du mauvais côté : pas de diagnostic", d["stop_atr"] != d["stop_atr"])
+
+
 if __name__ == "__main__":
+    test_largeur_stops()
     test_simulation()
     test_stats()
     test_papier()

@@ -22,7 +22,7 @@ import pandas as pd
 import requests
 
 from outils import eur, lire, nb, prix
-from papier import DOSSIER, RESULTATS, _f, _t, maintenant
+from papier import DOSSIER, RESULTATS, STOP_ATR_MIN, _f, _t, maintenant
 
 ALERTES = os.path.join(DOSSIER, "alertes.csv")
 ANOMALIES = os.path.join(DOSSIER, "anomalies.csv")
@@ -108,6 +108,10 @@ def corps_entree(x: dict, fx: float, dernier_prix: float | None, quand: pd.Times
         L.append(f"- Stop : {prix(stop, fx)} ; objectifs : {objectifs}")
         L.append(f"- Risque {eur(_f(x.get('risque_eur')) or 2.5, 2)} : taille ≈ {eur(taille)}, soit "
                  f"{nb(qte, 4)} BTC ; levier x2, marge ≈ {eur(taille / 2)}, **marge isolée**")
+    ratio = _f(x.get("stop_atr"))
+    if ratio is not None:
+        L.append(f"- Largeur du stop : {nb(ratio, 2)} × la bougie de 4 h moyenne (ATR 14)"
+                 + (" : **plus étroit qu'un mouvement ordinaire**" if ratio < STOP_ATR_MIN else ""))
     if x.get("detail"):
         L.append(f"- {x['detail']}")
     L += ["", "**Mode papier** : le critère de passage en réel n'est pas atteint. Si tu décides quand même de suivre "
