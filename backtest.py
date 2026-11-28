@@ -34,6 +34,9 @@ from stats import MIN_EPISODES, MIN_TRADES, episodes, ic_episodes, resume, tirag
 STOP, OBJECTIF, DUREE = 0.04, 0.065, 7      # plan type des règles journalières
 M1, M2, BARRES_MAX = 1.2, 2.4, 30           # configurations 4 h : objectifs à 1,2 R et 2,4 R, 5 jours au plus
 TOUCHE, MARGE_STOP, MARGE_CASSURE = 0.003, 0.005, 0.015
+# Sensibilité à la largeur du stop (28 nov. 2026) : grille fixée à l'avance, lue comme un test de robustesse
+ATR_N = 14
+LARGEURS_ATR = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
 
 
 # ------------------------------------------------------------------- données
@@ -82,6 +85,7 @@ def charger():
     B["sur200"] = B["j_cloture"] > B["j_mm200"]
     B["sous200"] = B["j_cloture"] < B["j_mm200"]
     B["week_end"] = pd.to_datetime(H["date"]).dt.dayofweek.to_numpy() >= 5
+    B["atr"] = atr_barres(B)
     ouv = {d[:10]: k for k, d in enumerate(H["date"]) if d.endswith("00:00")}
     lendemain = (pd.to_datetime(J["date"]) + pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")
     J["i_entree"] = [ouv.get(d, -1) for d in lendemain]                       # bougie de 0 h du lendemain
@@ -148,24 +152,44 @@ def trades_jour(J, B, masque, sens, stop=STOP, obj=OBJECTIF, jours=DUREE) -> lis
     return out
 
 
-def trades_h4(B, signaux, sens) -> list[dict]:
-    """Configuration 4 h : (bougie du signal, stop de structure) -> entrée à l'ouverture suivante."""
+def atr_barres(B: dict, n: int = ATR_N) -> np.ndarray:
+    """ATR(n) en prix, calculé sur les bougies jusqu'à la bougie k incluse (connu à sa clôture)."""
+    h, l, c = B["h"], B["l"], B["c"]
+    pc = np.r_[np.nan, c[:-1]]
+    tr = np.fmax(h - l, np.fmax(np.abs(h - pc), np.abs(l - pc)))
+    return pd.Series(tr).rolling(n).mean().to_numpy()
+
+
+def trades_h4(B, signaux, sens, k_atr: float | None = None) -> list[dict]:
+    """Configuration 4 h : (bougie du signal, stop de structure) -> entrée à l'ouverture suivante.
+
+    k_atr : à la place du stop de structure, stop à k_atr fois l'ATR de 4 h connu à la clôture du signal (sans
+    bornes), objectifs toujours en R. Sert au test de sensibilité ; ne change pas les configurations."""
     out, libre = [], -1
+    atr = B.get("atr")
     for j, stop in sorted(signaux):
         i = j + 1
         if i >= B["n"] or i <= libre or stop != stop:
             continue
         E = B["o"][i]
-        ps = plan_structure(E, sens, stop)
-        if ps is None:
-            continue
-        stop, d = ps
+        a = atr[j] if atr is not None else np.nan
+        if k_atr is None:
+            ps = plan_structure(E, sens, stop)
+            if ps is None:
+                continue
+            stop, d = ps
+        else:
+            if not a > 0:
+                continue
+            d = k_atr * a / E
+            stop = E * (1 - sens * d)
         i_max = i + BARRES_MAX - 1
         t = simuler(B, i, sens, stop, E * (1 + sens * M1 * d), E * (1 + sens * M2 * d), i_max)
         if t is None or _inacheve(t, B, i_max):
             continue
         t["aligne"] = bool(B["sur200"][i] if sens == 1 else B["sous200"][i])
         t["week_end"] = bool(B["week_end"][i])
+        t["k_atr"] = d * E / a if a > 0 else np.nan
         out.append(t)
         libre = t["j"]
     return out
@@ -228,7 +252,7 @@ def configurations_h4(J, B) -> list[dict]:
 
     def ajouter(ident, nom, sens, masque, stops):
         sig = [(int(j), float(stops[j])) for j in np.flatnonzero(masque)]
-        out.append({"id": ident, "nom": nom, "sens": sens, "trades": trades_h4(B, sig, sens)})
+        out.append({"id": ident, "nom": nom, "sens": sens, "trades": trades_h4(B, sig, sens), "signaux": sig})
 
     ajouter("A-L", "Long sur rejet d'un support (plus bas de 20 jours)", 1,
             (l <= sup * (1 + TOUCHE)) & (c > sup) & haussiere & (c_prec > sup), bas3)
@@ -253,7 +277,7 @@ def configurations_h4(J, B) -> list[dict]:
         sig = [(i - 1, L_ * (1 - sens * MARGE_CASSURE)) for i, L_ in evts]
         nom = ("Short sur cassure d'un support en clôture journalière" if sens == -1
                else "Long sur cassure d'une résistance en clôture journalière")
-        out.append({"id": f"C-{ident}", "nom": nom, "sens": sens, "trades": trades_h4(B, sig, sens)})
+        out.append({"id": f"C-{ident}", "nom": nom, "sens": sens, "trades": trades_h4(B, sig, sens), "signaux": sig})
         retests = []
         for i, L_ in evts:
             for k in range(i, min(i + 42, B["n"])):
@@ -265,7 +289,8 @@ def configurations_h4(J, B) -> list[dict]:
                     break
         nom = ("Short sur rebond raté (retour sous un support cassé)" if sens == -1
                else "Long sur retour au-dessus d'une résistance cassée")
-        out.append({"id": f"D-{ident}", "nom": nom, "sens": sens, "trades": trades_h4(B, retests, sens)})
+        out.append({"id": f"D-{ident}", "nom": nom, "sens": sens, "trades": trades_h4(B, retests, sens),
+                    "signaux": retests})
     return out
 
 
@@ -383,6 +408,50 @@ def ligne(nom, s, ref) -> str:
             f"{r_(s.get('r2', float('nan')))} | {r_(s['r_stress'])} | {verdict(s, ref)} |")
 
 
+def sensibilite_stop(confs: list[dict], B: dict) -> list[str]:
+    """Même signal, stop à k fois l'ATR de 4 h (grille LARGEURS_ATR), objectifs en R. Un avantage réel doit tenir sur
+    plusieurs largeurs voisines (un plateau), pas sur une seule : on ne choisit pas la meilleure case."""
+    L = ["## Sensibilité à la largeur du stop (configurations 4 heures)",
+         f"Mêmes signaux et mêmes objectifs en R ({nb(M1, 1)} R et {nb(M2, 1)} R) ; seul le stop change : k fois l'ATR des "
+         f"bougies de 4 heures ({ATR_N} bougies) connu à la clôture du signal, sans bornes. « Actuel » : stop de "
+         "structure, avec sa largeur médiane en ATR. Chaque case : R moyen (trades) ; en dessous, avec coûts dégradés. "
+         "Plateau : au moins 3 largeurs voisines encore positives avec coûts dégradés.",
+         "",
+         "| Configuration | Actuel | " + " | ".join(f"{nb(k, 2)} ATR" for k in LARGEURS_ATR) + " | Plateau |",
+         "|---|---|" + "---|" * len(LARGEURS_ATR) + "---|"]
+
+    def case(tr):
+        if not tr:
+            return "aucun trade"
+        return (f"{r_(np.mean([t['R'] for t in tr]))} ({len(tr)})<br>"
+                f"{r_(np.mean([t['R_stress'] for t in tr]))}")
+
+    plateaux, n_cases = [], 0
+    for cf in confs:
+        base = cf["trades"]
+        ks = [t["k_atr"] for t in base if t.get("k_atr") == t.get("k_atr")]
+        actuel = case(base) + (f"<br>médiane {nb(float(np.median(ks)), 2)} ATR" if ks else "")
+        cases, positifs = [], []
+        for k in LARGEURS_ATR:
+            tr = trades_h4(B, cf.get("signaux", []), cf["sens"], k_atr=k)
+            cases.append(case(tr))
+            positifs.append(len(tr) >= MIN_TRADES and np.mean([t["R_stress"] for t in tr]) > 0)
+            n_cases += 1
+        suite = max((len(x) for x in "".join("1" if p else "0" for p in positifs).split("0")), default=0)
+        plateau = suite >= 3
+        if plateau:
+            plateaux.append(cf["id"])
+        L.append(f"| {cf['id']} {cf['nom']} | {actuel} | " + " | ".join(cases) + f" | {'oui' if plateau else 'non'} |")
+    L.append("")
+    L.append(f"- Configurations avec un plateau : {', '.join(plateaux) if plateaux else 'aucune'}. "
+             f"Une case ne compte qu'avec au moins {MIN_TRADES} trades.")
+    L.append(f"- {n_cases} cases testées : quelques cases positives par hasard sont attendues. Une case isolée ne prouve "
+             "rien, et retenir la meilleure largeur serait de l'optimisation sur le passé. Un plateau désigne au mieux "
+             "un candidat à confirmer en mode papier.")
+    L.append("")
+    return L
+
+
 def rapport(J, B) -> tuple[str, pd.DataFrame]:
     t_milieu = B["date"][B["n"] // 2]
     tous, lignes_j, lignes_h, verdicts, candidats = [], [], [], [], {}
@@ -487,6 +556,7 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "niveau ; « rebond raté » = dans les 7 jours après une cassure, retour au contact du niveau puis clôture "
              "du mauvais côté.")
     L.append("")
+    L += sensibilite_stop(confs, B)
 
     # Liquidité
     L.append("## Sensibilité à la liquidité (configurations 4 heures)")

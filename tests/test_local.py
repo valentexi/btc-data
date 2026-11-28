@@ -888,7 +888,26 @@ def test_largeur_stops():
     verifier("stop du mauvais côté : pas de diagnostic", d["stop_atr"] != d["stop_atr"])
 
 
+def test_sensibilite_stop():
+    B = bougies([(100, 101, 99, 100)] * 20 + [(100, 100.5, 92, 93), (93, 93, 93, 93), (93, 93, 93, 93)])
+    a = backtest.atr_barres(B)
+    verifier("ATR des barres : connu à la clôture, 2 points", proche(a[19], 2.0) and a[12] != a[12], f"{a[19]}")
+    B["atr"] = a
+    B["sur200"] = B["sous200"] = B["week_end"] = np.zeros(B["n"], bool)
+    t = backtest.trades_h4(B, [(19, 103.0)], -1, k_atr=1.0)        # short, stop à 1 ATR = 2 % au-dessus de 100
+    verifier("stop en ATR : distance k x ATR / entrée", len(t) == 1 and proche(t[0]["d"], 0.02)
+             and proche(t[0]["k_atr"], 1.0), f"{t[0]['d'] if t else None}")
+    s = backtest.trades_h4(B, [(19, 103.0)], -1)                    # stop de structure : 3 %
+    verifier("stop de structure inchangé, largeur en ATR notée", len(s) == 1 and proche(s[0]["d"], 0.03)
+             and proche(s[0]["k_atr"], 1.5), f"{s[0]['d'] if s else None}")
+    verifier("pas d'ATR connu : pas de trade en mode ATR", backtest.trades_h4(B, [(5, 103.0)], -1, k_atr=1.0) == [])
+    L = backtest.sensibilite_stop([{"id": "X", "nom": "essai", "sens": -1, "trades": s, "signaux": [(19, 103.0)]}], B)
+    verifier("section sensibilité : une ligne par configuration, sans plateau sur 1 trade",
+             any(x.startswith("| X essai |") and x.endswith("| non |") for x in L))
+
+
 if __name__ == "__main__":
+    test_sensibilite_stop()
     test_largeur_stops()
     test_simulation()
     test_stats()
