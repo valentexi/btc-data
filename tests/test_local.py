@@ -658,7 +658,8 @@ def test_backtest():
     verifier("backtest : sections attendues", all(s in texte for s in (
         "## En bref", "Intervalle à 95 %", "Hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
         "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen",
-        "Résultats par régime de marché", "avec filtres de régime", "Classement des stratégies")))
+        "Résultats par régime de marché", "avec filtres de régime", "Classement des stratégies",
+        "Gestion du risque")))
     verifier("backtest : verdict global en tête", "N'A DÉMONTRÉ D'AVANTAGE" in texte.split("## Comment lire")[0]
              or "dépasse le hasard des tests multiples" in texte.split("## Comment lire")[0])
     verifier("backtest : pas de 'nan' dans le rapport", re.search(r"\bnan\b", texte.lower()) is None)
@@ -1030,7 +1031,29 @@ def test_papier_cl_et_classement():
     verifier("classement : validée seulement si candidat et meilleure au test global", "| validée hors échantillon |" in L)
 
 
+def test_risque():
+    import risque
+    eq = risque.courbe([1, -1, 2], 0.01)
+    verifier("risque : capital composé, 1 % par R", proche(eq[-1], 1.01 * 0.99 * 1.02), f"{eq[-1]:.6f}")
+    verifier("risque : pire baisse", proche(risque.pire_baisse(np.array([1.1, 0.88, 1.2])), 0.2))
+    verifier("risque : jamais sous zéro", risque.courbe([-200], 0.01)[-1] == 0.0)
+    jours = risque.plus_longue_baisse_jours(np.array([1.1, 1.0, 1.05, 1.2, 1.1]),
+                                            ["2024-01-01", "2024-01-05", "2024-01-10", "2024-01-20", "2024-02-01"])
+    verifier("risque : plus longue période sous un sommet", proche(jours, 19.0), f"{jours}")
+    verifier("risque : Kelly = m / E[R²]", proche(risque.kelly([2, -1]), 0.5 / 2.5))
+    tr = [{"R": r, "d": 0.02, "t_entree": f"2024-0{1 + k // 5}-{1 + (k % 5) * 5:02d}", "t_sortie": f"2024-0{1 + k // 5}-{2 + (k % 5) * 5:02d}"}
+          for k, r in enumerate([1.5, -1, -1, 1.5, -1, 2.4, -1, -1, 1.5, -1])]
+    a = risque.analyser(tr, niveaux=(0.01, 0.03), n=200)
+    n1, n3 = a["niveaux"]
+    verifier("risque : plus de risque, baisse plus forte et position plus grosse",
+             n3["pire_baisse"] > n1["pire_baisse"] and proche(n1["taille_med"], 0.5) and n3["taille_max"] > 1
+             and 0 <= n1["p_ruine"] <= n1["p_baisse"] <= 1, f"{n1['pire_baisse']:.3f} {n3['pire_baisse']:.3f}")
+    L = "\n".join(risque.section({"X essai": tr}, n=100))
+    verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 0,25 % (2 €) |" in L, L[:200])
+
+
 if __name__ == "__main__":
+    test_risque()
     test_papier_cl_et_classement()
     test_regimes()
     test_tests_multiples()

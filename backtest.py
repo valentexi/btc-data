@@ -808,6 +808,12 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
     L += section_regimes(base, B)
     L += section_test_global(tg, tg_tout)
     L += classer(verdicts, plateaux, tg_tout, resultats_papier())
+    try:
+        import risque
+        suivies = {nom: tr for nom, tr in base.items() if nom.split()[0] in SUIVIES_PAPIER}
+        L += risque.section(suivies)
+    except Exception as e:  # noqa: BLE001 - la simulation du risque ne doit jamais bloquer le rapport
+        L += ["## Gestion du risque : simulation en euros", f"Simulation impossible : {e}", ""]
 
     # Liquidité
     L.append("## Sensibilité à la liquidité (configurations 4 heures)")

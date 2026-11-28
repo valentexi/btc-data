@@ -70,6 +70,13 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
   « AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE ».
 - Un backtest ne valide rien : au mieux, il désigne un candidat à confirmer en mode papier.
 
+## Gestion du risque
+`risque.py` (section « Gestion du risque » de `rapport/backtest.md`) simule, pour chaque stratégie suivie en papier,
+un risque fixe de 0,25 %, 0,5 %, 1 % et 2 % du capital par trade, en euros sur un capital d'exemple de 1 000 € :
+capital final, rendement annuel, pire baisse, plus longue période sous un sommet, 2 000 historiques alternatifs
+(épisodes tirés au sort) avec cas défavorable, probabilité d'une baisse de 20 % et de 50 %, taille de position et
+levier nécessaire, critère de Kelly et sa borne basse. Aucun levier n'est recommandé.
+
 ## Mode papier
 Deux registres de plans, rejoués heure par heure par `papier.py` (résultat net de frais et de glissement) :
 
