@@ -1,6 +1,8 @@
-# Backtest BTC, version 2 (28/11/2026 17:08 UTC)
+# Backtest BTC, version 2 (28/11/2026 17:16 UTC)
 
 ## En bref
+**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 115 règles : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,82).
+
 - 31 règles ou configurations testées, dont 26 avec assez de trades pour conclure (au moins 30 trades et 10 épisodes).
 - **Aucune configuration n'a d'avantage statistique démontré après frais.**
 - 4 nettement perdante(s) : L4 Long après une purge (−10 % en 7 jours) ; L5 Long après une purge, sous la moyenne 200 jours ; B-S-mm200 Short sur rejet sous la moyenne 200 jours ; D-L Long sur retour au-dessus d'une résistance cassée.
@@ -84,6 +86,16 @@ Mêmes signaux et mêmes objectifs en R (1,2 R et 2,4 R) ; seul le stop change :
 
 - Configurations avec un plateau : C-L. Une case ne compte qu'avec au moins 30 trades.
 - 84 cases testées : quelques cases positives par hasard sont attendues. Une case isolée ne prouve rien, et retenir la meilleure largeur serait de l'optimisation sur le passé. Un plateau désigne au mieux un candidat à confirmer en mode papier.
+
+## Test global : la meilleure règle bat-elle le hasard des tests multiples ?
+Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3619 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
+
+| Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
+|---|---|---|---|---|---|
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,81) | 151 | +0,16 R | p = 0,750 | p = 0,819 |
+| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,974 | p = 0,969 |
+
+Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
 
 ## Sensibilité à la liquidité (configurations 4 heures)
 | Sens | Entrées en semaine | Entrées le week-end |

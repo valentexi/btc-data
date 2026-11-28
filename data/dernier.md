@@ -1,11 +1,11 @@
-# Dernier relevé BTC (28/11/2026 17:08 UTC)
+# Dernier relevé BTC (28/11/2026 17:16 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
 ## Prix (clôture du 2026-11-27)
 - **Bitcoin : 54 630 € (59 858 $)**, EUR/USD 1,0957 (BCE)
 - Variation : -1,1 % sur 1 jour, +1,8 % sur 7 jours, -26,3 % sur 30 jours
-- 30 derniers jours : plus haut 74 738 € (81 890 $), plus bas 50 298 € (55 111 $)
+- 30 derniers jours : plus haut 74 738 € (81 890 $), plus bas 50 293 € (55 106 $)
 - Volatilité réalisée sur 30 jours : 47 % par an
 
 ## Moyennes mobiles
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 62 293 € (68 254 $) | -12,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-11-28 à 17:08 UTC) : -0,0032 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0033 % (négatif : les shorts paient les longs) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-11-28 à 17:16 UTC) : -0,0032 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : 0,0041 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-11-27 : 0,0018 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0053 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 131 BTC (relevé du 2026-11-28)
+- Intérêt ouvert sur le contrat Kraken : 2 130 BTC (relevé du 2026-11-28)
 - Volatilité implicite (DVOL) : 51,6 le 2026-11-27
-- Options Deribit, rapport puts/calls : 0,81 en positions ouvertes, 0,92 en volume sur 24 h (relevé du 2026-11-28)
-- Échéance d'options la plus chargée : 2026-12-25, 167 864 BTC en positions ouvertes, « max pain » à 63 886 € (70 000 $)
+- Options Deribit, rapport puts/calls : 0,81 en positions ouvertes, 0,90 en volume sur 24 h (relevé du 2026-11-28)
+- Échéance d'options la plus chargée : 2026-12-25, 167 865 BTC en positions ouvertes, « max pain » à 63 886 € (70 000 $)
 - Fear & Greed : 10 le 2026-11-28, 12 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,13 le 2026-11-27
 
@@ -36,7 +36,7 @@ Supports majeurs (définition de la méthode), clôture du 2026-11-27 à 54 630
 |---|---|---|---|
 | Moyenne 200 semaines | 62 293 € (68 254 $) | -12,3 % | cassé le 2026-11-14 (14 j), pas repris |
 | Moyenne 200 jours | 65 537 € (71 809 $) | -16,6 % | cassé le 2026-11-12 (16 j), pas repris |
-| Plus bas des 90 jours précédents | 50 298 € (55 111 $) | +8,6 % | repris le 2026-11-21 |
+| Plus bas des 90 jours précédents | 50 293 € (55 106 $) | +8,6 % | repris le 2026-11-21 |
 
 - **Long de retournement : exclu** (aucun support majeur qui tient à moins de 3 % sous le prix).
 - **Condition éliminatoire du short (support, financement, peur) : inactive** (posé sur un support majeur : non ; financement en direct négatif : oui ; peur extrême (≤ 20) : oui).
