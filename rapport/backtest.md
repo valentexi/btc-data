@@ -1,4 +1,4 @@
-# Backtest BTC, version 2 (28/11/2026 17:31 UTC)
+# Backtest BTC, version 2 (28/11/2026 17:39 UTC)
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -182,6 +182,48 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 
 - abandonnée : 4 ; en papier : 4 ; exploratoire : 23.
 - **Aucune stratégie validée hors échantillon.** Les stratégies « en papier » sont suivies pour accumuler des trades, pas parce qu'elles ont fait leurs preuves.
+
+## Gestion du risque : simulation en euros
+Capital d'exemple 1 000 € ; le mode papier risque 2,50 € par trade, soit 0,25 %. Risque fixe en part du capital courant, R du backtest nets de frais et de glissement. Simulations : 2000 historiques alternatifs, épisodes de marché tirés au sort. « Ruine » : le capital passe un jour sous la moitié de son sommet (50,0 % de baisse). Taille de position = risque / distance au stop.
+
+**L7 Long quand le biais mécanique est ≥ +5** : 80 trades (34 épisodes), du 2019-02-28 au 2026-04-25 ; +0,20 R par trade, intervalle -0,05 R à +0,42 R. Kelly : 16,4 % du capital par trade ; sur la borne basse de l'intervalle : -3,8 % (négatif : aucun niveau de risque n'est démontré profitable).
+
+| Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0,25 % (2 €) | 1 040 € | +0,5 % | 1,7 % | 982 j | 1 040 € | 1 000 € | 0,0 % | 0,0 % | 6,2 % (6,3 %) |
+| 0,5 % (5 €) | 1 080 € | +1,1 % | 3,4 % | 982 j | 1 081 € | 1 000 € | 0,0 % | 0,0 % | 12,5 % (12,5 %) |
+| 1 % (10 €) | 1 164 € | +2,1 % | 6,7 % | 982 j | 1 167 € | 997 € | 0,1 % | 0,0 % | 25,0 % (25,0 %) |
+| 2 % (20 €) | 1 342 € | +4,2 % | 13,1 % | 982 j | 1 348 € | 984 € | 5,3 % | 0,0 % | 50,0 % (50,0 %) |
+
+**S4 Short quand le biais mécanique est ≤ −5** : 44 trades (19 épisodes), du 2018-02-08 au 2026-11-20 ; +0,07 R par trade, intervalle -0,37 R à +0,36 R. Kelly : 5,8 % du capital par trade ; sur la borne basse de l'intervalle : -29,5 % (négatif : aucun niveau de risque n'est démontré profitable).
+
+| Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0,25 % (2 €) | 1 008 € | +0,1 % | 1,5 % | 1184 j | 1 007 € | 976 € | 0,0 % | 0,0 % | 6,2 % (6,3 %) |
+| 0,5 % (5 €) | 1 015 € | +0,2 % | 2,9 % | 1184 j | 1 014 € | 952 € | 0,0 % | 0,0 % | 12,5 % (12,5 %) |
+| 1 % (10 €) | 1 029 € | +0,3 % | 5,8 % | 1184 j | 1 028 € | 906 € | 0,1 % | 0,0 % | 25,0 % (25,0 %) |
+| 2 % (20 €) | 1 054 € | +0,6 % | 11,5 % | 1184 j | 1 050 € | 817 € | 14,3 % | 0,0 % | 50,0 % (50,0 %) |
+
+**D-S Short sur rebond raté (retour sous un support cassé)** : 45 trades (40 épisodes), du 2017-09-19 au 2026-11-20 ; -0,11 R par trade, intervalle -0,43 R à +0,21 R. Kelly : -9,3 % du capital par trade ; sur la borne basse de l'intervalle : -35,2 % (négatif : aucun niveau de risque n'est démontré profitable).
+
+| Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0,25 % (2 €) | 987 € | -0,1 % | 3,2 % | 3347 j | 987 € | 958 € | 0,0 % | 0,0 % | 11,8 % (16,7 %) |
+| 0,5 % (5 €) | 974 € | -0,3 % | 6,4 % | 3347 j | 974 € | 918 € | 0,0 % | 0,0 % | 23,6 % (33,3 %) |
+| 1 % (10 €) | 947 € | -0,6 % | 12,4 % | 3347 j | 947 € | 841 € | 1,8 % | 0,0 % | 47,1 % (66,7 %) |
+| 2 % (20 €) | 892 € | -1,2 % | 23,6 % | 3347 j | 891 € | 704 € | 46,1 % | 0,0 % | 94,2 % (133,3 %) ⚠ levier |
+
+**C-L Long sur cassure d'une résistance en clôture journalière** : 131 trades (74 épisodes), du 2017-02-01 au 2026-07-23 ; +0,10 R par trade, intervalle -0,11 R à +0,31 R. Kelly : 7,3 % du capital par trade ; sur la borne basse de l'intervalle : -8,6 % (négatif : aucun niveau de risque n'est démontré profitable).
+
+| Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0,25 % (2 €) | 1 031 € | +0,3 % | 2,3 % | 1824 j | 1 032 € | 973 € | 0,0 % | 0,0 % | 9,7 % (16,4 %) |
+| 0,5 % (5 €) | 1 062 € | +0,6 % | 4,5 % | 1824 j | 1 063 € | 947 € | 0,0 % | 0,0 % | 19,5 % (32,9 %) |
+| 1 % (10 €) | 1 123 € | +1,2 % | 8,9 % | 1824 j | 1 125 € | 893 € | 4,8 % | 0,0 % | 38,9 % (65,8 %) |
+| 2 % (20 €) | 1 241 € | +2,3 % | 17,2 % | 1824 j | 1 243 € | 786 € | 50,2 % | 0,1 % | 77,9 % (131,5 %) ⚠ levier |
+
+- Lecture : doubler le risque double les gains comme les pertes. Comme aucune espérance n'est démontrée supérieure à zéro (borne basse de Kelly négative), un risque plus élevé multiplie surtout l'incertitude : regarder le cas défavorable (5 %) et la probabilité de baisse, pas le capital médian. Le risque du mode papier (0,25 %) reste le bon niveau tant qu'aucune stratégie n'a fait ses preuves hors échantillon.
+- ⚠ levier : la position dépasse le capital pour au moins un trade (stop très proche). Le passé ne justifie aucun levier.
 
 ## Sensibilité à la liquidité (configurations 4 heures)
 | Sens | Entrées en semaine | Entrées le week-end |
