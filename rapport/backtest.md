@@ -1,4 +1,4 @@
-# Backtest BTC, version 2 (28/11/2026 16:12 UTC)
+# Backtest BTC, version 2 (28/11/2026 16:51 UTC)
 
 ## En bref
 - 31 règles ou configurations testées, dont 26 avec assez de trades pour conclure (au moins 30 trades et 10 épisodes).
@@ -6,7 +6,7 @@
 - 4 nettement perdante(s) : L4 Long après une purge (−10 % en 7 jours) ; L5 Long après une purge, sous la moyenne 200 jours ; B-S-mm200 Short sur rejet sous la moyenne 200 jours ; D-L Long sur retour au-dessus d'une résistance cassée.
 - Avec 26 tests, le hasard seul ferait ressortir environ 0,7 faux « positif ». Un résultat isolé ne prouve rien.
 - Hors échantillon (règle choisie chaque année sur le passé, puis suivie) : 56 trades, -0,09 R par trade, intervalle -0,36 R à +0,17 R.
-- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,05, intervalle -0,03 à 0,13).
+- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,06, intervalle -0,03 à 0,13).
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
@@ -62,6 +62,27 @@ Entrée à l'ouverture de la bougie qui suit le signal. Stop derrière l'extrêm
 | D-L+ Long sur retour au-dessus d'une résistance cassée, dans le sens de la moyenne 200 jours | 63 | 40 | 41 % | -0,24 R | -0,48 R à +0,00 R | -0,03 R | -0,29 R sur 56 (contre -0,27 R sans) | -0,22 R | -0,27 R | -0,33 R | pas d'avantage démontré |
 
 Définitions : support et résistance = plus bas et plus haut des 20 derniers jours ; « rejet » = la bougie touche le niveau (à 0,3 % près) puis clôture du bon côté ; « cassure » = clôture journalière au-delà du niveau ; « rebond raté » = dans les 7 jours après une cassure, retour au contact du niveau puis clôture du mauvais côté.
+
+## Sensibilité à la largeur du stop (configurations 4 heures)
+Mêmes signaux et mêmes objectifs en R (1,2 R et 2,4 R) ; seul le stop change : k fois l'ATR des bougies de 4 heures (14 bougies) connu à la clôture du signal, sans bornes. « Actuel » : stop de structure, avec sa largeur médiane en ATR. Chaque case : R moyen (trades) ; en dessous, avec coûts dégradés. Plateau : au moins 3 largeurs voisines encore positives avec coûts dégradés.
+
+| Configuration | Actuel | 0,50 ATR | 0,75 ATR | 1,00 ATR | 1,25 ATR | 1,50 ATR | 2,00 ATR | 3,00 ATR | Plateau |
+|---|---|---|---|---|---|---|---|---|---|
+| A-L Long sur rejet d'un support (plus bas de 20 jours) | -0,15 R (116)<br>-0,24 R<br>médiane 1,44 ATR | -0,10 R (158)<br>-0,30 R | -0,11 R (153)<br>-0,26 R | -0,05 R (142)<br>-0,17 R | -0,01 R (134)<br>-0,10 R | +0,05 R (126)<br>-0,03 R | +0,04 R (112)<br>-0,02 R | -0,01 R (104)<br>-0,04 R | non |
+| A-S Short sur rejet d'une résistance (plus haut de 20 jours) | -0,08 R (208)<br>-0,18 R<br>médiane 1,34 ATR | -0,16 R (264)<br>-0,40 R | -0,13 R (248)<br>-0,31 R | -0,10 R (234)<br>-0,24 R | -0,10 R (216)<br>-0,21 R | -0,11 R (203)<br>-0,20 R | -0,08 R (177)<br>-0,15 R | -0,03 R (162)<br>-0,07 R | non |
+| B-L-mm50 Long sur rebond sur la moyenne 50 jours | +0,01 R (109)<br>-0,08 R<br>médiane 1,51 ATR | -0,14 R (189)<br>-0,40 R | -0,02 R (163)<br>-0,21 R | -0,03 R (137)<br>-0,17 R | -0,01 R (123)<br>-0,12 R | +0,03 R (111)<br>-0,06 R | +0,07 R (101)<br>+0,01 R | +0,08 R (93)<br>+0,04 R | non |
+| B-S-mm50 Short sur rejet sous la moyenne 50 jours | -0,04 R (107)<br>-0,14 R<br>médiane 1,54 ATR | -0,13 R (158)<br>-0,39 R | -0,00 R (138)<br>-0,19 R | -0,03 R (128)<br>-0,19 R | -0,02 R (109)<br>-0,15 R | +0,07 R (102)<br>-0,03 R | +0,05 R (93)<br>-0,02 R | +0,01 R (86)<br>-0,04 R | non |
+| B-L-mm200 Long sur rebond sur la moyenne 200 jours | -0,24 R (28)<br>-0,33 R<br>médiane 1,25 ATR | -0,34 R (50)<br>-0,55 R | -0,29 R (43)<br>-0,44 R | -0,17 R (39)<br>-0,28 R | -0,26 R (36)<br>-0,35 R | -0,28 R (33)<br>-0,36 R | -0,20 R (30)<br>-0,26 R | -0,03 R (28)<br>-0,06 R | non |
+| B-S-mm200 Short sur rejet sous la moyenne 200 jours | -0,27 R (35)<br>-0,38 R<br>médiane 1,11 ATR | -0,20 R (64)<br>-0,42 R | -0,12 R (53)<br>-0,28 R | -0,21 R (43)<br>-0,34 R | -0,19 R (37)<br>-0,29 R | -0,10 R (34)<br>-0,18 R | -0,20 R (31)<br>-0,27 R | -0,23 R (27)<br>-0,27 R | non |
+| B-L-mm200s Long sur rebond sur la moyenne 200 semaines | +0,17 R (29)<br>+0,08 R<br>médiane 1,33 ATR | -0,25 R (54)<br>-0,52 R | -0,17 R (45)<br>-0,36 R | -0,06 R (37)<br>-0,21 R | +0,04 R (32)<br>-0,08 R | +0,14 R (29)<br>+0,04 R | +0,08 R (24)<br>+0,00 R | +0,10 R (23)<br>+0,05 R | non |
+| B-S-mm200s Short sur rejet sous la moyenne 200 semaines | -0,48 R (24)<br>-0,60 R<br>médiane 1,48 ATR | -0,46 R (36)<br>-0,75 R | -0,51 R (34)<br>-0,72 R | -0,51 R (30)<br>-0,68 R | -0,23 R (23)<br>-0,36 R | -0,45 R (23)<br>-0,56 R | -0,45 R (19)<br>-0,53 R | -0,61 R (14)<br>-0,66 R | non |
+| C-S Short sur cassure d'un support en clôture journalière | -0,11 R (67)<br>-0,18 R<br>médiane 1,80 ATR | +0,06 R (94)<br>-0,12 R | +0,04 R (94)<br>-0,10 R | -0,00 R (94)<br>-0,11 R | +0,10 R (90)<br>+0,01 R | +0,05 R (88)<br>-0,03 R | +0,03 R (87)<br>-0,03 R | -0,04 R (83)<br>-0,07 R | non |
+| D-S Short sur rebond raté (retour sous un support cassé) | -0,11 R (45)<br>-0,21 R<br>médiane 1,15 ATR | -0,07 R (55)<br>-0,27 R | -0,02 R (55)<br>-0,16 R | +0,10 R (55)<br>-0,01 R | +0,12 R (55)<br>+0,04 R | +0,07 R (55)<br>-0,01 R | -0,12 R (54)<br>-0,18 R | -0,06 R (54)<br>-0,10 R | non |
+| C-L Long sur cassure d'une résistance en clôture journalière | +0,10 R (131)<br>+0,02 R<br>médiane 1,89 ATR | -0,06 R (173)<br>-0,29 R | +0,12 R (171)<br>-0,04 R | +0,09 R (169)<br>-0,03 R | +0,13 R (166)<br>+0,02 R | +0,14 R (158)<br>+0,06 R | +0,16 R (151)<br>+0,10 R | +0,16 R (145)<br>+0,12 R | oui |
+| D-L Long sur retour au-dessus d'une résistance cassée | -0,21 R (97)<br>-0,30 R<br>médiane 1,44 ATR | -0,21 R (123)<br>-0,44 R | -0,29 R (122)<br>-0,47 R | -0,25 R (121)<br>-0,38 R | -0,20 R (121)<br>-0,31 R | -0,22 R (116)<br>-0,31 R | -0,16 R (112)<br>-0,22 R | -0,04 R (107)<br>-0,08 R | non |
+
+- Configurations avec un plateau : C-L. Une case ne compte qu'avec au moins 30 trades.
+- 84 cases testées : quelques cases positives par hasard sont attendues. Une case isolée ne prouve rien, et retenir la meilleure largeur serait de l'optimisation sur le passé. Un plateau désigne au mieux un candidat à confirmer en mode papier.
 
 ## Sensibilité à la liquidité (configurations 4 heures)
 | Sens | Entrées en semaine | Entrées le week-end |
