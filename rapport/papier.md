@@ -1,8 +1,8 @@
-# Mode papier (28/11/2026 13:42 UTC)
+# Mode papier (28/11/2026 16:12 UTC)
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-11-28 12:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-11-28 15:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-11-28 12:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-11-28 15:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 18. Entrés : 5 (clos 4, ouverts 1). En attente : 0. Expirés ou annulés sans entrée : 13. Abandonnés (condition non remplie) : 0.
@@ -22,6 +22,20 @@ S4 : short quand le biais mécanique est ≤ −5. L7 : long quand il est ≥ +5
 - S4 : 1 clos, 100 % gagnants, +1,52 R par trade, +1,52 R au total (3,81 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
 - Comparaison, plans clos : Claude (comptés) -0,72 R sur 3 ; règles +1,52 R sur 1. Pour mémoire, long systématique à chaque plan de Claude -0,53 R, short systématique +0,48 R.
+
+## Largeur des stops face à la volatilité
+Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée) : à 1, le stop est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici ne change les résultats ni le critère. Repère : stop d'au moins 1,0 ATR.
+
+- Plans entrés : 6, dont 3 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,72 R sur 3, stop large +0,26 R sur 2. Trop peu de plans pour conclure : à relire au premier bilan.
+
+| Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P019 | Claude | short | ouvert | en cours | +1,13 R | 2,54 % | 1,69 % | 1,50 | 1,68 R | 0,52 R |
+| P018 | Claude | short | clos | stop | -1,00 R | 1,85 % | 2,22 % | 0,83 ⚠ | 0,17 R | 1,78 R |
+| P015 | Claude | short | clos | stop | -1,00 R | 2,17 % | 2,81 % | 0,77 ⚠ | 0,57 R | 2,18 R |
+| S4-2026-11-15 | règle | short | clos | objectif | +1,52 R | 4,00 % | 2,44 % | 1,64 | 2,31 R | 0,13 R |
+| P007 | Claude | short | clos | durée | -0,16 R | 2,50 % | 2,64 % | 0,95 ⚠ | 0,65 R | 0,81 R |
+| P001 | Claude | long | clos | stop | -1,00 R | 3,94 % | 1,65 % | 2,38 | 0,21 R | 1,02 R |
 
 ## Par configuration et par jour d'entrée
 Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premier bilan (30 plans) : avec quelques plans par ligne, ces moyennes ne veulent rien dire.
@@ -54,12 +68,12 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
-| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 51 565 € (56 500 $) et 57 954 € (63 500 $) | 35 % / 43 % / 22 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
-| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 109 € (56 000 $) et 58 866 € (64 500 $) | 32 % / 46 % / 22 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
-| SC028 | 2026-11-25 17:23 | 2026-12-02 17:23 | 50 196 € (55 000 $) et 56 585 € (62 000 $) | 33 % / 47 % / 20 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
-| SC026 | 2026-11-24 10:16 | 2026-12-01 10:16 | 51 109 € (56 000 $) et 58 410 € (64 000 $) | 30 % / 50 % / 20 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
-| SC025 | 2026-11-23 15:20 | 2026-11-30 15:20 | 53 847 € (59 000 $) et 61 148 € (67 000 $) | 28 % / 50 % / 22 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
-| SC023 | 2026-11-21 16:49 | 2026-11-28 16:49 | 51 565 € (56 500 $) et 57 954 € (63 500 $) | 30 % / 47 % / 23 % | en cours | 54 008 € (59 176 $) | neutre (provisoire) |  | oui |
+| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 51 565 € (56 500 $) et 57 954 € (63 500 $) | 35 % / 43 % / 22 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
+| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 109 € (56 000 $) et 58 866 € (64 500 $) | 32 % / 46 % / 22 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
+| SC028 | 2026-11-25 17:23 | 2026-12-02 17:23 | 50 196 € (55 000 $) et 56 585 € (62 000 $) | 33 % / 47 % / 20 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
+| SC026 | 2026-11-24 10:16 | 2026-12-01 10:16 | 51 109 € (56 000 $) et 58 410 € (64 000 $) | 30 % / 50 % / 20 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
+| SC025 | 2026-11-23 15:20 | 2026-11-30 15:20 | 53 847 € (59 000 $) et 61 148 € (67 000 $) | 28 % / 50 % / 22 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
+| SC023 | 2026-11-21 16:49 | 2026-11-28 16:49 | 51 565 € (56 500 $) et 57 954 € (63 500 $) | 30 % / 47 % / 23 % | en cours | 54 254 € (59 446 $) | neutre (provisoire) |  | oui |
 | SC019 | 2026-11-19 15:08 | 2026-11-26 15:08 | 55 672 € (61 000 $) et 60 235 € (66 000 $) | 30 % / 45 % / 25 % | résolu | 55 340 € (60 636 $) | baissier | 30 % | oui |
 | SC018 | 2026-11-18 14:51 | 2026-11-25 14:51 | 55 672 € (61 000 $) et 60 235 € (66 000 $) | 33 % / 45 % / 22 % | résolu | 53 439 € (58 553 $) | baissier | 33 % | oui |
 | SC017 | 2026-11-17 14:28 | 2026-11-24 14:28 | 56 585 € (62 000 $) et 61 148 € (67 000 $) | 33 % / 42 % / 25 % | résolu | 55 076 € (60 347 $) | baissier | 33 % | oui |
@@ -76,7 +90,7 @@ Aucune modification détectée sur les 32 lignes enregistrées (`papier/registre
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | ouvert | 2026-11-27 04:00 à 55 983 € (61 341 $) |  | en cours | +1,22 R | 3,05 € | oui | D-S | contrat Kraken |
+| P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | ouvert | 2026-11-27 04:00 à 55 983 € (61 341 $) |  | en cours | +1,13 R | 2,83 € | oui | D-S | contrat Kraken |
 | P018 | 2026-11-25T17:23 | 2026-11-25 17:24 | short | clos | 2026-11-25 18:00 à 54 394 € (59 600 $) | 2026-11-26 00:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
 | P017 | 2026-11-24T10:16 | 2026-11-24 10:16 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P016 | 2026-11-23T15:20 | 2026-11-23 15:21 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
