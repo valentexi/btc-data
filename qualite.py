@@ -107,6 +107,33 @@ def ecart_marches(spot: pd.DataFrame | None, perp: pd.DataFrame | None) -> dict 
             "max_abs": float(a.max())}
 
 
+# Disponibilité au moment du signal (29 nov. 2026). Une décision à la clôture du jour J se prend à 0 h UTC le
+# lendemain ; une donnée journalière datée J avec un retard supposé de r jours (backtest.RETARD_JOURS) doit être
+# publiée avant 0 h UTC le jour J + 1 + r. L'heure de première collecte (data/premiere_vue.csv) est une borne haute
+# de la publication : vue avant l'heure de décision = disponibilité confirmée ; vue après = non confirmée (le robot
+# passe toutes les 3 à 9 heures), pas forcément une fuite.
+DISPONIBILITE = {"onchain.csv": 1, "macro.csv": 1, "peur_avidite.csv": 0, "financement_kraken.csv": 0,
+                 "financement_deribit.csv": 0, "btc_jour.csv": 0}
+
+
+def disponibilite(vue: pd.DataFrame | None) -> list[dict]:
+    out = []
+    if vue is None or not len(vue):
+        return out
+    for fichier, retard in DISPONIBILITE.items():
+        v = vue[vue["fichier"] == fichier]
+        if not len(v):
+            continue
+        fin_jour = pd.to_datetime(v["date"].str[:10], utc=True) + pd.Timedelta(days=1)
+        decision = fin_jour + pd.Timedelta(days=retard)
+        t = pd.to_datetime(v["premiere_vue_utc"], utc=True)
+        delai = (t - fin_jour).dt.total_seconds() / 3600
+        out.append({"fichier": fichier, "retard_suppose_j": retard, "lignes": int(len(v)),
+                    "confirmees": int((t <= decision).sum()), "delai_median_h": float(delai.median()),
+                    "delai_max_h": float(delai.max())})
+    return out
+
+
 def tout_controler() -> dict:
     sources = []
     for nom, fichier, pas, ohlc, saut, bornes in CONTROLES:
@@ -119,7 +146,16 @@ def tout_controler() -> dict:
         ecart = ecart_marches(lire("h1_recent.csv"), lire("h1_kraken.csv"))
     except Exception:  # noqa: BLE001
         ecart = None
-    return {"sources": sources, "ecart_spot_perp": ecart,
+    try:
+        dispo = disponibilite(lire("premiere_vue.csv"))
+    except Exception:  # noqa: BLE001
+        dispo = []
+    try:
+        rev = lire("revisions.csv")
+        revisions = {} if rev is None else rev.groupby("fichier").size().astype(int).to_dict()
+    except Exception:  # noqa: BLE001
+        revisions = {}
+    return {"sources": sources, "ecart_spot_perp": ecart, "disponibilite": dispo, "revisions": revisions,
             "anomalies": sum(s["verdict"] == "anomalie" for s in sources),
             "a_verifier": sum(s["verdict"] == "à vérifier" for s in sources)}
 
@@ -148,6 +184,28 @@ def section(q: dict) -> list[str]:
                  f"{s['trous']} ({s['trous_recents']}) | {s['incoherences']} | {'; '.join(s['sauts'][-2:])} | {hb} | "
                  f"{s['verdict']} |")
     L.append("")
+    if q.get("disponibilite"):
+        L.append("Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clôture, plus le retard "
+                 "supposé par le backtest). Heure de première collecte = borne haute de la publication : « confirmée » "
+                 "si la ligne a été vue avant l'heure de décision.")
+        L.append("")
+        L.append("| Fichier | Retard supposé | Lignes mesurées | Confirmées | Délai médian après la fin du jour | Délai max |")
+        L.append("|---|---|---|---|---|---|")
+        for x in q["disponibilite"]:
+            h = [f"{x[k]:.1f}".replace(".", ",") for k in ("delai_median_h", "delai_max_h")]
+            L.append(f"| {x['fichier']} | {x['retard_suppose_j']} j | {x['lignes']} | {x['confirmees']} | "
+                     f"{h[0]} h | {h[1]} h |")
+        L.append("")
+        if any(x["retard_suppose_j"] == 0 and x["confirmees"] < x["lignes"] for x in q["disponibilite"]):
+            L.append("Retard 0 non confirmé : prix de clôture et financement se forment jusqu'à la clôture même (le prix "
+                     "de clôture est la base de la décision ; le financement est fixé heure par heure). Le robot ne "
+                     "passant jamais à 0 h pile, cette méthode ne peut pas les confirmer : c'est une limite de la "
+                     "mesure, pas une fuite démontrée.")
+            L.append("")
+    if q.get("revisions"):
+        L.append("Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : "
+                 + ", ".join(f"{k} {v}" for k, v in sorted(q["revisions"].items())) + ".")
+        L.append("")
     e = q.get("ecart_spot_perp")
     if e:
         L.append(f"Écart du contrat perpétuel Kraken au comptant Coinbase ({e['heures']} clôtures horaires communes, "

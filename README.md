@@ -123,10 +123,30 @@ téléphone avec l'appli GitHub (notifications activées pour ce dépôt). N'env
 supports majeurs (moyennes 200 semaines et 200 jours, plus bas des 90 jours précédents), la règle du long de
 retournement et la condition éliminatoire du short (support, financement en direct, peur extrême).
 
+## Reproductibilité et contrôles (depuis le 29 nov. 2026)
+- **Manifeste** : chaque rapport porte un identifiant de reproduction ; `rapport/manifeste_backtest.json` et
+  `rapport/manifeste_papier.json` donnent le commit du code, les versions de Python et des bibliothèques, les
+  paramètres (hypothèses d'exécution, seuils, nombre de tirages, graine 0), l'empreinte de chaque fichier de données
+  lu et celle du résultat. Pour reproduire : prendre le commit du robot qui contient le rapport (données et rapport y
+  sont enregistrés ensemble), installer `requirements-verrou.txt`, relancer le script, comparer les empreintes.
+- **Hypothèses d'exécution** : `simulation.HYPOTHESES`, modifiables par variables d'environnement (`BTC_FRAIS`,
+  `BTC_GLISSEMENT`, `BTC_GLISSEMENT_MARCHE`, `BTC_FRAIS_STRESS`, `BTC_GLISSEMENT_STRESS`). Le glissement des ordres
+  au marché sans stop vaut 0 par défaut : hypothèse optimiste déclarée, le spread n'étant pas collecté.
+- **Traçabilité des données** : `data/revisions.csv` consigne toute valeur passée modifiée par une source ;
+  `data/premiere_vue.csv`, l'heure de première collecte de chaque ligne (reconstituée depuis Git du 14 au 29 nov.) ;
+  la colonne `source` des prix dit qui les a fournis, et la source de secours ne fait que combler les trous.
+- **Contrôles du rapport de backtest** (`verifications.py`) : fuite d'information (historique coupé à 3 dates, tout
+  recalculé), profondeur d'historique (historique commencé 1, 2 et 4 ans plus tard), parité backtest / papier
+  (chaque trade de S4, L7 et C-L rejoué par le moteur papier). Inspirés de Freqtrade, portés sur ce moteur.
+- **Disponibilité au moment du signal** : la section « Qualité des données » du relevé compare l'heure de première
+  collecte à l'heure de décision supposée par le backtest.
+- Audit et choix (Freqtrade, NautilusTrader) : `AUDIT.md`. Décisions, périodes de conception et expérience
+  prospective préinscrite : `JOURNAL.md`.
+
 ## Lancer à la main
 Onglet **Actions**, « Collecte BTC », bouton **Run workflow**. Sur un ordinateur :
 ```
-pip install -r requirements.txt
+pip install -r requirements-verrou.txt   # versions exactes du robot
 python tests/test_local.py   # tests sans réseau
 python collecte.py && python papier.py && python alertes.py && python backtest.py
 ```

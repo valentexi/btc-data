@@ -54,15 +54,34 @@ REGIMES = ("haussier calme", "haussier agité", "baissier calme", "baissier agit
 
 
 # ------------------------------------------------------------------- données
-def charger():
-    p, h4 = lire("btc_jour.csv"), lire_h4()
+def charger(depuis: str | None = None, jusqu_a: str | None = None):
+    """Prix, bougies et données externes, prêts pour le backtest.
+
+    depuis / jusqu_a (dates AAAA-MM-JJ incluses) : ne lire qu'une partie de l'historique, pour les contrôles de fuite
+    d'information (un historique coupé ne doit changer aucun signal passé) et de profondeur d'historique."""
+    def garder(df):
+        if df is None:
+            return None
+        j = df["date"].astype(str).str[:10]
+        m = pd.Series(True, index=df.index)
+        if depuis:
+            m &= j >= depuis
+        if jusqu_a:
+            m &= j <= jusqu_a
+        df = df[m].reset_index(drop=True)
+        return df if len(df) else None
+
+    def lire_c(nom):
+        return garder(lire(nom))
+
+    p, h4 = lire_c("btc_jour.csv"), garder(lire_h4())
     if p is None or len(p) < 400 or h4 is None or len(h4) < 2000:
         return None
     J = p.sort_values("date").reset_index(drop=True)
 
     def joindre(nom, colonnes):
         nonlocal J
-        df = lire(nom)
+        df = lire_c(nom)
         for c in colonnes.values():
             J[c] = np.nan
         if df is not None:
@@ -585,6 +604,9 @@ def classer(verdicts: list, plateaux: list[str], tg_tout: dict, papier_: dict[st
         L.append(f"| {nom} | {v} | {'oui' if plateau else ''} | {txt_p} | {statut} |")
     L.append("")
     L.append("- " + " ; ".join(f"{k} : {v}" for k, v in sorted(compte.items())) + ".")
+    L.append("- Périodes de conception (voir `JOURNAL.md`) : C-L a été retenue pour le papier le 28 nov. 2026 après "
+             "inspection de tout l'historique, et S4 et L7 le 15 nov. 2026 : leur backtest est dans l'échantillon et ne "
+             "les confirme pas. Seuls les trades papier postérieurs (C-L : depuis le 29 nov. 2026) peuvent le faire.")
     if not compte.get("validée hors échantillon"):
         L.append("- **Aucune stratégie validée hors échantillon.** Les stratégies « en papier » sont suivies pour "
                  "accumuler des trades, pas parce qu'elles ont fait leurs preuves.")
@@ -780,6 +802,12 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "(Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. "
              "Aucun financement n'est supposé quand il manque.")
     L.append(f"- Moitiés : avant et après le {t_milieu[:10]}. Coûts dégradés : frais doublés, glissement triplé.")
+    from simulation import GLISSEMENT_MARCHE, HYPOTHESES
+    L.append(f"- Hypothèses d'exécution (`simulation.HYPOTHESES`, modifiables par variable d'environnement) : "
+             f"glissement des ordres au marché sans stop (entrée à l'ouverture, sortie en fin de durée) "
+             f"{nb(GLISSEMENT_MARCHE * 100, 2)} %{' (optimiste : spread non collecté)' if GLISSEMENT_MARCHE == 0 else ''} ; "
+             f"ordre limite : {HYPOTHESES['ordre_limite']} ; stop et objectif dans la même bougie : "
+             f"{HYPOTHESES['stop_et_objectif_meme_bougie']}.")
     L.append("- Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain "
              "(Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur "
              "l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction "
@@ -910,6 +938,24 @@ def main() -> int:
         print("Backtest : données insuffisantes.")
         return 0
     texte, trades = rapport(*donnees)
+    try:
+        import verifications
+        texte += "\n".join(verifications.section(verifications.tout_verifier())) + "\n"
+    except Exception as e:  # noqa: BLE001 - les contrôles ne doivent jamais bloquer le rapport
+        texte += f"\n## Contrôles de fuite d'information et de profondeur d'historique\nContrôles impossibles : {e}\n"
+    try:                                             # manifeste de reproduction (code, versions, paramètres, données)
+        import manifeste
+        dossier_papier = os.path.dirname(os.environ.get("BTC_PLANS", os.path.join(RACINE, "papier", "plans.csv")))
+        entrees = manifeste.fichiers_donnees(("btc_jour.csv", "h4/*.csv", "peur_avidite.csv", "financement_kraken.csv",
+                                              "financement_deribit.csv", "macro.csv", "onchain.csv",
+                                              os.path.join(dossier_papier, "resultats.csv")))
+        m = manifeste.construire("backtest", manifeste.parametres_backtest(), entrees)
+        titre, reste = texte.split("\n", 1)
+        texte = f"{titre}\n\n{manifeste.ligne(m)}\n{reste}"
+        m["empreinte_resultat"] = manifeste.empreinte_texte(texte)
+        manifeste.ecrire(m)
+    except Exception as e:  # noqa: BLE001 - le manifeste ne doit jamais bloquer le rapport
+        print(f"Manifeste : échec ({e})")
     with open(sortie, "w", encoding="utf-8") as f:
         f.write(texte)
     trades.to_csv(os.path.join(RAPPORT, "trades.csv"), index=False, float_format="%.5g")

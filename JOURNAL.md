@@ -1,0 +1,34 @@
+# Journal des hypothèses
+
+Chaque décision qui touche une règle, un paramètre ou une convention, avec les données qui l'ont guidée. Règle :
+**une période qui a servi à concevoir ou modifier une règle ne compte plus comme test indépendant de cette règle.**
+Toute modification d'une règle crée une nouvelle version ; le décompte papier de la nouvelle version repart de zéro.
+Ce fichier est versionné : la date de chaque entrée est vérifiable dans l'historique Git.
+
+## Décisions
+
+| Date | Décision | Données regardées avant de décider | Conséquence pour l'interprétation |
+|---|---|---|---|
+| 15 nov. 2026 | Règles S4 (short si biais ≤ −5) et L7 (long si biais ≥ +5), plan du backtest (stop 4 %, objectif 6,5 %, 7 jours), suivies en papier | Backtest complet 2017-2026 | Le backtest de S4 et L7 est **dans l'échantillon** : seuls les trades papier à partir du 16 nov. 2026 les confirment |
+| 20 nov. 2026 | Condition éliminatoire du short (support, financement, peur) au déclenchement des shorts de Claude | Relevés de novembre 2026 | Ne s'applique qu'aux déclenchements postérieurs ; S4 et L7 n'y sont pas soumises |
+| 28 nov. 2026 | Biais v2 : on-chain et macro pris à la veille (`RETARD_JOURS`) | Délais de publication mesurés sur l'historique Git (16-28 nov.) ; décision méthodologique, prise avant de regarder l'effet sur les résultats | Le backtest de S4 a baissé (+0,24 → +0,07 R par trade) ; en papier, S4 et L7 notées « v2 » |
+| 28 nov. 2026 | Diagnostic de largeur des stops (ATR) dans le rapport papier | 3 plans clos de Claude | Diagnostic seulement, aucun plan ni résultat modifié |
+| 28 nov. 2026 | Grille de sensibilité du stop (0,5 à 3 ATR), régimes (moyenne 200 jours × ATR face à sa médiane de 180 jours), test global (Reality Check, SPA) | Définitions fixées sans optimisation, mais **après** avoir vu le backtest | Les régimes et la grille sont des diagnostics ; le test global les compte comme des essais supplémentaires |
+| 28 nov. 2026 | **C-L v1 suivie en papier** (configuration C-L du backtest telle quelle, paramètres figés) | Tout l'historique 2017-2026, dont la grille de sensibilité (C-L seule à avoir un plateau) et le test global (p ≈ 0,8) | **Choisie après inspection de tout l'historique : son backtest ne confirme rien.** Seuls les trades papier à partir du 29 nov. 2026 la mettent à l'épreuve |
+| 29 nov. 2026 | Plans C-L en papier : objectifs en R sur l'entrée réelle et bornes de distance au stop, comme `backtest.trades_h4` (aucun plan C-L n'était encore inscrit) | Contrôle de parité backtest / papier | Convention alignée avant le premier trade ; pas de nouvelle version |
+
+## Expérience prospective en cours (préinscrite le 29 nov. 2026)
+
+- **Règles** : S4 v2, L7 v2, CL v1, inscrites d'office par le robot (`papier/plans_regles.csv`), paramètres figés dans
+  `regles.py` et `backtest.py`. Plans de Claude : configuration notée dans `papier/configurations.csv` ou la note.
+- **Données de confirmation** : uniquement les trades entrés **après** le 29 nov. 2026 à 0 h UTC pour CL, après le
+  16 nov. 2026 pour S4 et L7 (v1 jusqu'au 28 nov., v2 ensuite ; la version est notée dans `resultats.csv`).
+- **Exécution évaluée** : perpétuel Kraken PF_XBTUSD en bougies d'une heure, frais et glissement de `simulation.py`.
+- **Critère, fixé avant tout résultat** : bilan à 30 trades clos par règle (puis 60, 100, tous les 50). Favorable si
+  l'intervalle à 95 % par tirage d'épisodes est entièrement au-dessus de 0 R, avec au moins 10 épisodes. Défavorable
+  (« dégradée ») si l'intervalle est entièrement sous 0 R. Sinon : pas de conclusion. Aucune conclusion entre deux
+  bilans.
+- **Interdit** : changer un paramètre d'une règle en cours d'expérience. Un changement = nouvelle version, décompte à
+  zéro, entrée dans ce journal.
+- **Rythme attendu** (backtest) : C-L ≈ 14 trades par an, L7 ≈ 11, S4 ≈ 5. Atteindre 30 trades clos prendra donc
+  de l'ordre de deux ans pour C-L : c'est le prix d'une confirmation honnête.

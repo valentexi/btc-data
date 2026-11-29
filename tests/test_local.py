@@ -664,6 +664,21 @@ def test_backtest():
              or "dépasse le hasard des tests multiples" in texte.split("## Comment lire")[0])
     verifier("backtest : pas de 'nan' dans le rapport", re.search(r"\bnan\b", texte.lower()) is None)
     hors_classement = texte.split("## Classement des stratégies")[0] + texte.split("## Classement des stratégies")[1].split("\n## ", 1)[-1]
+    import json
+    man = json.load(open(os.path.join(outils.RAPPORT, "manifeste_backtest.json"), encoding="utf-8"))
+    verifier("manifeste : identifiant, paramètres, graine, données et empreinte du résultat",
+             len(man["identifiant"]) == 12 and man["parametres"]["statistiques"]["graine"] == 0
+             and "glissement_ordres_marche" in man["parametres"]["execution"] and len(man["donnees"]) >= 5
+             and man["empreinte_resultat"] == __import__("manifeste").empreinte_texte(texte)
+             and man["identifiant"] in texte.split("\n")[2])
+    backtest.main()
+    texte2 = open(os.path.join(outils.RAPPORT, "backtest.md"), encoding="utf-8").read()
+    verifier("reproductibilité : deux lancements sur les mêmes données donnent le même rapport",
+             texte2.split("\n", 1)[1] == texte.split("\n", 1)[1])
+    verifier("backtest : contrôles de fuite propres sur les données de test",
+             "Aucune fuite détectée" in texte and "| C-L |" in texte.split("Parité backtest")[1].split("\n\n")[1]
+             and all(l.split("|")[3].strip() == "0" for l in texte.split("Parité backtest")[1].split("\n\n")[1].split("\n")[2:]
+                     if l.startswith("|")))
     verifier("backtest : aucun verdict « validé »", "validé" not in hors_classement.replace("n'est pas validé", "")
              and ("| validée hors échantillon |" not in texte or "dépasse le hasard des tests multiples" in texte))
 
@@ -996,13 +1011,26 @@ def test_papier_cl_et_classement():
                       "res20_prec": [101.0, 101.0, 102.0]})
     sig = regles.signal_cassure_resistance(J)
     pl = sig["plan"] if sig else {}
-    verifier("C-L : cassure en clôture du plus haut des 20 jours précédents",
-             sig is not None and proche(pl["stop"], round(102 * 0.985, 1)) and proche(pl["d"], (104 - 100.47) / 104, 1e-3)
-             and pl["obj2"] > pl["obj1"] > 104, str(pl))
+    verifier("C-L : cassure en clôture du plus haut des 20 jours précédents, stop de structure et objectifs en R",
+             sig is not None and proche(pl["stop"], 102 * 0.985) and proche(pl["d"], (104 - 100.47) / 104, 1e-3)
+             and pl["obj1_r"] == backtest.M1 and pl["obj2_r"] == backtest.M2 and pl["d_max"] == 0.06, str(pl))
     verifier("C-L : pas de signal si la veille était déjà au-dessus",
              regles.signal_cassure_resistance(J.assign(cloture=[99.0, 103.0, 104.0])) is None)
     loin = regles.signal_cassure_resistance(J.assign(cloture=[99.0, 100.0, 120.0]))
-    verifier("C-L : stop à plus de 6 % = pas de trade", loin is not None and loin["plan"] is None)
+    verifier("C-L : stop estimé à plus de 6 % signalé (décidé à l'entrée réelle)", loin is not None and loin["raison"])
+    # Mode « objectifs en R » du papier : comme backtest.trades_h4, sur l'entrée réelle
+    Bc = bougies([(104, 105, 103.5, 104.5), (104.5, 110, 104, 109.5), (109.5, 113, 109, 112.5), (112.5, 112.5, 112.5, 112.5)])
+    base_r = {"id": "CL-r", "regle": "CL", "cree_utc": "2024-01-01T00:00", "sens": "long", "declencheur": "immediat",
+              "stop": "100.47", "obj1_r": "1.2", "obj2_r": "2.4", "d_min": "0.015", "d_max": "0.06",
+              "sortie_utc": "2024-01-06T00:00", "expire_utc": "2024-01-01T06:00", "risque_eur": "2.5"}
+    r = papier.evaluer(base_r, Bc)
+    d = (104 - 100.47) / 104
+    verifier("papier, objectifs en R : calculés sur l'entrée réelle", r["etat"] == "clos"
+             and proche(r["obj2_calcule"], 104 * (1 + 2.4 * d)), f"{r['etat']} {r['obj2_calcule']}")
+    verifier("papier, objectifs en R : stop trop loin à l'entrée = annulé",
+             papier.evaluer({**base_r, "stop": "97"}, Bc)["etat"] == "annulé : stop trop loin à l'entrée")
+    r = papier.evaluer({**base_r, "stop": "103"}, Bc)
+    verifier("papier, objectifs en R : stop trop proche ramené à 1,5 %", proche(r["stop_calcule"], 104 * 0.985))
     juste = regles.signal_cassure_resistance(J.assign(cloture=[99.0, 100.0, 102.01]))
     verifier("C-L : distance au stop d'au moins 1,5 %", juste["plan"]["d"] >= 0.015, f"{juste['plan']['d']:.4f}")
     # Plan C-L à niveaux, rejoué en papier (stop et objectifs en dollars, sortie à 5 jours)
@@ -1052,7 +1080,39 @@ def test_risque():
     verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 0,25 % (2 €) |" in L, L[:200])
 
 
+def test_fusionner_tracabilite():
+    os.environ["BTC_MAINTENANT"] = "2024-03-01T10:00"
+    nom = "essai_trace.csv"
+    for f in (nom, outils.REVISIONS, outils.PREMIERE_VUE):
+        if os.path.exists(outils.chemin(f)):
+            os.remove(outils.chemin(f))
+    base = pd.DataFrame({"date": ["2024-01-01", "2024-01-02", "2024-01-03"], "cloture": [10.0, 11.0, 12.0]})
+    outils.fusionner(nom, base, source="Coinbase")
+    vue = pd.read_csv(outils.chemin(outils.PREMIERE_VUE))
+    verifier("traçabilité : première collecte notée pour chaque nouvelle ligne",
+             len(vue) == 3 and (vue["premiere_vue_utc"] == "2024-03-01T10:00:00Z").all())
+    os.environ["BTC_MAINTENANT"] = "2024-03-02T10:00"
+    t = outils.fusionner(nom, pd.DataFrame({"date": ["2024-01-02", "2024-01-03", "2024-01-04"],
+                                             "cloture": [11.5, 12.0, 13.0]}), source="Kraken (secours)",
+                         combler_seulement=True)
+    verifier("traçabilité : le secours comble sans écraser", list(t["cloture"]) == [10.0, 11.0, 12.0, 13.0]
+             and list(t["source"]) == ["Coinbase"] * 3 + ["Kraken (secours)"], str(list(t["source"])))
+    t = outils.fusionner(nom, pd.DataFrame({"date": ["2024-01-02"], "cloture": [11.2]}), source="Coinbase")
+    rev = pd.read_csv(outils.chemin(outils.REVISIONS), dtype=str)
+    verifier("traçabilité : une valeur passée révisée est consignée", len(rev) == 1 and rev["colonne"].iat[0] == "cloture"
+             and float(rev["ancien"].iat[0]) == 11.0 and float(rev["nouveau"].iat[0]) == 11.2, rev.to_string())
+    outils.fusionner(nom, pd.DataFrame({"date": ["2024-01-04"], "cloture": [13.4]}), source="Kraken (secours)")
+    verifier("traçabilité : la date la plus récente peut encore se former, sans révision consignée",
+             len(pd.read_csv(outils.chemin(outils.REVISIONS))) == 1)
+    vue = pd.read_csv(outils.chemin(outils.PREMIERE_VUE))
+    verifier("traçabilité : une ligne déjà vue n'est pas renotée", len(vue) == 4)
+    del os.environ["BTC_MAINTENANT"]
+    for f in (nom, outils.REVISIONS, outils.PREMIERE_VUE):
+        os.remove(outils.chemin(f))
+
+
 if __name__ == "__main__":
+    test_fusionner_tracabilite()
     test_risque()
     test_papier_cl_et_classement()
     test_regimes()

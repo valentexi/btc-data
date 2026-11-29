@@ -156,14 +156,16 @@ def _prix_kraken() -> pd.DataFrame:
 
 
 def src_prix():
-    note = "(Coinbase)"
+    # Secours Kraken (29 nov. 2026) : ne fait que combler les jours manquants, sans écraser une clôture Coinbase ;
+    # chaque ligne garde sa provenance (colonne source). Avant, il réécrivait jusqu'à 720 jours de lignes Coinbase.
+    note, source, combler = "(Coinbase)", "Coinbase", False
     try:
         df = _prix_coinbase()
     except Exception as e:  # noqa: BLE001
         df = _prix_kraken()
-        note = f"(secours Kraken, Coinbase en échec : {e})"
+        note, source, combler = f"(secours Kraken, Coinbase en échec : {e})", "Kraken (secours)", True
     df = df[df["date"] < aujourd_hui()]  # la bougie du jour n'est pas terminée
-    return fusionner("btc_jour.csv", df), note
+    return fusionner("btc_jour.csv", df, source=source, combler_seulement=combler), note
 
 
 def fred(serie: str, debut: str = DEBUT) -> pd.DataFrame:
@@ -493,10 +495,12 @@ def src_h4():
         d0 = min(d0, maintenant() - dt.timedelta(days=60))
     lignes, note = _heures_coinbase(d0, maintenant())
     source = "(Coinbase, heures agrégées"
+    combler, provenance = False, "Coinbase"
     if lignes:
         df = agreger_h4(lignes, maintenant())
         enregistrer_heures(lignes, maintenant())
-    else:  # secours : Kraken ne donne que les 720 dernières bougies de 4 heures
+    else:  # secours : Kraken ne donne que les 720 dernières bougies de 4 heures ; il comble, sans écraser Coinbase
+        combler, provenance = True, "Kraken (secours)"
         j = get("https://api.kraken.com/0/public/OHLC", {"pair": "XBTUSD", "interval": 240}).json()
         cle = [k for k in j["result"] if k != "last"][0]
         df = pd.DataFrame([{
@@ -507,7 +511,7 @@ def src_h4():
         source = "(secours Kraken"
     if df.empty:
         raise RuntimeError("aucune bougie de 4 heures" + note)
-    ecrire_h4(df)
+    ecrire_h4(df, source=provenance, combler_seulement=combler)
     tout = lire_h4()
     return tout, f"{source}{note})"
 
@@ -879,8 +883,8 @@ def lecture_mecanique(p: pd.DataFrame | None, der: pd.DataFrame | None, pa: pd.D
         cl = regles.signal_cassure_resistance(J)
         L.append("- Règle CL (long sur cassure en clôture du plus haut des 20 jours, suivie en papier depuis le "
                  f"{regles.DEBUT_CL}) : " + ("pas de signal à cette clôture" if cl is None else
-                 (f"**signal** (cassure de {prix(cl['niveau'], fx)}), plan inscrit d'office" if cl["plan"] else
-                  f"cassure de {prix(cl['niveau'], fx)} mais {cl['raison']}")) + ".")
+                 f"**signal** (cassure de {prix(cl['niveau'], fx)}), plan inscrit d'office"
+                 + (f" ({cl['raison']})" if cl["raison"] else "")) + ".")
     except Exception as e:  # noqa: BLE001
         L.append(f"- Règle CL : indisponible ({e}).")
     try:

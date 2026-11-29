@@ -13,13 +13,36 @@ Résultat en R : 1 R = perte quand le stop saute, frais et glissement compris.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
-FRAIS = 0.0005        # 0,05 % par ordre au marché (barème Kraken, premier palier)
-GLISSEMENT = 0.0010   # 0,10 % sur toute sortie par stop
-FRAIS_STRESS = 0.0010       # conditions dégradées : frais doublés
-GLISSEMENT_STRESS = 0.0030  # et glissement triplé
+
+def _param(nom: str, defaut: float) -> float:
+    """Hypothèse d'exécution, modifiable par variable d'environnement (BTC_<NOM>) ; enregistrée dans le manifeste."""
+    v = os.environ.get(f"BTC_{nom}")
+    return float(v) if v not in (None, "") else defaut
+
+
+# Hypothèses d'exécution (toutes listées dans rapport/backtest.md et rapport/manifeste.json) :
+FRAIS = _param("FRAIS", 0.0005)              # 0,05 % par ordre (barème Kraken, premier palier), à l'entrée et à la sortie
+GLISSEMENT = _param("GLISSEMENT", 0.0010)    # 0,10 % sur toute sortie par stop (ordre stop exécuté au marché)
+# Glissement des ordres au marché sans stop : entrée à l'ouverture, sortie à la clôture en fin de durée. 0 par défaut
+# (hypothèse optimiste, déclarée comme telle) : l'écart perpétuel/comptant mesuré est de 0,01 % en médiane, mais le
+# spread réel n'est pas collecté.
+GLISSEMENT_MARCHE = _param("GLISSEMENT_MARCHE", 0.0)
+FRAIS_STRESS = _param("FRAIS_STRESS", 0.0010)              # conditions dégradées : frais doublés
+GLISSEMENT_STRESS = _param("GLISSEMENT_STRESS", 0.0030)    # et glissement triplé
+HYPOTHESES = {
+    "frais_par_ordre": FRAIS, "glissement_sortie_stop": GLISSEMENT, "glissement_ordres_marche": GLISSEMENT_MARCHE,
+    "frais_stress": FRAIS_STRESS, "glissement_stress": GLISSEMENT_STRESS,
+    "stop_et_objectif_meme_bougie": "stop compté", "ouverture_au_dela_du_stop": "sortie à l'ouverture",
+    "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; sa bougie d'exécution ne compte pas "
+                    "pour les objectifs",
+    "financement": "réel, réparti également sur les bougies du jour ; jamais supposé quand il manque",
+    "entree": "ouverture de la bougie qui suit le signal",
+}
 
 
 def barres(h4: pd.DataFrame, fin_jour: dict[str, float] | None = None, pas_h: int = 4) -> dict:
@@ -98,9 +121,10 @@ def simuler(B: dict, i: int, sens: int, stop: float, obj1: float | None, obj2: f
     if ouvert:                                                # sortie à la clôture de la dernière bougie
         brut += reste * sens * (c[j] / E - 1)
         motif = "durée" if (obj1 is None or reste == 1.0) else "objectif 1 puis durée"
-    risque = d + 2 * FRAIS + GLISSEMENT
-    net = brut - 2 * FRAIS - GLISSEMENT * part_stop
-    net_stress = brut - 2 * FRAIS_STRESS - GLISSEMENT_STRESS * part_stop
+    marche = (1.0 if entree is None else 0.0) + (reste if ouvert else 0.0)    # parts traitées au marché sans stop
+    risque = d + 2 * FRAIS + GLISSEMENT + GLISSEMENT_MARCHE
+    net = brut - 2 * FRAIS - GLISSEMENT * part_stop - GLISSEMENT_MARCHE * marche
+    net_stress = brut - 2 * FRAIS_STRESS - GLISSEMENT_STRESS * part_stop - GLISSEMENT_MARCHE * marche
     return {
         "i": i, "j": j, "sens": sens, "entree": E, "stop": stop, "d": d,
         "t_entree": B["date"][i], "t_sortie": B["date"][j],

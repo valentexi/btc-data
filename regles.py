@@ -81,8 +81,9 @@ def biais_du_jour(J: pd.DataFrame | None = None, jours: int = 7) -> dict | None:
 def signal_cassure_resistance(J: pd.DataFrame) -> dict | None:
     """Signal C-L à la dernière clôture journalière, calculé exactement comme au backtest (configurations_h4).
 
-    Renvoie le niveau cassé, la clôture et le plan (stop, objectifs, en dollars), ou None sans signal. L'entrée
-    réelle est l'ouverture de 0 h UTC ; le plan est calculé sur la clôture, son équivalent sur un marché continu."""
+    Renvoie le niveau cassé, la clôture et le plan, ou None sans signal. Comme au backtest, le stop de structure est
+    en dollars et les objectifs en R : distance au stop et objectifs sont calculés par papier.evaluer sur l'entrée
+    réelle (ouverture de 0 h UTC), avec les mêmes bornes. `d` n'est qu'une estimation sur la clôture."""
     if J is None or len(J) < 3:
         return None
     c, niv = J["cloture"], J["res20_prec"]
@@ -92,13 +93,10 @@ def signal_cassure_resistance(J: pd.DataFrame) -> dict | None:
     E, L_ = float(c.iat[k]), float(niv.iat[k])
     stop = L_ * (1 - MARGE_CASSURE)
     d = (E - stop) / E
-    if d > D_MAX_CL:
-        return {"jour": str(J["date"].iat[k]), "niveau": L_, "cloture": E, "plan": None,
-                "raison": f"stop trop loin ({d:.1%}), pas de trade comme au backtest"}
-    if d < D_MIN_CL:
-        d, stop = D_MIN_CL, E * (1 - D_MIN_CL)
-    return {"jour": str(J["date"].iat[k]), "niveau": L_, "cloture": E, "raison": "",
-            "plan": {"stop": round(stop, 1), "obj1": round(E * (1 + M1 * d), 1), "obj2": round(E * (1 + M2 * d), 1),
+    raison = f"stop estimé à {d:.1%} de la clôture, au-delà de {D_MAX_CL:.0%} : sans doute pas de trade" \
+        if d > D_MAX_CL else ""
+    return {"jour": str(J["date"].iat[k]), "niveau": L_, "cloture": E, "raison": raison,
+            "plan": {"stop": stop, "obj1_r": M1, "obj2_r": M2, "d_min": D_MIN_CL, "d_max": D_MAX_CL,
                      "duree_h": BARRES_MAX * 4, "d": d}}
 
 

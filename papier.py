@@ -83,7 +83,10 @@ COLONNES = ["id", "cree_utc", "source", "sens", "declencheur", "zone_bas", "zone
 # Colonnes ajoutées le 28 nov. 2026 (strategie, version ; stop, obj1, obj2, sortie_utc pour les règles à niveaux) :
 # vides sur les lignes antérieures, elles ne changent pas leur empreinte (voir `empreinte`).
 COLONNES_REGLES = ["id", "regle", "cree_utc", "source", "sens", "declencheur", "stop_pct", "obj_pct", "duree_h",
-                   "expire_utc", "risque_eur", "biais", "note", "stop", "obj1", "obj2", "sortie_utc", "version"]
+                   "expire_utc", "risque_eur", "biais", "note", "stop", "obj1", "obj2", "sortie_utc", "version",
+                   "obj1_r", "obj2_r", "d_min", "d_max"]
+# obj1_r, obj2_r (29 nov. 2026) : objectifs en R, calculés sur l'entrée réelle comme au backtest (configurations 4 h) ;
+# d_min, d_max : bornes de la distance au stop (plus proche : ramené à d_min ; plus loin : pas de trade).
 ENTRES = ("clos", "ouvert")
 
 # Depuis cette heure (UTC), les nouveaux plans sont rejoués sur les bougies du contrat perpétuel Kraken.
@@ -245,7 +248,9 @@ def evaluer(plan: dict, B: dict, annule: pd.Timestamp | None = None, fin_h: pd.S
     res = {"id": plan["id"], "sens": "long" if sens == 1 else "short", "etat": "", "t_entree": "", "prix_entree": np.nan,
            "t_sortie": "", "motif": "", "R": np.nan, "R_fin": np.nan, "eur": np.nan, "detail": "", "t_declenche": "",
            "stop_calcule": np.nan, "obj2_calcule": np.nan}
-    if cree is None or (not relatif and (stop is None or obj2 is None)):
+    obj1_r, obj2_r = _f(plan.get("obj1_r")), _f(plan.get("obj2_r"))
+    en_r = obj2_r is not None and stop is not None
+    if cree is None or (not relatif and not en_r and (stop is None or obj2 is None)):
         res["etat"] = "plan incomplet"
         return res
     if annule is not None:
@@ -345,6 +350,18 @@ def evaluer(plan: dict, B: dict, annule: pd.Timestamp | None = None, fin_h: pd.S
         res.update({"etat": "annulé : entrée trop éloignée du prix prévu", "t_entree": str(B["date"][i]),
                     "detail": f"ouverture à {E:,.0f} $ pour {entree_prevue:,.0f} $ prévus".replace(",", " ")})
         return res
+    if en_r:                                         # comme backtest.trades_h4 : distance bornée, objectifs en R
+        d_min, d_max = _f(plan.get("d_min")), _f(plan.get("d_max"))
+        d = sens * (E - stop) / E
+        if d_max is not None and d > d_max:
+            res.update({"etat": "annulé : stop trop loin à l'entrée", "t_entree": str(B["date"][i]),
+                        "detail": f"distance au stop {d:.2%} à l'entrée, au-delà de {d_max:.0%}".replace(".", ",")})
+            return res
+        if d_min is not None and 0 < d < d_min:
+            d, stop = d_min, E * (1 - sens * d_min)
+        obj1 = E * (1 + sens * obj1_r * d) if obj1_r is not None else None
+        obj2 = E * (1 + sens * obj2_r * d)
+        res["stop_calcule"], res["obj2_calcule"] = stop, obj2
     if relatif:
         stop, obj1, obj2 = E * (1 - sens * stop_pct), None, E * (1 + sens * obj_pct)
         fin_duree = pd.Timestamp(debut[i], tz="UTC") + pd.Timedelta(hours=duree_h or 168)
@@ -482,12 +499,13 @@ def generer_regles(regles_df: pd.DataFrame, evals: dict, quand: pd.Timestamp) ->
             nouveaux.append({
                 "id": ident, "regle": "CL", "cree_utc": cloture.strftime("%Y-%m-%dT%H:%M"),
                 "source": "règle C-L : long sur cassure d'une résistance en clôture journalière", "sens": "long",
-                "declencheur": "immediat", "stop": pl["stop"], "obj1": pl["obj1"], "obj2": pl["obj2"],
+                "declencheur": "immediat", "stop": pl["stop"], "obj1_r": pl["obj1_r"], "obj2_r": pl["obj2_r"],
+                "d_min": pl["d_min"], "d_max": pl["d_max"],
                 "sortie_utc": (cloture + pd.Timedelta(hours=pl["duree_h"])).strftime("%Y-%m-%dT%H:%M"),
                 "expire_utc": (cloture + pd.Timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M"), "risque_eur": 2.5,
                 "biais": int(b["biais"]) if b["biais"] == b["biais"] else "",
                 "note": f"cassure du plus haut des 20 jours ({cl['niveau']:.0f} $) en clôture du {jour} à "
-                        f"{cl['cloture']:.0f} $ ; stop à {pl['d']:.2%}", "version": regles.VERSION_CL,
+                        f"{cl['cloture']:.0f} $ ; stop estimé à {pl['d']:.2%} de la clôture", "version": regles.VERSION_CL,
             })
     if not nouveaux:
         return regles_df
@@ -1059,8 +1077,26 @@ def main() -> int:
     L.append("Un plan « ouvert » affiche son résultat provisoire à la dernière clôture. Résultats hors financement "
              "quand celui de Kraken n'est pas encore publié pour la période.")
     L.append("")
+    texte = "\n".join(L)
+    try:                                             # manifeste de reproduction
+        import manifeste
+        import simulation
+        entrees = manifeste.fichiers_donnees(("h4/*.csv", "h1_recent.csv", "h1_kraken.csv", "financement_kraken.csv",
+                                              "financement_kraken_h.csv", "btc_jour.csv", "peur_avidite.csv",
+                                              os.path.join(DOSSIER, "*.csv")))
+        params = {"execution": simulation.HYPOTHESES, "maintenant_utc": quand.isoformat(),
+                  "papier": {"ECART_MAX": ECART_MAX, "DEBUT_KRAKEN": DEBUT_KRAKEN,
+                             "DEBUT_CONTROLE_SHORT": DEBUT_CONTROLE_SHORT, "PALIERS": PALIERS, "ATR_N": ATR_N,
+                             "STOP_ATR_MIN": STOP_ATR_MIN, "DELAI_SCENARIO_H": DELAI_SCENARIO_H}}
+        m = manifeste.construire("papier", params, entrees)
+        titre, reste = texte.split("\n", 1)
+        texte = f"{titre}\n\n{manifeste.ligne(m)}\n{reste}"
+        m["empreinte_resultat"] = manifeste.empreinte_texte(texte)
+        manifeste.ecrire(m)
+    except Exception as e:  # noqa: BLE001 - le manifeste ne doit jamais bloquer le suivi
+        print(f"Manifeste : échec ({e})")
     with open(sortie, "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+        f.write(texte)
     print(f"Papier : {len(C)} plans de Claude ({n} comptés clos), {len(G)} plans de règles, {len(anomalies)} anomalie(s).")
     return 0
 

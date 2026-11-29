@@ -1,0 +1,1221 @@
+fichier,date,premiere_vue_utc
+actifs.csv,2026-11-14,2026-11-15T08:47:20Z
+actifs.csv,2026-11-15,2026-11-16T13:11:37Z
+actifs.csv,2026-11-16,2026-11-17T00:46:51Z
+actifs.csv,2026-11-17,2026-11-18T10:03:54Z
+actifs.csv,2026-11-18,2026-11-19T08:42:44Z
+actifs.csv,2026-11-19,2026-11-20T09:57:36Z
+actifs.csv,2026-11-20,2026-11-21T00:46:51Z
+actifs.csv,2026-11-21,2026-11-22T09:44:54Z
+actifs.csv,2026-11-22,2026-11-23T07:25:46Z
+actifs.csv,2026-11-23,2026-11-24T04:43:55Z
+actifs.csv,2026-11-24,2026-11-25T00:36:35Z
+actifs.csv,2026-11-25,2026-11-26T02:47:12Z
+actifs.csv,2026-11-26,2026-11-27T14:26:23Z
+actifs.csv,2026-11-27,2026-11-28T06:41:00Z
+actifs.csv,2026-11-28,2026-11-29T13:15:25Z
+btc_jour.csv,2026-11-14,2026-11-15T00:47:15Z
+btc_jour.csv,2026-11-15,2026-11-16T06:16:42Z
+btc_jour.csv,2026-11-16,2026-11-17T00:46:51Z
+btc_jour.csv,2026-11-17,2026-11-18T01:35:47Z
+btc_jour.csv,2026-11-18,2026-11-19T01:07:47Z
+btc_jour.csv,2026-11-19,2026-11-20T01:14:35Z
+btc_jour.csv,2026-11-20,2026-11-21T00:46:51Z
+btc_jour.csv,2026-11-21,2026-11-22T02:11:23Z
+btc_jour.csv,2026-11-22,2026-11-23T06:40:31Z
+btc_jour.csv,2026-11-23,2026-11-24T04:43:55Z
+btc_jour.csv,2026-11-24,2026-11-25T00:36:35Z
+btc_jour.csv,2026-11-25,2026-11-26T02:47:12Z
+btc_jour.csv,2026-11-26,2026-11-27T04:57:32Z
+btc_jour.csv,2026-11-27,2026-11-28T06:41:00Z
+btc_jour.csv,2026-11-28,2026-11-29T03:42:22Z
+dvol.csv,2026-11-14,2026-11-15T00:47:15Z
+dvol.csv,2026-11-15,2026-11-16T06:16:42Z
+dvol.csv,2026-11-16,2026-11-17T00:46:51Z
+dvol.csv,2026-11-17,2026-11-18T01:35:47Z
+dvol.csv,2026-11-18,2026-11-19T01:07:47Z
+dvol.csv,2026-11-19,2026-11-20T01:14:35Z
+dvol.csv,2026-11-20,2026-11-21T00:46:51Z
+dvol.csv,2026-11-21,2026-11-22T02:11:23Z
+dvol.csv,2026-11-22,2026-11-23T06:40:31Z
+dvol.csv,2026-11-23,2026-11-24T04:43:55Z
+dvol.csv,2026-11-24,2026-11-25T00:36:35Z
+dvol.csv,2026-11-25,2026-11-26T02:47:12Z
+dvol.csv,2026-11-26,2026-11-27T04:57:32Z
+dvol.csv,2026-11-27,2026-11-28T06:41:00Z
+dvol.csv,2026-11-28,2026-11-29T03:42:22Z
+eurusd.csv,2026-11-16,2026-11-16T16:57:39Z
+eurusd.csv,2026-11-17,2026-11-17T18:30:21Z
+eurusd.csv,2026-11-18,2026-11-18T18:49:14Z
+eurusd.csv,2026-11-19,2026-11-19T15:09:38Z
+eurusd.csv,2026-11-20,2026-11-20T18:34:43Z
+eurusd.csv,2026-11-23,2026-11-23T15:17:33Z
+eurusd.csv,2026-11-24,2026-11-24T15:21:03Z
+eurusd.csv,2026-11-25,2026-11-25T15:02:26Z
+eurusd.csv,2026-11-26,2026-11-26T22:04:52Z
+eurusd.csv,2026-11-27,2026-11-27T14:57:36Z
+financement_deribit.csv,2026-11-15,2026-11-16T06:16:42Z
+financement_deribit.csv,2026-11-16,2026-11-17T00:46:51Z
+financement_deribit.csv,2026-11-17,2026-11-18T01:35:47Z
+financement_deribit.csv,2026-11-18,2026-11-19T01:07:47Z
+financement_deribit.csv,2026-11-19,2026-11-20T01:14:35Z
+financement_deribit.csv,2026-11-20,2026-11-21T00:46:51Z
+financement_deribit.csv,2026-11-21,2026-11-22T02:11:23Z
+financement_deribit.csv,2026-11-22,2026-11-23T06:40:31Z
+financement_deribit.csv,2026-11-23,2026-11-24T04:43:55Z
+financement_deribit.csv,2026-11-24,2026-11-25T00:36:35Z
+financement_deribit.csv,2026-11-25,2026-11-26T02:47:12Z
+financement_deribit.csv,2026-11-26,2026-11-27T04:57:32Z
+financement_deribit.csv,2026-11-27,2026-11-28T06:41:00Z
+financement_deribit.csv,2026-11-28,2026-11-29T03:42:22Z
+financement_kraken.csv,2026-11-14,2026-11-15T00:47:15Z
+financement_kraken.csv,2026-11-15,2026-11-16T06:16:42Z
+financement_kraken.csv,2026-11-16,2026-11-17T00:46:51Z
+financement_kraken.csv,2026-11-17,2026-11-18T01:35:47Z
+financement_kraken.csv,2026-11-18,2026-11-19T01:07:47Z
+financement_kraken.csv,2026-11-19,2026-11-20T01:14:35Z
+financement_kraken.csv,2026-11-20,2026-11-21T00:46:51Z
+financement_kraken.csv,2026-11-21,2026-11-22T02:11:23Z
+financement_kraken.csv,2026-11-22,2026-11-23T06:40:31Z
+financement_kraken.csv,2026-11-23,2026-11-24T04:43:55Z
+financement_kraken.csv,2026-11-24,2026-11-25T00:36:35Z
+financement_kraken.csv,2026-11-25,2026-11-26T02:47:12Z
+financement_kraken.csv,2026-11-26,2026-11-27T04:57:32Z
+financement_kraken.csv,2026-11-27,2026-11-28T06:41:00Z
+financement_kraken.csv,2026-11-28,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-15 14:00,2026-11-15T15:38:28Z
+financement_kraken_h.csv,2026-11-15 15:00,2026-11-15T15:38:28Z
+financement_kraken_h.csv,2026-11-15 16:00,2026-11-15T18:13:39Z
+financement_kraken_h.csv,2026-11-15 17:00,2026-11-15T18:13:39Z
+financement_kraken_h.csv,2026-11-15 18:00,2026-11-15T18:13:39Z
+financement_kraken_h.csv,2026-11-15 19:00,2026-11-15T23:22:55Z
+financement_kraken_h.csv,2026-11-15 20:00,2026-11-15T23:22:55Z
+financement_kraken_h.csv,2026-11-15 21:00,2026-11-15T23:22:55Z
+financement_kraken_h.csv,2026-11-15 22:00,2026-11-15T23:22:55Z
+financement_kraken_h.csv,2026-11-15 23:00,2026-11-15T23:22:55Z
+financement_kraken_h.csv,2026-11-16 00:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 01:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 02:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 03:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 04:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 05:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 06:00,2026-11-16T06:16:42Z
+financement_kraken_h.csv,2026-11-16 07:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 08:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 09:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 10:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 11:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 12:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 13:00,2026-11-16T13:11:37Z
+financement_kraken_h.csv,2026-11-16 14:00,2026-11-16T16:57:39Z
+financement_kraken_h.csv,2026-11-16 15:00,2026-11-16T16:57:39Z
+financement_kraken_h.csv,2026-11-16 16:00,2026-11-16T16:57:39Z
+financement_kraken_h.csv,2026-11-16 17:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 18:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 19:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 20:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 21:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 22:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-16 23:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-17 00:00,2026-11-17T00:46:51Z
+financement_kraken_h.csv,2026-11-17 01:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 02:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 03:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 04:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 05:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 06:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 07:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 08:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 09:00,2026-11-17T09:08:37Z
+financement_kraken_h.csv,2026-11-17 10:00,2026-11-17T13:54:13Z
+financement_kraken_h.csv,2026-11-17 11:00,2026-11-17T13:54:13Z
+financement_kraken_h.csv,2026-11-17 12:00,2026-11-17T13:54:13Z
+financement_kraken_h.csv,2026-11-17 13:00,2026-11-17T13:54:13Z
+financement_kraken_h.csv,2026-11-17 14:00,2026-11-17T14:34:15Z
+financement_kraken_h.csv,2026-11-17 15:00,2026-11-17T18:30:21Z
+financement_kraken_h.csv,2026-11-17 16:00,2026-11-17T18:30:21Z
+financement_kraken_h.csv,2026-11-17 17:00,2026-11-17T18:30:21Z
+financement_kraken_h.csv,2026-11-17 18:00,2026-11-17T18:30:21Z
+financement_kraken_h.csv,2026-11-17 19:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-17 20:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-17 21:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-17 22:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-17 23:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-18 00:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-18 01:00,2026-11-18T01:35:47Z
+financement_kraken_h.csv,2026-11-18 02:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 03:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 04:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 05:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 06:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 07:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 08:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 09:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 10:00,2026-11-18T10:03:54Z
+financement_kraken_h.csv,2026-11-18 11:00,2026-11-18T13:30:07Z
+financement_kraken_h.csv,2026-11-18 12:00,2026-11-18T13:30:07Z
+financement_kraken_h.csv,2026-11-18 13:00,2026-11-18T13:30:07Z
+financement_kraken_h.csv,2026-11-18 14:00,2026-11-18T14:52:06Z
+financement_kraken_h.csv,2026-11-18 15:00,2026-11-18T18:49:14Z
+financement_kraken_h.csv,2026-11-18 16:00,2026-11-18T18:49:14Z
+financement_kraken_h.csv,2026-11-18 17:00,2026-11-18T18:49:14Z
+financement_kraken_h.csv,2026-11-18 18:00,2026-11-18T18:49:14Z
+financement_kraken_h.csv,2026-11-18 19:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-18 20:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-18 21:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-18 22:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-18 23:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-19 00:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-19 01:00,2026-11-19T01:07:47Z
+financement_kraken_h.csv,2026-11-19 02:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 03:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 04:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 05:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 06:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 07:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 08:00,2026-11-19T08:42:44Z
+financement_kraken_h.csv,2026-11-19 09:00,2026-11-19T13:57:54Z
+financement_kraken_h.csv,2026-11-19 10:00,2026-11-19T13:57:54Z
+financement_kraken_h.csv,2026-11-19 11:00,2026-11-19T13:57:54Z
+financement_kraken_h.csv,2026-11-19 12:00,2026-11-19T13:57:54Z
+financement_kraken_h.csv,2026-11-19 13:00,2026-11-19T13:57:54Z
+financement_kraken_h.csv,2026-11-19 14:00,2026-11-19T15:09:38Z
+financement_kraken_h.csv,2026-11-19 15:00,2026-11-19T15:09:38Z
+financement_kraken_h.csv,2026-11-19 16:00,2026-11-19T18:12:49Z
+financement_kraken_h.csv,2026-11-19 17:00,2026-11-19T18:12:49Z
+financement_kraken_h.csv,2026-11-19 18:00,2026-11-19T18:12:49Z
+financement_kraken_h.csv,2026-11-19 19:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-19 20:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-19 21:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-19 22:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-19 23:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-20 00:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-20 01:00,2026-11-20T01:14:35Z
+financement_kraken_h.csv,2026-11-20 02:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 03:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 04:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 05:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 06:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 07:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 08:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 09:00,2026-11-20T09:57:36Z
+financement_kraken_h.csv,2026-11-20 10:00,2026-11-20T13:08:22Z
+financement_kraken_h.csv,2026-11-20 11:00,2026-11-20T13:08:22Z
+financement_kraken_h.csv,2026-11-20 12:00,2026-11-20T13:08:22Z
+financement_kraken_h.csv,2026-11-20 13:00,2026-11-20T13:08:22Z
+financement_kraken_h.csv,2026-11-20 14:00,2026-11-20T18:34:43Z
+financement_kraken_h.csv,2026-11-20 15:00,2026-11-20T18:34:43Z
+financement_kraken_h.csv,2026-11-20 16:00,2026-11-20T18:34:43Z
+financement_kraken_h.csv,2026-11-20 17:00,2026-11-20T18:34:43Z
+financement_kraken_h.csv,2026-11-20 18:00,2026-11-20T18:34:43Z
+financement_kraken_h.csv,2026-11-20 19:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-20 20:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-20 21:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-20 22:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-20 23:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-21 00:00,2026-11-21T00:46:51Z
+financement_kraken_h.csv,2026-11-21 01:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 02:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 03:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 04:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 05:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 06:00,2026-11-21T06:40:10Z
+financement_kraken_h.csv,2026-11-21 07:00,2026-11-21T08:14:50Z
+financement_kraken_h.csv,2026-11-21 08:00,2026-11-21T08:14:50Z
+financement_kraken_h.csv,2026-11-21 09:00,2026-11-21T13:04:44Z
+financement_kraken_h.csv,2026-11-21 10:00,2026-11-21T13:04:44Z
+financement_kraken_h.csv,2026-11-21 11:00,2026-11-21T13:04:44Z
+financement_kraken_h.csv,2026-11-21 12:00,2026-11-21T13:04:44Z
+financement_kraken_h.csv,2026-11-21 13:00,2026-11-21T13:04:44Z
+financement_kraken_h.csv,2026-11-21 14:00,2026-11-21T16:45:35Z
+financement_kraken_h.csv,2026-11-21 15:00,2026-11-21T16:45:35Z
+financement_kraken_h.csv,2026-11-21 16:00,2026-11-21T16:45:35Z
+financement_kraken_h.csv,2026-11-21 17:00,2026-11-21T17:27:52Z
+financement_kraken_h.csv,2026-11-21 18:00,2026-11-21T22:10:30Z
+financement_kraken_h.csv,2026-11-21 19:00,2026-11-21T22:10:30Z
+financement_kraken_h.csv,2026-11-21 20:00,2026-11-21T22:10:30Z
+financement_kraken_h.csv,2026-11-21 21:00,2026-11-21T22:10:30Z
+financement_kraken_h.csv,2026-11-21 22:00,2026-11-21T22:10:30Z
+financement_kraken_h.csv,2026-11-21 23:00,2026-11-22T02:11:23Z
+financement_kraken_h.csv,2026-11-22 00:00,2026-11-22T02:11:23Z
+financement_kraken_h.csv,2026-11-22 01:00,2026-11-22T02:11:23Z
+financement_kraken_h.csv,2026-11-22 02:00,2026-11-22T02:11:23Z
+financement_kraken_h.csv,2026-11-22 03:00,2026-11-22T06:45:44Z
+financement_kraken_h.csv,2026-11-22 04:00,2026-11-22T06:45:44Z
+financement_kraken_h.csv,2026-11-22 05:00,2026-11-22T06:45:44Z
+financement_kraken_h.csv,2026-11-22 06:00,2026-11-22T06:45:44Z
+financement_kraken_h.csv,2026-11-22 07:00,2026-11-22T09:44:54Z
+financement_kraken_h.csv,2026-11-22 08:00,2026-11-22T09:44:54Z
+financement_kraken_h.csv,2026-11-22 09:00,2026-11-22T09:44:54Z
+financement_kraken_h.csv,2026-11-22 10:00,2026-11-22T12:55:16Z
+financement_kraken_h.csv,2026-11-22 11:00,2026-11-22T12:55:16Z
+financement_kraken_h.csv,2026-11-22 12:00,2026-11-22T12:55:16Z
+financement_kraken_h.csv,2026-11-22 13:00,2026-11-22T17:49:44Z
+financement_kraken_h.csv,2026-11-22 14:00,2026-11-22T17:49:44Z
+financement_kraken_h.csv,2026-11-22 15:00,2026-11-22T17:49:44Z
+financement_kraken_h.csv,2026-11-22 16:00,2026-11-22T17:49:44Z
+financement_kraken_h.csv,2026-11-22 17:00,2026-11-22T17:49:44Z
+financement_kraken_h.csv,2026-11-22 18:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-22 19:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-22 20:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-22 21:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-22 22:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-22 23:00,2026-11-22T23:35:14Z
+financement_kraken_h.csv,2026-11-23 00:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 01:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 02:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 03:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 04:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 05:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 06:00,2026-11-23T06:40:31Z
+financement_kraken_h.csv,2026-11-23 07:00,2026-11-23T07:25:46Z
+financement_kraken_h.csv,2026-11-23 08:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 09:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 10:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 11:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 12:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 13:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 14:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 15:00,2026-11-23T15:17:33Z
+financement_kraken_h.csv,2026-11-23 16:00,2026-11-23T20:06:55Z
+financement_kraken_h.csv,2026-11-23 17:00,2026-11-23T20:06:55Z
+financement_kraken_h.csv,2026-11-23 18:00,2026-11-23T20:06:55Z
+financement_kraken_h.csv,2026-11-23 19:00,2026-11-23T20:06:55Z
+financement_kraken_h.csv,2026-11-23 20:00,2026-11-23T20:06:55Z
+financement_kraken_h.csv,2026-11-23 21:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-23 22:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-23 23:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 00:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 01:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 02:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 03:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 04:00,2026-11-24T04:43:55Z
+financement_kraken_h.csv,2026-11-24 05:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 06:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 07:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 08:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 09:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 10:00,2026-11-24T10:14:39Z
+financement_kraken_h.csv,2026-11-24 11:00,2026-11-24T15:21:03Z
+financement_kraken_h.csv,2026-11-24 12:00,2026-11-24T15:21:03Z
+financement_kraken_h.csv,2026-11-24 13:00,2026-11-24T15:21:03Z
+financement_kraken_h.csv,2026-11-24 14:00,2026-11-24T15:21:03Z
+financement_kraken_h.csv,2026-11-24 15:00,2026-11-24T15:21:03Z
+financement_kraken_h.csv,2026-11-24 16:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 17:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 18:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 19:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 20:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 21:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 22:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-24 23:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-25 00:00,2026-11-25T00:36:35Z
+financement_kraken_h.csv,2026-11-25 01:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 02:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 03:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 04:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 05:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 06:00,2026-11-25T06:40:46Z
+financement_kraken_h.csv,2026-11-25 07:00,2026-11-25T09:47:18Z
+financement_kraken_h.csv,2026-11-25 08:00,2026-11-25T09:47:18Z
+financement_kraken_h.csv,2026-11-25 09:00,2026-11-25T09:47:18Z
+financement_kraken_h.csv,2026-11-25 10:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 11:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 12:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 13:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 14:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 15:00,2026-11-25T15:02:26Z
+financement_kraken_h.csv,2026-11-25 16:00,2026-11-25T17:22:33Z
+financement_kraken_h.csv,2026-11-25 17:00,2026-11-25T17:22:33Z
+financement_kraken_h.csv,2026-11-25 18:00,2026-11-25T19:44:05Z
+financement_kraken_h.csv,2026-11-25 19:00,2026-11-25T19:44:05Z
+financement_kraken_h.csv,2026-11-25 20:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-25 21:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-25 22:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-25 23:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-26 00:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-26 01:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-26 02:00,2026-11-26T02:47:12Z
+financement_kraken_h.csv,2026-11-26 03:00,2026-11-26T06:44:36Z
+financement_kraken_h.csv,2026-11-26 04:00,2026-11-26T06:44:36Z
+financement_kraken_h.csv,2026-11-26 05:00,2026-11-26T06:44:36Z
+financement_kraken_h.csv,2026-11-26 06:00,2026-11-26T06:44:36Z
+financement_kraken_h.csv,2026-11-26 07:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 08:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 09:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 10:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 11:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 12:00,2026-11-26T12:17:27Z
+financement_kraken_h.csv,2026-11-26 13:00,2026-11-26T14:32:10Z
+financement_kraken_h.csv,2026-11-26 14:00,2026-11-26T14:32:10Z
+financement_kraken_h.csv,2026-11-26 15:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 16:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 17:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 18:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 19:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 20:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 21:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 22:00,2026-11-26T22:04:52Z
+financement_kraken_h.csv,2026-11-26 23:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 00:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 01:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 02:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 03:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 04:00,2026-11-27T04:57:32Z
+financement_kraken_h.csv,2026-11-27 05:00,2026-11-27T06:41:08Z
+financement_kraken_h.csv,2026-11-27 06:00,2026-11-27T06:41:08Z
+financement_kraken_h.csv,2026-11-27 07:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 08:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 09:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 10:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 11:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 12:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 13:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 14:00,2026-11-27T14:26:23Z
+financement_kraken_h.csv,2026-11-27 15:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 16:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 17:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 18:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 19:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 20:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 21:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 22:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-27 23:00,2026-11-27T23:24:46Z
+financement_kraken_h.csv,2026-11-28 00:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 01:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 02:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 03:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 04:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 05:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 06:00,2026-11-28T06:41:00Z
+financement_kraken_h.csv,2026-11-28 07:00,2026-11-28T07:38:25Z
+financement_kraken_h.csv,2026-11-28 08:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 09:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 10:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 11:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 12:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 13:00,2026-11-28T13:42:07Z
+financement_kraken_h.csv,2026-11-28 14:00,2026-11-28T16:12:08Z
+financement_kraken_h.csv,2026-11-28 15:00,2026-11-28T16:12:08Z
+financement_kraken_h.csv,2026-11-28 16:00,2026-11-28T16:12:08Z
+financement_kraken_h.csv,2026-11-28 17:00,2026-11-28T17:08:28Z
+financement_kraken_h.csv,2026-11-28 18:00,2026-11-28T22:45:16Z
+financement_kraken_h.csv,2026-11-28 19:00,2026-11-28T22:45:16Z
+financement_kraken_h.csv,2026-11-28 20:00,2026-11-28T22:45:16Z
+financement_kraken_h.csv,2026-11-28 21:00,2026-11-28T22:45:16Z
+financement_kraken_h.csv,2026-11-28 22:00,2026-11-28T22:45:16Z
+financement_kraken_h.csv,2026-11-28 23:00,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-29 00:00,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-29 01:00,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-29 02:00,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-29 03:00,2026-11-29T03:42:22Z
+financement_kraken_h.csv,2026-11-29 04:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 05:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 06:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 07:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 08:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 09:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 10:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 11:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 12:00,2026-11-29T13:15:25Z
+financement_kraken_h.csv,2026-11-29 13:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-15 18:00,2026-11-15T23:22:55Z
+h1_kraken.csv,2026-11-15 19:00,2026-11-15T23:22:55Z
+h1_kraken.csv,2026-11-15 20:00,2026-11-15T23:22:55Z
+h1_kraken.csv,2026-11-15 21:00,2026-11-15T23:22:55Z
+h1_kraken.csv,2026-11-15 22:00,2026-11-15T23:22:55Z
+h1_kraken.csv,2026-11-15 23:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 00:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 01:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 02:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 03:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 04:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 05:00,2026-11-16T06:16:42Z
+h1_kraken.csv,2026-11-16 06:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 07:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 08:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 09:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 10:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 11:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 12:00,2026-11-16T13:11:37Z
+h1_kraken.csv,2026-11-16 13:00,2026-11-16T16:57:39Z
+h1_kraken.csv,2026-11-16 14:00,2026-11-16T16:57:39Z
+h1_kraken.csv,2026-11-16 15:00,2026-11-16T16:57:39Z
+h1_kraken.csv,2026-11-16 16:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 17:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 18:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 19:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 20:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 21:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 22:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-16 23:00,2026-11-17T00:46:51Z
+h1_kraken.csv,2026-11-17 00:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 01:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 02:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 03:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 04:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 05:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 06:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 07:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 08:00,2026-11-17T09:08:37Z
+h1_kraken.csv,2026-11-17 09:00,2026-11-17T13:54:13Z
+h1_kraken.csv,2026-11-17 10:00,2026-11-17T13:54:13Z
+h1_kraken.csv,2026-11-17 11:00,2026-11-17T13:54:13Z
+h1_kraken.csv,2026-11-17 12:00,2026-11-17T13:54:13Z
+h1_kraken.csv,2026-11-17 13:00,2026-11-17T14:34:15Z
+h1_kraken.csv,2026-11-17 14:00,2026-11-17T18:30:21Z
+h1_kraken.csv,2026-11-17 15:00,2026-11-17T18:30:21Z
+h1_kraken.csv,2026-11-17 16:00,2026-11-17T18:30:21Z
+h1_kraken.csv,2026-11-17 17:00,2026-11-17T18:30:21Z
+h1_kraken.csv,2026-11-17 18:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-17 19:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-17 20:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-17 21:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-17 22:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-17 23:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-18 00:00,2026-11-18T01:35:47Z
+h1_kraken.csv,2026-11-18 01:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 02:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 03:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 04:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 05:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 06:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 07:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 08:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 09:00,2026-11-18T10:03:54Z
+h1_kraken.csv,2026-11-18 10:00,2026-11-18T13:30:07Z
+h1_kraken.csv,2026-11-18 11:00,2026-11-18T13:30:07Z
+h1_kraken.csv,2026-11-18 12:00,2026-11-18T13:30:07Z
+h1_kraken.csv,2026-11-18 13:00,2026-11-18T14:52:06Z
+h1_kraken.csv,2026-11-18 14:00,2026-11-18T18:49:14Z
+h1_kraken.csv,2026-11-18 15:00,2026-11-18T18:49:14Z
+h1_kraken.csv,2026-11-18 16:00,2026-11-18T18:49:14Z
+h1_kraken.csv,2026-11-18 17:00,2026-11-18T18:49:14Z
+h1_kraken.csv,2026-11-18 18:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-18 19:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-18 20:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-18 21:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-18 22:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-18 23:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-19 00:00,2026-11-19T01:07:47Z
+h1_kraken.csv,2026-11-19 01:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 02:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 03:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 04:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 05:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 06:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 07:00,2026-11-19T08:42:44Z
+h1_kraken.csv,2026-11-19 08:00,2026-11-19T13:57:54Z
+h1_kraken.csv,2026-11-19 09:00,2026-11-19T13:57:54Z
+h1_kraken.csv,2026-11-19 10:00,2026-11-19T13:57:54Z
+h1_kraken.csv,2026-11-19 11:00,2026-11-19T13:57:54Z
+h1_kraken.csv,2026-11-19 12:00,2026-11-19T13:57:54Z
+h1_kraken.csv,2026-11-19 13:00,2026-11-19T15:09:38Z
+h1_kraken.csv,2026-11-19 14:00,2026-11-19T15:09:38Z
+h1_kraken.csv,2026-11-19 15:00,2026-11-19T18:12:49Z
+h1_kraken.csv,2026-11-19 16:00,2026-11-19T18:12:49Z
+h1_kraken.csv,2026-11-19 17:00,2026-11-19T18:12:49Z
+h1_kraken.csv,2026-11-19 18:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-19 19:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-19 20:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-19 21:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-19 22:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-19 23:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-20 00:00,2026-11-20T01:14:35Z
+h1_kraken.csv,2026-11-20 01:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 02:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 03:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 04:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 05:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 06:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 07:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 08:00,2026-11-20T09:57:36Z
+h1_kraken.csv,2026-11-20 09:00,2026-11-20T13:08:22Z
+h1_kraken.csv,2026-11-20 10:00,2026-11-20T13:08:22Z
+h1_kraken.csv,2026-11-20 11:00,2026-11-20T13:08:22Z
+h1_kraken.csv,2026-11-20 12:00,2026-11-20T13:08:22Z
+h1_kraken.csv,2026-11-20 13:00,2026-11-20T18:34:43Z
+h1_kraken.csv,2026-11-20 14:00,2026-11-20T18:34:43Z
+h1_kraken.csv,2026-11-20 15:00,2026-11-20T18:34:43Z
+h1_kraken.csv,2026-11-20 16:00,2026-11-20T18:34:43Z
+h1_kraken.csv,2026-11-20 17:00,2026-11-20T18:34:43Z
+h1_kraken.csv,2026-11-20 18:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-20 19:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-20 20:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-20 21:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-20 22:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-20 23:00,2026-11-21T00:46:51Z
+h1_kraken.csv,2026-11-21 00:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 01:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 02:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 03:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 04:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 05:00,2026-11-21T06:40:10Z
+h1_kraken.csv,2026-11-21 06:00,2026-11-21T08:14:50Z
+h1_kraken.csv,2026-11-21 07:00,2026-11-21T08:14:50Z
+h1_kraken.csv,2026-11-21 08:00,2026-11-21T13:04:44Z
+h1_kraken.csv,2026-11-21 09:00,2026-11-21T13:04:44Z
+h1_kraken.csv,2026-11-21 10:00,2026-11-21T13:04:44Z
+h1_kraken.csv,2026-11-21 11:00,2026-11-21T13:04:44Z
+h1_kraken.csv,2026-11-21 12:00,2026-11-21T13:04:44Z
+h1_kraken.csv,2026-11-21 13:00,2026-11-21T16:45:35Z
+h1_kraken.csv,2026-11-21 14:00,2026-11-21T16:45:35Z
+h1_kraken.csv,2026-11-21 15:00,2026-11-21T16:45:35Z
+h1_kraken.csv,2026-11-21 16:00,2026-11-21T17:27:52Z
+h1_kraken.csv,2026-11-21 17:00,2026-11-21T22:10:30Z
+h1_kraken.csv,2026-11-21 18:00,2026-11-21T22:10:30Z
+h1_kraken.csv,2026-11-21 19:00,2026-11-21T22:10:30Z
+h1_kraken.csv,2026-11-21 20:00,2026-11-21T22:10:30Z
+h1_kraken.csv,2026-11-21 21:00,2026-11-21T22:10:30Z
+h1_kraken.csv,2026-11-21 22:00,2026-11-22T02:11:23Z
+h1_kraken.csv,2026-11-21 23:00,2026-11-22T02:11:23Z
+h1_kraken.csv,2026-11-22 00:00,2026-11-22T02:11:23Z
+h1_kraken.csv,2026-11-22 01:00,2026-11-22T02:11:23Z
+h1_kraken.csv,2026-11-22 02:00,2026-11-22T06:45:44Z
+h1_kraken.csv,2026-11-22 03:00,2026-11-22T06:45:44Z
+h1_kraken.csv,2026-11-22 04:00,2026-11-22T06:45:44Z
+h1_kraken.csv,2026-11-22 05:00,2026-11-22T06:45:44Z
+h1_kraken.csv,2026-11-22 06:00,2026-11-22T09:44:54Z
+h1_kraken.csv,2026-11-22 07:00,2026-11-22T09:44:54Z
+h1_kraken.csv,2026-11-22 08:00,2026-11-22T09:44:54Z
+h1_kraken.csv,2026-11-22 09:00,2026-11-22T12:55:16Z
+h1_kraken.csv,2026-11-22 10:00,2026-11-22T12:55:16Z
+h1_kraken.csv,2026-11-22 11:00,2026-11-22T12:55:16Z
+h1_kraken.csv,2026-11-22 12:00,2026-11-22T17:49:44Z
+h1_kraken.csv,2026-11-22 13:00,2026-11-22T17:49:44Z
+h1_kraken.csv,2026-11-22 14:00,2026-11-22T17:49:44Z
+h1_kraken.csv,2026-11-22 15:00,2026-11-22T17:49:44Z
+h1_kraken.csv,2026-11-22 16:00,2026-11-22T17:49:44Z
+h1_kraken.csv,2026-11-22 17:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 18:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 19:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 20:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 21:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 22:00,2026-11-22T23:35:14Z
+h1_kraken.csv,2026-11-22 23:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 00:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 01:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 02:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 03:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 04:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 05:00,2026-11-23T06:40:31Z
+h1_kraken.csv,2026-11-23 06:00,2026-11-23T07:25:46Z
+h1_kraken.csv,2026-11-23 07:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 08:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 09:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 10:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 11:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 12:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 13:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 14:00,2026-11-23T15:17:33Z
+h1_kraken.csv,2026-11-23 15:00,2026-11-23T20:06:55Z
+h1_kraken.csv,2026-11-23 16:00,2026-11-23T20:06:55Z
+h1_kraken.csv,2026-11-23 17:00,2026-11-23T20:06:55Z
+h1_kraken.csv,2026-11-23 18:00,2026-11-23T20:06:55Z
+h1_kraken.csv,2026-11-23 19:00,2026-11-23T20:06:55Z
+h1_kraken.csv,2026-11-23 20:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-23 21:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-23 22:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-23 23:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-24 00:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-24 01:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-24 02:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-24 03:00,2026-11-24T04:43:55Z
+h1_kraken.csv,2026-11-24 04:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 05:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 06:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 07:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 08:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 09:00,2026-11-24T10:14:39Z
+h1_kraken.csv,2026-11-24 10:00,2026-11-24T15:21:03Z
+h1_kraken.csv,2026-11-24 11:00,2026-11-24T15:21:03Z
+h1_kraken.csv,2026-11-24 12:00,2026-11-24T15:21:03Z
+h1_kraken.csv,2026-11-24 13:00,2026-11-24T15:21:03Z
+h1_kraken.csv,2026-11-24 14:00,2026-11-24T15:21:03Z
+h1_kraken.csv,2026-11-24 15:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 16:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 17:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 18:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 19:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 20:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 21:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 22:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-24 23:00,2026-11-25T00:36:35Z
+h1_kraken.csv,2026-11-25 00:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 01:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 02:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 03:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 04:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 05:00,2026-11-25T06:40:46Z
+h1_kraken.csv,2026-11-25 06:00,2026-11-25T09:47:18Z
+h1_kraken.csv,2026-11-25 07:00,2026-11-25T09:47:18Z
+h1_kraken.csv,2026-11-25 08:00,2026-11-25T09:47:18Z
+h1_kraken.csv,2026-11-25 09:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 10:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 11:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 12:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 13:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 14:00,2026-11-25T15:02:26Z
+h1_kraken.csv,2026-11-25 15:00,2026-11-25T17:22:33Z
+h1_kraken.csv,2026-11-25 16:00,2026-11-25T17:22:33Z
+h1_kraken.csv,2026-11-25 17:00,2026-11-25T19:44:05Z
+h1_kraken.csv,2026-11-25 18:00,2026-11-25T19:44:05Z
+h1_kraken.csv,2026-11-25 19:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-25 20:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-25 21:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-25 22:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-25 23:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-26 00:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-26 01:00,2026-11-26T02:47:12Z
+h1_kraken.csv,2026-11-26 02:00,2026-11-26T06:44:36Z
+h1_kraken.csv,2026-11-26 03:00,2026-11-26T06:44:36Z
+h1_kraken.csv,2026-11-26 04:00,2026-11-26T06:44:36Z
+h1_kraken.csv,2026-11-26 05:00,2026-11-26T06:44:36Z
+h1_kraken.csv,2026-11-26 06:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 07:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 08:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 09:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 10:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 11:00,2026-11-26T12:17:27Z
+h1_kraken.csv,2026-11-26 12:00,2026-11-26T14:32:10Z
+h1_kraken.csv,2026-11-26 13:00,2026-11-26T14:32:10Z
+h1_kraken.csv,2026-11-26 14:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 15:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 16:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 17:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 18:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 19:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 20:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 21:00,2026-11-26T22:04:52Z
+h1_kraken.csv,2026-11-26 22:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-26 23:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-27 00:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-27 01:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-27 02:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-27 03:00,2026-11-27T04:57:32Z
+h1_kraken.csv,2026-11-27 04:00,2026-11-27T06:41:08Z
+h1_kraken.csv,2026-11-27 05:00,2026-11-27T06:41:08Z
+h1_kraken.csv,2026-11-27 06:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 07:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 08:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 09:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 10:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 11:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 12:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 13:00,2026-11-27T14:26:23Z
+h1_kraken.csv,2026-11-27 14:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 15:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 16:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 17:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 18:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 19:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 20:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 21:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 22:00,2026-11-27T23:24:46Z
+h1_kraken.csv,2026-11-27 23:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 00:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 01:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 02:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 03:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 04:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 05:00,2026-11-28T06:41:00Z
+h1_kraken.csv,2026-11-28 06:00,2026-11-28T07:38:25Z
+h1_kraken.csv,2026-11-28 07:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 08:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 09:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 10:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 11:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 12:00,2026-11-28T13:42:07Z
+h1_kraken.csv,2026-11-28 13:00,2026-11-28T16:12:08Z
+h1_kraken.csv,2026-11-28 14:00,2026-11-28T16:12:08Z
+h1_kraken.csv,2026-11-28 15:00,2026-11-28T16:12:08Z
+h1_kraken.csv,2026-11-28 16:00,2026-11-28T17:08:28Z
+h1_kraken.csv,2026-11-28 17:00,2026-11-28T22:45:16Z
+h1_kraken.csv,2026-11-28 18:00,2026-11-28T22:45:16Z
+h1_kraken.csv,2026-11-28 19:00,2026-11-28T22:45:16Z
+h1_kraken.csv,2026-11-28 20:00,2026-11-28T22:45:16Z
+h1_kraken.csv,2026-11-28 21:00,2026-11-28T22:45:16Z
+h1_kraken.csv,2026-11-28 22:00,2026-11-29T03:42:22Z
+h1_kraken.csv,2026-11-28 23:00,2026-11-29T03:42:22Z
+h1_kraken.csv,2026-11-29 00:00,2026-11-29T03:42:22Z
+h1_kraken.csv,2026-11-29 01:00,2026-11-29T03:42:22Z
+h1_kraken.csv,2026-11-29 02:00,2026-11-29T03:42:22Z
+h1_kraken.csv,2026-11-29 03:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 04:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 05:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 06:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 07:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 08:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 09:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 10:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 11:00,2026-11-29T13:15:25Z
+h1_kraken.csv,2026-11-29 12:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-15 07:00,2026-11-15T08:47:20Z
+h1_recent.csv,2026-11-15 08:00,2026-11-15T12:04:06Z
+h1_recent.csv,2026-11-15 09:00,2026-11-15T12:04:06Z
+h1_recent.csv,2026-11-15 10:00,2026-11-15T12:04:06Z
+h1_recent.csv,2026-11-15 11:00,2026-11-15T12:04:06Z
+h1_recent.csv,2026-11-15 12:00,2026-11-15T13:02:30Z
+h1_recent.csv,2026-11-15 13:00,2026-11-15T15:38:28Z
+h1_recent.csv,2026-11-15 14:00,2026-11-15T15:38:28Z
+h1_recent.csv,2026-11-15 15:00,2026-11-15T18:13:39Z
+h1_recent.csv,2026-11-15 16:00,2026-11-15T18:13:39Z
+h1_recent.csv,2026-11-15 17:00,2026-11-15T18:13:39Z
+h1_recent.csv,2026-11-15 18:00,2026-11-15T23:22:55Z
+h1_recent.csv,2026-11-15 19:00,2026-11-15T23:22:55Z
+h1_recent.csv,2026-11-15 20:00,2026-11-15T23:22:55Z
+h1_recent.csv,2026-11-15 21:00,2026-11-15T23:22:55Z
+h1_recent.csv,2026-11-15 22:00,2026-11-15T23:22:55Z
+h1_recent.csv,2026-11-15 23:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 00:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 01:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 02:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 03:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 04:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 05:00,2026-11-16T06:16:42Z
+h1_recent.csv,2026-11-16 06:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 07:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 08:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 09:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 10:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 11:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 12:00,2026-11-16T13:11:37Z
+h1_recent.csv,2026-11-16 13:00,2026-11-16T16:57:39Z
+h1_recent.csv,2026-11-16 14:00,2026-11-16T16:57:39Z
+h1_recent.csv,2026-11-16 15:00,2026-11-16T16:57:39Z
+h1_recent.csv,2026-11-16 16:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 17:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 18:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 19:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 20:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 21:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 22:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-16 23:00,2026-11-17T00:46:51Z
+h1_recent.csv,2026-11-17 00:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 01:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 02:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 03:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 04:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 05:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 06:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 07:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 08:00,2026-11-17T09:08:37Z
+h1_recent.csv,2026-11-17 09:00,2026-11-17T13:54:13Z
+h1_recent.csv,2026-11-17 10:00,2026-11-17T13:54:13Z
+h1_recent.csv,2026-11-17 11:00,2026-11-17T13:54:13Z
+h1_recent.csv,2026-11-17 12:00,2026-11-17T13:54:13Z
+h1_recent.csv,2026-11-17 13:00,2026-11-17T14:34:15Z
+h1_recent.csv,2026-11-17 14:00,2026-11-17T18:30:21Z
+h1_recent.csv,2026-11-17 15:00,2026-11-17T18:30:21Z
+h1_recent.csv,2026-11-17 16:00,2026-11-17T18:30:21Z
+h1_recent.csv,2026-11-17 17:00,2026-11-17T18:30:21Z
+h1_recent.csv,2026-11-17 18:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-17 19:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-17 20:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-17 21:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-17 22:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-17 23:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-18 00:00,2026-11-18T01:35:47Z
+h1_recent.csv,2026-11-18 01:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 02:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 03:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 04:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 05:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 06:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 07:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 08:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 09:00,2026-11-18T10:03:54Z
+h1_recent.csv,2026-11-18 10:00,2026-11-18T13:30:07Z
+h1_recent.csv,2026-11-18 11:00,2026-11-18T13:30:07Z
+h1_recent.csv,2026-11-18 12:00,2026-11-18T13:30:07Z
+h1_recent.csv,2026-11-18 13:00,2026-11-18T14:52:06Z
+h1_recent.csv,2026-11-18 14:00,2026-11-18T18:49:14Z
+h1_recent.csv,2026-11-18 15:00,2026-11-18T18:49:14Z
+h1_recent.csv,2026-11-18 16:00,2026-11-18T18:49:14Z
+h1_recent.csv,2026-11-18 17:00,2026-11-18T18:49:14Z
+h1_recent.csv,2026-11-18 18:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-18 19:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-18 20:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-18 21:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-18 22:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-18 23:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-19 00:00,2026-11-19T01:07:47Z
+h1_recent.csv,2026-11-19 01:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 02:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 03:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 04:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 05:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 06:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 07:00,2026-11-19T08:42:44Z
+h1_recent.csv,2026-11-19 08:00,2026-11-19T13:57:54Z
+h1_recent.csv,2026-11-19 09:00,2026-11-19T13:57:54Z
+h1_recent.csv,2026-11-19 10:00,2026-11-19T13:57:54Z
+h1_recent.csv,2026-11-19 11:00,2026-11-19T13:57:54Z
+h1_recent.csv,2026-11-19 12:00,2026-11-19T13:57:54Z
+h1_recent.csv,2026-11-19 13:00,2026-11-19T15:09:38Z
+h1_recent.csv,2026-11-19 14:00,2026-11-19T15:09:38Z
+h1_recent.csv,2026-11-19 15:00,2026-11-19T18:12:49Z
+h1_recent.csv,2026-11-19 16:00,2026-11-19T18:12:49Z
+h1_recent.csv,2026-11-19 17:00,2026-11-19T18:12:49Z
+h1_recent.csv,2026-11-19 18:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-19 19:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-19 20:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-19 21:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-19 22:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-19 23:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-20 00:00,2026-11-20T01:14:35Z
+h1_recent.csv,2026-11-20 01:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 02:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 03:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 04:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 05:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 06:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 07:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 08:00,2026-11-20T09:57:36Z
+h1_recent.csv,2026-11-20 09:00,2026-11-20T13:08:22Z
+h1_recent.csv,2026-11-20 10:00,2026-11-20T13:08:22Z
+h1_recent.csv,2026-11-20 11:00,2026-11-20T13:08:22Z
+h1_recent.csv,2026-11-20 12:00,2026-11-20T13:08:22Z
+h1_recent.csv,2026-11-20 13:00,2026-11-20T18:34:43Z
+h1_recent.csv,2026-11-20 14:00,2026-11-20T18:34:43Z
+h1_recent.csv,2026-11-20 15:00,2026-11-20T18:34:43Z
+h1_recent.csv,2026-11-20 16:00,2026-11-20T18:34:43Z
+h1_recent.csv,2026-11-20 17:00,2026-11-20T18:34:43Z
+h1_recent.csv,2026-11-20 18:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-20 19:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-20 20:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-20 21:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-20 22:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-20 23:00,2026-11-21T00:46:51Z
+h1_recent.csv,2026-11-21 00:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 01:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 02:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 03:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 04:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 05:00,2026-11-21T06:40:10Z
+h1_recent.csv,2026-11-21 06:00,2026-11-21T08:14:50Z
+h1_recent.csv,2026-11-21 07:00,2026-11-21T08:14:50Z
+h1_recent.csv,2026-11-21 08:00,2026-11-21T13:04:44Z
+h1_recent.csv,2026-11-21 09:00,2026-11-21T13:04:44Z
+h1_recent.csv,2026-11-21 10:00,2026-11-21T13:04:44Z
+h1_recent.csv,2026-11-21 11:00,2026-11-21T13:04:44Z
+h1_recent.csv,2026-11-21 12:00,2026-11-21T13:04:44Z
+h1_recent.csv,2026-11-21 13:00,2026-11-21T16:45:35Z
+h1_recent.csv,2026-11-21 14:00,2026-11-21T16:45:35Z
+h1_recent.csv,2026-11-21 15:00,2026-11-21T16:45:35Z
+h1_recent.csv,2026-11-21 16:00,2026-11-21T17:27:52Z
+h1_recent.csv,2026-11-21 17:00,2026-11-21T22:10:30Z
+h1_recent.csv,2026-11-21 18:00,2026-11-21T22:10:30Z
+h1_recent.csv,2026-11-21 19:00,2026-11-21T22:10:30Z
+h1_recent.csv,2026-11-21 20:00,2026-11-21T22:10:30Z
+h1_recent.csv,2026-11-21 21:00,2026-11-21T22:10:30Z
+h1_recent.csv,2026-11-21 22:00,2026-11-22T02:11:23Z
+h1_recent.csv,2026-11-21 23:00,2026-11-22T02:11:23Z
+h1_recent.csv,2026-11-22 00:00,2026-11-22T02:11:23Z
+h1_recent.csv,2026-11-22 01:00,2026-11-22T02:11:23Z
+h1_recent.csv,2026-11-22 02:00,2026-11-22T06:45:44Z
+h1_recent.csv,2026-11-22 03:00,2026-11-22T06:45:44Z
+h1_recent.csv,2026-11-22 04:00,2026-11-22T06:45:44Z
+h1_recent.csv,2026-11-22 05:00,2026-11-22T06:45:44Z
+h1_recent.csv,2026-11-22 06:00,2026-11-22T09:44:54Z
+h1_recent.csv,2026-11-22 07:00,2026-11-22T09:44:54Z
+h1_recent.csv,2026-11-22 08:00,2026-11-22T09:44:54Z
+h1_recent.csv,2026-11-22 09:00,2026-11-22T12:55:16Z
+h1_recent.csv,2026-11-22 10:00,2026-11-22T12:55:16Z
+h1_recent.csv,2026-11-22 11:00,2026-11-22T12:55:16Z
+h1_recent.csv,2026-11-22 12:00,2026-11-22T17:49:44Z
+h1_recent.csv,2026-11-22 13:00,2026-11-22T17:49:44Z
+h1_recent.csv,2026-11-22 14:00,2026-11-22T17:49:44Z
+h1_recent.csv,2026-11-22 15:00,2026-11-22T17:49:44Z
+h1_recent.csv,2026-11-22 16:00,2026-11-22T17:49:44Z
+h1_recent.csv,2026-11-22 17:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 18:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 19:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 20:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 21:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 22:00,2026-11-22T23:35:14Z
+h1_recent.csv,2026-11-22 23:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 00:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 01:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 02:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 03:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 04:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 05:00,2026-11-23T06:40:31Z
+h1_recent.csv,2026-11-23 06:00,2026-11-23T07:25:46Z
+h1_recent.csv,2026-11-23 07:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 08:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 09:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 10:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 11:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 12:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 13:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 14:00,2026-11-23T15:17:33Z
+h1_recent.csv,2026-11-23 15:00,2026-11-23T20:06:55Z
+h1_recent.csv,2026-11-23 16:00,2026-11-23T20:06:55Z
+h1_recent.csv,2026-11-23 17:00,2026-11-23T20:06:55Z
+h1_recent.csv,2026-11-23 18:00,2026-11-23T20:06:55Z
+h1_recent.csv,2026-11-23 19:00,2026-11-23T20:06:55Z
+h1_recent.csv,2026-11-23 20:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-23 21:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-23 22:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-23 23:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-24 00:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-24 01:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-24 02:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-24 03:00,2026-11-24T04:43:55Z
+h1_recent.csv,2026-11-24 04:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 05:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 06:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 07:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 08:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 09:00,2026-11-24T10:14:39Z
+h1_recent.csv,2026-11-24 10:00,2026-11-24T15:21:03Z
+h1_recent.csv,2026-11-24 11:00,2026-11-24T15:21:03Z
+h1_recent.csv,2026-11-24 12:00,2026-11-24T15:21:03Z
+h1_recent.csv,2026-11-24 13:00,2026-11-24T15:21:03Z
+h1_recent.csv,2026-11-24 14:00,2026-11-24T15:21:03Z
+h1_recent.csv,2026-11-24 15:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 16:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 17:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 18:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 19:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 20:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 21:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 22:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-24 23:00,2026-11-25T00:36:35Z
+h1_recent.csv,2026-11-25 00:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 01:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 02:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 03:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 04:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 05:00,2026-11-25T06:40:46Z
+h1_recent.csv,2026-11-25 06:00,2026-11-25T09:47:18Z
+h1_recent.csv,2026-11-25 07:00,2026-11-25T09:47:18Z
+h1_recent.csv,2026-11-25 08:00,2026-11-25T09:47:18Z
+h1_recent.csv,2026-11-25 09:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 10:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 11:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 12:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 13:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 14:00,2026-11-25T15:02:26Z
+h1_recent.csv,2026-11-25 15:00,2026-11-25T17:22:33Z
+h1_recent.csv,2026-11-25 16:00,2026-11-25T17:22:33Z
+h1_recent.csv,2026-11-25 17:00,2026-11-25T19:44:05Z
+h1_recent.csv,2026-11-25 18:00,2026-11-25T19:44:05Z
+h1_recent.csv,2026-11-25 19:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-25 20:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-25 21:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-25 22:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-25 23:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-26 00:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-26 01:00,2026-11-26T02:47:12Z
+h1_recent.csv,2026-11-26 02:00,2026-11-26T06:44:36Z
+h1_recent.csv,2026-11-26 03:00,2026-11-26T06:44:36Z
+h1_recent.csv,2026-11-26 04:00,2026-11-26T06:44:36Z
+h1_recent.csv,2026-11-26 05:00,2026-11-26T06:44:36Z
+h1_recent.csv,2026-11-26 06:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 07:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 08:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 09:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 10:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 11:00,2026-11-26T12:17:27Z
+h1_recent.csv,2026-11-26 12:00,2026-11-26T14:32:10Z
+h1_recent.csv,2026-11-26 13:00,2026-11-26T14:32:10Z
+h1_recent.csv,2026-11-26 14:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 15:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 16:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 17:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 18:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 19:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 20:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 21:00,2026-11-26T22:04:52Z
+h1_recent.csv,2026-11-26 22:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-26 23:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-27 00:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-27 01:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-27 02:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-27 03:00,2026-11-27T04:57:32Z
+h1_recent.csv,2026-11-27 04:00,2026-11-27T06:41:08Z
+h1_recent.csv,2026-11-27 05:00,2026-11-27T06:41:08Z
+h1_recent.csv,2026-11-27 06:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 07:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 08:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 09:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 10:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 11:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 12:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 13:00,2026-11-27T14:26:23Z
+h1_recent.csv,2026-11-27 14:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 15:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 16:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 17:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 18:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 19:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 20:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 21:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 22:00,2026-11-27T23:24:46Z
+h1_recent.csv,2026-11-27 23:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 00:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 01:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 02:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 03:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 04:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 05:00,2026-11-28T06:41:00Z
+h1_recent.csv,2026-11-28 06:00,2026-11-28T07:38:25Z
+h1_recent.csv,2026-11-28 07:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 08:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 09:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 10:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 11:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 12:00,2026-11-28T13:42:07Z
+h1_recent.csv,2026-11-28 13:00,2026-11-28T16:12:08Z
+h1_recent.csv,2026-11-28 14:00,2026-11-28T16:12:08Z
+h1_recent.csv,2026-11-28 15:00,2026-11-28T16:12:08Z
+h1_recent.csv,2026-11-28 16:00,2026-11-28T17:08:28Z
+h1_recent.csv,2026-11-28 17:00,2026-11-28T22:45:16Z
+h1_recent.csv,2026-11-28 18:00,2026-11-28T22:45:16Z
+h1_recent.csv,2026-11-28 19:00,2026-11-28T22:45:16Z
+h1_recent.csv,2026-11-28 20:00,2026-11-28T22:45:16Z
+h1_recent.csv,2026-11-28 21:00,2026-11-28T22:45:16Z
+h1_recent.csv,2026-11-28 22:00,2026-11-29T03:42:22Z
+h1_recent.csv,2026-11-28 23:00,2026-11-29T03:42:22Z
+h1_recent.csv,2026-11-29 00:00,2026-11-29T03:42:22Z
+h1_recent.csv,2026-11-29 01:00,2026-11-29T03:42:22Z
+h1_recent.csv,2026-11-29 02:00,2026-11-29T03:42:22Z
+h1_recent.csv,2026-11-29 03:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 04:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 05:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 06:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 07:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 08:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 09:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 10:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 11:00,2026-11-29T13:15:25Z
+h1_recent.csv,2026-11-29 12:00,2026-11-29T13:15:25Z
+h4/btc_h4_2026-11.csv,2026-11-15 00:00,2026-11-15T07:09:39Z
+h4/btc_h4_2026-11.csv,2026-11-15 04:00,2026-11-15T08:47:20Z
+h4/btc_h4_2026-11.csv,2026-11-15 08:00,2026-11-15T12:04:06Z
+h4/btc_h4_2026-11.csv,2026-11-15 12:00,2026-11-15T18:13:39Z
+h4/btc_h4_2026-11.csv,2026-11-15 16:00,2026-11-15T23:22:55Z
+h4/btc_h4_2026-11.csv,2026-11-15 20:00,2026-11-16T06:16:42Z
+h4/btc_h4_2026-11.csv,2026-11-16 00:00,2026-11-16T06:16:42Z
+h4/btc_h4_2026-11.csv,2026-11-16 04:00,2026-11-16T13:11:37Z
+h4/btc_h4_2026-11.csv,2026-11-16 08:00,2026-11-16T13:11:37Z
+h4/btc_h4_2026-11.csv,2026-11-16 12:00,2026-11-16T16:57:39Z
+h4/btc_h4_2026-11.csv,2026-11-16 16:00,2026-11-17T00:46:51Z
+h4/btc_h4_2026-11.csv,2026-11-16 20:00,2026-11-17T00:46:51Z
+h4/btc_h4_2026-11.csv,2026-11-17 00:00,2026-11-17T09:08:37Z
+h4/btc_h4_2026-11.csv,2026-11-17 04:00,2026-11-17T09:08:37Z
+h4/btc_h4_2026-11.csv,2026-11-17 08:00,2026-11-17T13:54:13Z
+h4/btc_h4_2026-11.csv,2026-11-17 12:00,2026-11-17T18:30:21Z
+h4/btc_h4_2026-11.csv,2026-11-17 16:00,2026-11-18T01:35:47Z
+h4/btc_h4_2026-11.csv,2026-11-17 20:00,2026-11-18T01:35:47Z
+h4/btc_h4_2026-11.csv,2026-11-18 00:00,2026-11-18T10:03:54Z
+h4/btc_h4_2026-11.csv,2026-11-18 04:00,2026-11-18T10:03:54Z
+h4/btc_h4_2026-11.csv,2026-11-18 08:00,2026-11-18T13:30:07Z
+h4/btc_h4_2026-11.csv,2026-11-18 12:00,2026-11-18T18:49:14Z
+h4/btc_h4_2026-11.csv,2026-11-18 16:00,2026-11-19T01:07:47Z
+h4/btc_h4_2026-11.csv,2026-11-18 20:00,2026-11-19T01:07:47Z
+h4/btc_h4_2026-11.csv,2026-11-19 00:00,2026-11-19T08:42:44Z
+h4/btc_h4_2026-11.csv,2026-11-19 04:00,2026-11-19T08:42:44Z
+h4/btc_h4_2026-11.csv,2026-11-19 08:00,2026-11-19T13:57:54Z
+h4/btc_h4_2026-11.csv,2026-11-19 12:00,2026-11-19T18:12:49Z
+h4/btc_h4_2026-11.csv,2026-11-19 16:00,2026-11-20T01:14:35Z
+h4/btc_h4_2026-11.csv,2026-11-19 20:00,2026-11-20T01:14:35Z
+h4/btc_h4_2026-11.csv,2026-11-20 00:00,2026-11-20T09:57:36Z
+h4/btc_h4_2026-11.csv,2026-11-20 04:00,2026-11-20T09:57:36Z
+h4/btc_h4_2026-11.csv,2026-11-20 08:00,2026-11-20T13:08:22Z
+h4/btc_h4_2026-11.csv,2026-11-20 12:00,2026-11-20T18:34:43Z
+h4/btc_h4_2026-11.csv,2026-11-20 16:00,2026-11-21T00:46:51Z
+h4/btc_h4_2026-11.csv,2026-11-20 20:00,2026-11-21T00:46:51Z
+h4/btc_h4_2026-11.csv,2026-11-21 00:00,2026-11-21T06:40:10Z
+h4/btc_h4_2026-11.csv,2026-11-21 04:00,2026-11-21T08:14:50Z
+h4/btc_h4_2026-11.csv,2026-11-21 08:00,2026-11-21T13:04:44Z
+h4/btc_h4_2026-11.csv,2026-11-21 12:00,2026-11-21T16:45:35Z
+h4/btc_h4_2026-11.csv,2026-11-21 16:00,2026-11-21T22:10:30Z
+h4/btc_h4_2026-11.csv,2026-11-21 20:00,2026-11-22T02:11:23Z
+h4/btc_h4_2026-11.csv,2026-11-22 00:00,2026-11-22T06:45:44Z
+h4/btc_h4_2026-11.csv,2026-11-22 04:00,2026-11-22T09:44:54Z
+h4/btc_h4_2026-11.csv,2026-11-22 08:00,2026-11-22T12:55:16Z
+h4/btc_h4_2026-11.csv,2026-11-22 12:00,2026-11-22T17:49:44Z
+h4/btc_h4_2026-11.csv,2026-11-22 16:00,2026-11-22T23:35:14Z
+h4/btc_h4_2026-11.csv,2026-11-22 20:00,2026-11-23T06:40:31Z
+h4/btc_h4_2026-11.csv,2026-11-23 00:00,2026-11-23T06:40:31Z
+h4/btc_h4_2026-11.csv,2026-11-23 04:00,2026-11-23T15:17:33Z
+h4/btc_h4_2026-11.csv,2026-11-23 08:00,2026-11-23T15:17:33Z
+h4/btc_h4_2026-11.csv,2026-11-23 12:00,2026-11-23T20:06:55Z
+h4/btc_h4_2026-11.csv,2026-11-23 16:00,2026-11-23T20:06:55Z
+h4/btc_h4_2026-11.csv,2026-11-23 20:00,2026-11-24T04:43:55Z
+h4/btc_h4_2026-11.csv,2026-11-24 00:00,2026-11-24T04:43:55Z
+h4/btc_h4_2026-11.csv,2026-11-24 04:00,2026-11-24T10:14:39Z
+h4/btc_h4_2026-11.csv,2026-11-24 08:00,2026-11-24T15:21:03Z
+h4/btc_h4_2026-11.csv,2026-11-24 12:00,2026-11-25T00:36:35Z
+h4/btc_h4_2026-11.csv,2026-11-24 16:00,2026-11-25T00:36:35Z
+h4/btc_h4_2026-11.csv,2026-11-24 20:00,2026-11-25T00:36:35Z
+h4/btc_h4_2026-11.csv,2026-11-25 00:00,2026-11-25T06:40:46Z
+h4/btc_h4_2026-11.csv,2026-11-25 04:00,2026-11-25T09:47:18Z
+h4/btc_h4_2026-11.csv,2026-11-25 08:00,2026-11-25T15:02:26Z
+h4/btc_h4_2026-11.csv,2026-11-25 12:00,2026-11-25T17:22:33Z
+h4/btc_h4_2026-11.csv,2026-11-25 16:00,2026-11-26T02:47:12Z
+h4/btc_h4_2026-11.csv,2026-11-25 20:00,2026-11-26T02:47:12Z
+h4/btc_h4_2026-11.csv,2026-11-26 00:00,2026-11-26T06:44:36Z
+h4/btc_h4_2026-11.csv,2026-11-26 04:00,2026-11-26T12:17:27Z
+h4/btc_h4_2026-11.csv,2026-11-26 08:00,2026-11-26T12:17:27Z
+h4/btc_h4_2026-11.csv,2026-11-26 12:00,2026-11-26T22:04:52Z
+h4/btc_h4_2026-11.csv,2026-11-26 16:00,2026-11-26T22:04:52Z
+h4/btc_h4_2026-11.csv,2026-11-26 20:00,2026-11-27T04:57:32Z
+h4/btc_h4_2026-11.csv,2026-11-27 00:00,2026-11-27T04:57:32Z
+h4/btc_h4_2026-11.csv,2026-11-27 04:00,2026-11-27T14:26:23Z
+h4/btc_h4_2026-11.csv,2026-11-27 08:00,2026-11-27T14:26:23Z
+h4/btc_h4_2026-11.csv,2026-11-27 12:00,2026-11-27T23:24:46Z
+h4/btc_h4_2026-11.csv,2026-11-27 16:00,2026-11-27T23:24:46Z
+h4/btc_h4_2026-11.csv,2026-11-27 20:00,2026-11-28T06:41:00Z
+h4/btc_h4_2026-11.csv,2026-11-28 00:00,2026-11-28T06:41:00Z
+h4/btc_h4_2026-11.csv,2026-11-28 04:00,2026-11-28T13:42:07Z
+h4/btc_h4_2026-11.csv,2026-11-28 08:00,2026-11-28T13:42:07Z
+h4/btc_h4_2026-11.csv,2026-11-28 12:00,2026-11-28T16:12:08Z
+h4/btc_h4_2026-11.csv,2026-11-28 16:00,2026-11-28T22:45:16Z
+h4/btc_h4_2026-11.csv,2026-11-28 20:00,2026-11-29T03:42:22Z
+h4/btc_h4_2026-11.csv,2026-11-29 00:00,2026-11-29T13:15:25Z
+h4/btc_h4_2026-11.csv,2026-11-29 04:00,2026-11-29T13:15:25Z
+h4/btc_h4_2026-11.csv,2026-11-29 08:00,2026-11-29T13:15:25Z
+macro.csv,2026-11-16,2026-11-17T00:46:51Z
+macro.csv,2026-11-17,2026-11-18T01:35:47Z
+macro.csv,2026-11-18,2026-11-19T01:07:47Z
+macro.csv,2026-11-19,2026-11-20T01:14:35Z
+macro.csv,2026-11-20,2026-11-21T00:46:51Z
+macro.csv,2026-11-23,2026-11-24T04:43:55Z
+macro.csv,2026-11-24,2026-11-25T00:36:35Z
+macro.csv,2026-11-25,2026-11-26T02:47:12Z
+macro.csv,2026-11-26,2026-11-27T14:26:23Z
+macro.csv,2026-11-27,2026-11-28T06:41:00Z
+onchain.csv,2026-11-14,2026-11-15T00:47:15Z
+onchain.csv,2026-11-15,2026-11-16T06:16:42Z
+onchain.csv,2026-11-16,2026-11-17T09:08:37Z
+onchain.csv,2026-11-17,2026-11-18T01:35:47Z
+onchain.csv,2026-11-18,2026-11-19T01:07:47Z
+onchain.csv,2026-11-19,2026-11-20T01:14:35Z
+onchain.csv,2026-11-20,2026-11-21T00:46:51Z
+onchain.csv,2026-11-21,2026-11-22T02:11:23Z
+onchain.csv,2026-11-22,2026-11-23T06:40:31Z
+onchain.csv,2026-11-23,2026-11-24T04:43:55Z
+onchain.csv,2026-11-24,2026-11-25T00:36:35Z
+onchain.csv,2026-11-25,2026-11-26T02:47:12Z
+onchain.csv,2026-11-26,2026-11-27T04:57:32Z
+onchain.csv,2026-11-27,2026-11-28T06:41:00Z
+onchain.csv,2026-11-28,2026-11-29T03:42:22Z
+peur_avidite.csv,2026-11-15,2026-11-15T00:47:15Z
+peur_avidite.csv,2026-11-16,2026-11-16T06:16:42Z
+peur_avidite.csv,2026-11-17,2026-11-17T00:46:51Z
+peur_avidite.csv,2026-11-18,2026-11-18T01:35:47Z
+peur_avidite.csv,2026-11-19,2026-11-19T01:07:47Z
+peur_avidite.csv,2026-11-20,2026-11-20T01:14:35Z
+peur_avidite.csv,2026-11-21,2026-11-21T00:46:51Z
+peur_avidite.csv,2026-11-22,2026-11-22T02:11:23Z
+peur_avidite.csv,2026-11-23,2026-11-23T06:40:31Z
+peur_avidite.csv,2026-11-24,2026-11-24T04:43:55Z
+peur_avidite.csv,2026-11-25,2026-11-25T00:36:35Z
+peur_avidite.csv,2026-11-26,2026-11-26T02:47:12Z
+peur_avidite.csv,2026-11-27,2026-11-27T04:57:32Z
+peur_avidite.csv,2026-11-28,2026-11-28T06:41:00Z
+peur_avidite.csv,2026-11-29,2026-11-29T03:42:22Z

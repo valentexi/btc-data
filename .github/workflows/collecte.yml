@@ -21,6 +21,7 @@ on:
       - "papier/scenarios.csv"
       - "papier/configurations.csv"
       - "requirements.txt"
+      - "requirements-verrou.txt"
       - ".github/workflows/collecte.yml"
 
 permissions:
@@ -46,7 +47,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Installer les bibliothèques
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-verrou.txt
       - name: Tests sans réseau
         if: github.event_name == 'push'
         run: python tests/test_local.py
