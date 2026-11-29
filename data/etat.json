@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-29T03:42:21+00:00",
+  "execution_utc": "2026-11-29T13:15:23+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -75,20 +75,20 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21709,
-      "derniere_date": "2026-11-28 20:00",
+      "lignes": 21712,
+      "derniere_date": "2026-11-29 08:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.15,
+      "age_jours": 0.05,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1760,
-      "derniere_date": "2026-11-29 02:00",
+      "lignes": 1770,
+      "derniere_date": "2026-11-29 12:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -120,11 +120,11 @@
     },
     "actifs": {
       "ok": true,
-      "lignes": 910,
-      "derniere_date": "2026-11-27",
+      "lignes": 911,
+      "derniere_date": "2026-11-28",
       "note": "(Yahoo Finance)",
       "nature": "différée",
-      "age_jours": 2,
+      "age_jours": 1,
       "fraicheur": "à jour"
     }
   },
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21709,
+        "lignes": 21712,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-11-28 20:00",
+        "fin": "2026-11-29 08:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1760,
+        "lignes": 1770,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-29 02:00",
+        "fin": "2026-11-29 12:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1771,
+        "lignes": 1781,
         "debut": "2026-09-16 08:00",
-        "fin": "2026-11-29 02:00",
+        "fin": "2026-11-29 12:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3219,
+        "lignes": 3229,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-11-29 03:00",
+        "fin": "2026-11-29 13:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1760,
+      "heures": 1770,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-29 02:00",
-      "moyen": 0.00012148440817278231,
-      "median_abs": 0.00011716947896700525,
-      "p95_abs": 0.0003825545643082683,
+      "fin": "2026-11-29 12:00",
+      "moyen": 0.00012141914210378387,
+      "median_abs": 0.00011734010879238532,
+      "p95_abs": 0.00038091805205633364,
       "max_abs": 0.00299708243226382
     },
     "anomalies": 0,
