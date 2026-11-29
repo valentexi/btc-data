@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (29/11/2026 20:13 UTC)
+# Backtest BTC, version 2 (29/11/2026 23:12 UTC)
 
-Identifiant de reproduction : `4b9a80e7cc1f` (code 70feb4c, Python 3.12.16, pandas 3.1.1, 126 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `abe8509812f9` (code f04af8f, Python 3.12.16, pandas 3.1.1, 126 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `4b9a80e7cc1f` (code 70feb4c, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 713 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 714 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -176,7 +176,7 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 | B-S-mm200s Short sur rejet sous la moyenne 200 semaines | échantillon insuffisant |  |  | exploratoire |
 | C-S Short sur cassure d'un support en clôture journalière | pas d'avantage démontré |  |  | exploratoire |
 | C-S+ Short sur cassure d'un support en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
-| D-S Short sur rebond raté (retour sous un support cassé) | pas d'avantage démontré |  | 3 clos, -0,72 R, 1 ouvert(s) | en papier |
+| D-S Short sur rebond raté (retour sous un support cassé) | pas d'avantage démontré |  | 4 clos, -0,31 R, 0 ouvert(s) | en papier |
 | D-S+ Short sur rebond raté (retour sous un support cassé), dans le sens de la moyenne 200 jours | échantillon insuffisant |  |  | exploratoire |
 | C-L Long sur cassure d'une résistance en clôture journalière | pas d'avantage démontré | oui | aucun clos, 0 ouvert(s) | en papier |
 | C-L+ Long sur cassure d'une résistance en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
@@ -268,7 +268,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 |---|---|---|---|
 | 3 % | -0,11 R (289) | -0,12 R (262) | -0,13 R (260) |
 | 4 % | -0,09 R (257) | -0,10 R (211) | -0,10 R (204) |
-| 6 % | -0,04 R (220) | -0,04 R (158) | -0,03 R (142) |
+| 6 % | -0,04 R (220) | -0,04 R (158) | -0,02 R (141) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
 
@@ -298,9 +298,9 @@ Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce 
 
 | Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
 |---|---|---|---|---|
-| 2024-12-29 | 312384 | 0 | 2900 | 0 |
-| 2026-02-02 | 355170 | 0 | 3259 | 0 |
-| 2026-09-30 | 380850 | 0 | 3563 | 0 |
+| 2024-12-29 | 312372 | 0 | 2900 | 0 |
+| 2026-02-02 | 355158 | 0 | 3259 | 0 |
+| 2026-09-30 | 380838 | 0 | 3563 | 0 |
 
 - **Aucune fuite détectée** sur 37 séries.
 

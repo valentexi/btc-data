@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-29T21:42:17+00:00",
+  "execution_utc": "2026-11-29T23:12:26+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-11-29 16:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.07,
+      "age_jours": 0.13,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1778,
-      "derniere_date": "2026-11-29 20:00",
+      "lignes": 1780,
+      "derniere_date": "2026-11-29 22:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1778,
+        "lignes": 1780,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-29 20:00",
+        "fin": "2026-11-29 22:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1789,
+        "lignes": 1791,
         "debut": "2026-09-16 08:00",
-        "fin": "2026-11-29 20:00",
+        "fin": "2026-11-29 22:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3237,
+        "lignes": 3239,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-11-29 21:00",
+        "fin": "2026-11-29 23:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1778,
+      "heures": 1780,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-29 20:00",
-      "moyen": 0.00012215898883605867,
-      "median_abs": 0.000117864779907495,
-      "p95_abs": 0.0003795550876401594,
+      "fin": "2026-11-29 22:00",
+      "moyen": 0.00012251417639629267,
+      "median_abs": 0.00011796722200207999,
+      "p95_abs": 0.00037921434653611627,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [
@@ -398,8 +398,8 @@
       }
     ],
     "revisions": {
-      "h1_recent.csv": 203,
-      "h4/btc_h4_2026-11.csv": 69
+      "h1_recent.csv": 269,
+      "h4/btc_h4_2026-11.csv": 90
     },
     "anomalies": 0,
     "a_verifier": 3
