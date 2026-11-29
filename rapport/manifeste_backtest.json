@@ -1,5 +1,5 @@
 {
- "code": "f04af8f6654d83a1d0f3a55bf5f3e49e06d36a37",
+ "code": "7282a7fba75afa921769b1ec35de47e753a53c13",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "711dff6b472939b325903337193f6df4dc438858ac81d6bce6290ad38fc1310e",
@@ -129,13 +129,13 @@
   "data/peur_avidite.csv": "e5b16023aedebef3c0ba0b09918fb57465060a388c284932b21a6eb7a6fcab66",
   "papier/resultats.csv": "c3d1e357e56de5fdbf8b8b551ce1ca5dec49ba93b0e7c1b6253be63b7e5a09b4"
  },
- "empreinte_resultat": "4bb912e4416fbb5ee8de50103e859b5514468e2c6cfe1eabcce192c169910111",
+ "empreinte_resultat": "d8cae90c95445fae98475b4c02cf7f5eac94516e1da777eebd00629bf67e6e13",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "abe8509812f9",
+ "identifiant": "b19dcd3ab233",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
@@ -187,12 +187,12 @@
    "stop_et_objectif_meme_bougie": "stop compté"
   },
   "risque": {
-   "CAPITAL_EUR": 1000.0,
+   "CAPITAL_EUR": 500.0,
    "NIVEAUX": [
-    0.0025,
     0.005,
     0.01,
-    0.02
+    0.02,
+    0.05
    ],
    "N_SIM": 2000,
    "SEUIL_BAISSE": 0.2,
