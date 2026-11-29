@@ -1089,7 +1089,7 @@ def test_risque():
              n3["pire_baisse"] > n1["pire_baisse"] and proche(n1["taille_med"], 0.5) and n3["taille_max"] > 1
              and 0 <= n1["p_ruine"] <= n1["p_baisse"] <= 1, f"{n1['pire_baisse']:.3f} {n3['pire_baisse']:.3f}")
     L = "\n".join(risque.section({"X essai": tr}, n=100))
-    verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 0,25 % (2 €) |" in L, L[:200])
+    verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 1 % (5 €) |" in L and "| 5 % (25 €) |" in L, L[:200])
 
 
 def test_provenance_prix():

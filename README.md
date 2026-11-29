@@ -72,7 +72,8 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
 
 ## Gestion du risque
 `risque.py` (section « Gestion du risque » de `rapport/backtest.md`) simule, pour chaque stratégie suivie en papier,
-un risque fixe de 0,25 %, 0,5 %, 1 % et 2 % du capital par trade, en euros sur un capital d'exemple de 1 000 € :
+un risque fixe de 0,5 %, 1 %, 2 % et 5 % du capital par trade, en euros sur le dépôt Kraken de 500 € (les plafonds de
+perte de 5 €, 10 € et 25 € par trade décidés le 30 nov. 2026 valent 1 %, 2 % et 5 %) :
 capital final, rendement annuel, pire baisse, plus longue période sous un sommet, 2 000 historiques alternatifs
 (épisodes tirés au sort) avec cas défavorable, probabilité d'une baisse de 20 % et de 50 %, taille de position et
 levier nécessaire, critère de Kelly et sa borne basse. Aucun levier n'est recommandé.
@@ -116,8 +117,8 @@ un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entiè
 10 épisodes de marché. Pas de conclusion entre deux bilans.
 
 ## Alertes
-`alertes.py` ouvre une issue GitHub quand un plan de Claude se déclenche (ordres à vérifier, taille pour 2,50 € de
-risque), la commente et la ferme à la sortie, et signale toute modification du registre. Notification sur le
+`alertes.py` ouvre une issue GitHub quand un plan de Claude se déclenche (ordres à vérifier, taille pour la perte au stop
+prévue par le plan), la commente et la ferme à la sortie, et signale toute modification du registre. Notification sur le
 téléphone avec l'appli GitHub (notifications activées pour ce dépôt). N'envoie rien hors de GitHub Actions.
 
 ## Lecture mécanique dans le relevé

@@ -25,8 +25,9 @@ import pandas as pd
 
 from stats import episodes, ic_episodes
 
-NIVEAUX = (0.0025, 0.005, 0.01, 0.02)      # risque par trade, en part du capital
-CAPITAL_EUR = 1000.0                       # capital d'exemple : 2,50 € par trade = 0,25 %, le risque du mode papier
+NIVEAUX = (0.005, 0.01, 0.02, 0.05)        # risque par trade, en part du capital
+CAPITAL_EUR = 500.0                        # dépôt Kraken (décision du 30 nov. 2026) : plafonds de perte par trade
+                                           # 5 €, 10 € et 25 € selon la solidité de la lecture = 1 %, 2 % et 5 %
 SEUIL_BAISSE, SEUIL_RUINE = 0.20, 0.50
 N_SIM = 2000
 
@@ -120,7 +121,8 @@ def section(strategies: dict[str, list[dict]], capital: float = CAPITAL_EUR, n: 
         return "n.d." if x != x else f"{x:+.2f}".replace(".", ",") + " R"
 
     L = ["## Gestion du risque : simulation en euros",
-         f"Capital d'exemple {e_(1)} ; le mode papier risque 2,50 € par trade, soit 0,25 %. Risque fixe en part du "
+         f"Capital {e_(1)} (dépôt Kraken). Plafonds de perte par trade décidés le 30 nov. 2026 selon la solidité de la "
+         "lecture : 5 €, 10 € et 25 €, soit 1 %, 2 % et 5 % ; le suivi papier, lui, se lit en R. Risque fixe en part du "
          "capital courant, R du backtest nets de frais et de glissement. Simulations : "
          f"{n} historiques alternatifs, épisodes de marché tirés au sort. « Ruine » : le capital passe un jour sous la "
          f"moitié de son sommet ({q_(SEUIL_RUINE)} de baisse). Taille de position = risque / distance au stop.", ""]
@@ -146,9 +148,10 @@ def section(strategies: dict[str, list[dict]], capital: float = CAPITAL_EUR, n: 
         L.append("")
     L.append("- Lecture : doubler le risque double les gains comme les pertes. Comme aucune espérance n'est démontrée "
              "supérieure à zéro (borne basse de Kelly négative), un risque plus élevé multiplie surtout l'incertitude : "
-             "regarder le cas défavorable (5 %) et la probabilité de baisse, pas le capital médian. Le risque du mode "
-             "papier (0,25 %) reste le bon niveau tant qu'aucune stratégie n'a fait ses preuves hors échantillon.")
-    L.append("- ⚠ levier : la position dépasse le capital pour au moins un trade (stop très proche). Le passé ne "
-             "justifie aucun levier.")
+             "regarder le cas défavorable (5 %) et la probabilité de baisse, pas le capital médian. Tant qu'aucune "
+             "stratégie n'a fait ses preuves hors échantillon, chaque cran de risque agrandit surtout la perte possible.")
+    L.append("- ⚠ levier : la position dépasse le capital pour au moins un trade (stop très proche). Le levier ne "
+             "change pas la perte au stop, fixée par la taille et la distance du stop ; il permet seulement une "
+             "position plus grande que la marge.")
     L.append("")
     return L

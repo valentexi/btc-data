@@ -106,8 +106,9 @@ def corps_entree(x: dict, fx: float, dernier_prix: float | None, quand: pd.Times
         objectifs = " puis ".join(prix(o, fx) for o in (obj1, obj2) if o)
         taille, qte = _taille(prevue or E, stop, _f(x.get("risque_eur")) or 2.5, fx)
         L.append(f"- Stop : {prix(stop, fx)} ; objectifs : {objectifs}")
-        L.append(f"- Risque {eur(_f(x.get('risque_eur')) or 2.5, 2)} : taille ≈ {eur(taille)}, soit "
-                 f"{nb(qte, 4)} BTC ; levier x2, marge ≈ {eur(taille / 2)}, **marge isolée**")
+        L.append(f"- Perte au stop prévue {eur(_f(x.get('risque_eur')) or 2.5, 2)} : taille ≈ {eur(taille)}, soit "
+                 f"{nb(qte, 4)} BTC ; levier choisi à l'ordre (x2 : marge ≈ {eur(taille / 2)} ; x5 : ≈ {eur(taille / 5)}), "
+                 "liquidation au moins deux fois plus loin que le stop, **marge isolée**")
     ratio = _f(x.get("stop_atr"))
     if ratio is not None:
         L.append(f"- Largeur du stop : {nb(ratio, 2)} × la bougie de 4 h moyenne (ATR 14)"
@@ -117,7 +118,8 @@ def corps_entree(x: dict, fx: float, dernier_prix: float | None, quand: pd.Times
     L += ["", "**Mode papier** : le critère de passage en réel n'est pas atteint. Si tu décides quand même de suivre "
           "en réel :",
           "1. Lis le prix sur Kraken (PF_XBTUSD). S'il est plus de 0,5 % moins bon que l'entrée prévue, on n'entre pas.",
-          "2. Marge isolée, levier x2, stop en « réduction seulement » posé tout de suite.",
+          "2. Marge isolée, levier de l'analyse (x2 à x5), stop en « réduction seulement » posé tout de suite, "
+          "un seul take profit (objectif 2) sur toute la quantité.",
           "3. Dis-le-moi, pour séparer le réel du papier.", "", f"Suivi : {RAPPORT_URL}"]
     return titre, "\n".join(L)
 
