@@ -824,6 +824,9 @@ def test_backtest():
              res3.loc["P2", "bougies"] == "contrat Kraken" and res3.loc["P1", "bougies"] == "Coinbase"
              and res3.loc["P2", "configuration"] == "C-S" and "contrat perpétuel Kraken" in txt3
              and "## Par configuration et par jour d'entrée" in txt3, str(res3[["bougies", "configuration"]].to_dict()))
+    verifier("papier : plans de Claude séparés avant et après la méthode 3.2",
+             "| Claude · créés avant la méthode 3.2 (29 nov. 2026) |" in txt3
+             and "| Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) |" in txt3)
     return texte, txt
 
 

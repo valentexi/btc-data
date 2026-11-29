@@ -105,7 +105,9 @@ Diagnostic seulement : il ne change ni les résultats ni le critère.
 
 Depuis le 28 nov. 2026 : chaque plan porte, dans `papier/resultats.csv`, le régime de marché à sa création (calculé
 par le robot sur les seules bougies closes) ; les plans peuvent indiquer leur `strategie` et leur `version`
-(colonnes facultatives, vides sur les lignes antérieures, ce qui ne change pas leur empreinte). Le rapport de
+(colonnes facultatives, dans l'en-tête de `papier/plans.csv` depuis le 29 nov. 2026, vides sur les lignes
+antérieures, ce qui ne change pas leur empreinte ; une ligne ne doit jamais avoir plus de champs que l'en-tête). Le
+rapport papier sépare les plans de Claude créés avant et après la méthode 3.2 (stop d'au moins 1 ATR). Le rapport de
 backtest classe chaque stratégie (abandonnée, dégradée, exploratoire, prometteuse, en papier, validée hors
 échantillon) avec des seuils écrits dans `backtest.py`.
 

@@ -20,7 +20,10 @@ Intégrité (version 3, 15 nov. 2026) :
 Colonnes de plans.csv (heures en UTC, prix en dollars) :
   id, cree_utc, source, sens (long|short), declencheur, zone_bas, zone_haut, niveau,
   entree, stop, obj1, obj2, expire_utc, sortie_utc, risque_eur, biais, note, condition_financement,
-  strategie, version (facultatives, depuis le 28 nov. 2026 : code de la stratégie, par exemple D-S, et sa version)
+  strategie, version (facultatives, depuis le 28 nov. 2026 : code de la stratégie, par exemple D-S, et version de la
+  méthode, par exemple 3.3 ; présentes dans l'en-tête du fichier depuis le 29 nov. 2026. Une ligne peut s'arrêter
+  après condition_financement : les deux dernières colonnes restent alors vides. Une ligne ne doit jamais avoir plus
+  de champs que l'en-tête, sinon la lecture du fichier échoue)
 Régime de marché à la création (resultats.csv, colonne regime) : calculé par le robot à partir des seules bougies
 closes à l'heure de création (définition du backtest), pour comparer les résultats d'un régime à l'autre.
 
@@ -110,6 +113,7 @@ MIN_SCENARIOS = 20         # aucune conclusion avant 20 prévisions comptées r�
 
 # Largeur des stops (diagnostic, 28 nov. 2026) : stop initial rapporté à l'ATR des bougies de 4 heures, et excursions
 # en R pendant le trade. Ne change ni l'évaluation ni le critère : c'est un repère pour écrire les plans.
+DEBUT_METHODE_32 = "2026-11-29T00:00"   # plans de Claude créés à partir de cette heure : stop d'au moins 1 ATR
 ATR_N = 14                 # ATR sur 14 bougies de 4 heures complètes
 STOP_ATR_MIN = 1.0         # repère : un stop plus étroit qu'une bougie de 4 h moyenne est signalé
 
@@ -1037,6 +1041,14 @@ def main() -> int:
         ligne_groupe(f"Claude · {nom}", Cc[Cc["week_end"] == we])
     for reg in sorted({x for x in Cc["regime"] if x}):
         ligne_groupe(f"Claude · régime {reg} à la création", Cc[Cc["regime"] == reg])
+    # Méthode 3.2 (JOURNAL.md, 29 nov. 2026) : stop d'au moins 1 ATR pour les plans créés à partir du 29 nov. ;
+    # au premier bilan, comparer avant et après. La colonne `version`, si elle est remplie, précise la version.
+    cree_ = Cc["cree_utc"].astype(str).str[:16]
+    ligne_groupe("Claude · créés avant la méthode 3.2 (29 nov. 2026)", Cc[cree_ < DEBUT_METHODE_32])
+    apres = Cc[cree_ >= DEBUT_METHODE_32]
+    ligne_groupe("Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR)", apres)
+    for ver in sorted({str(x) for x in apres.get("version", pd.Series(dtype=str)) if str(x).strip()}):
+        ligne_groupe(f"Claude · méthode {ver}", apres[apres["version"].astype(str) == ver])
     for ident in ("S4", "L7", "CL"):
         Gi = G[G["id"].str.startswith(ident + "-")]
         ligne_groupe(f"Règle {ident}", Gi)
