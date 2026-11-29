@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-29T13:50:31+00:00",
+  "execution_utc": "2026-11-29T18:06:09+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -75,20 +75,20 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21712,
-      "derniere_date": "2026-11-29 08:00",
+      "lignes": 21713,
+      "derniere_date": "2026-11-29 12:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.08,
+      "age_jours": 0.09,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1770,
-      "derniere_date": "2026-11-29 12:00",
+      "lignes": 1775,
+      "derniere_date": "2026-11-29 17:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.0,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21712,
+        "lignes": 21713,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-11-29 08:00",
+        "fin": "2026-11-29 12:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1770,
+        "lignes": 1775,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-29 12:00",
+        "fin": "2026-11-29 17:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1781,
+        "lignes": 1786,
         "debut": "2026-09-16 08:00",
-        "fin": "2026-11-29 12:00",
+        "fin": "2026-11-29 17:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3229,
+        "lignes": 3234,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-11-29 13:00",
+        "fin": "2026-11-29 18:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,13 +339,67 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1770,
+      "heures": 1775,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-29 12:00",
-      "moyen": 0.00012141914210378387,
-      "median_abs": 0.00011734010879238532,
-      "p95_abs": 0.00038091805205633364,
+      "fin": "2026-11-29 17:00",
+      "moyen": 0.00012184654188496016,
+      "median_abs": 0.00011775193897789471,
+      "p95_abs": 0.00038006619929622495,
       "max_abs": 0.00299708243226382
+    },
+    "disponibilite": [
+      {
+        "fichier": "onchain.csv",
+        "retard_suppose_j": 1,
+        "lignes": 15,
+        "confirmees": 15,
+        "delai_median_h": 2.7866666666666666,
+        "delai_max_h": 9.143611111111111
+      },
+      {
+        "fichier": "macro.csv",
+        "retard_suppose_j": 1,
+        "lignes": 10,
+        "confirmees": 10,
+        "delai_median_h": 1.419722222222222,
+        "delai_max_h": 14.439722222222223
+      },
+      {
+        "fichier": "peur_avidite.csv",
+        "retard_suppose_j": 0,
+        "lignes": 15,
+        "confirmees": 15,
+        "delai_median_h": -21.810277777777777,
+        "delai_max_h": -17.316666666666666
+      },
+      {
+        "fichier": "financement_kraken.csv",
+        "retard_suppose_j": 0,
+        "lignes": 15,
+        "confirmees": 0,
+        "delai_median_h": 2.189722222222222,
+        "delai_max_h": 6.683333333333334
+      },
+      {
+        "fichier": "financement_deribit.csv",
+        "retard_suppose_j": 0,
+        "lignes": 14,
+        "confirmees": 0,
+        "delai_median_h": 2.4881944444444444,
+        "delai_max_h": 6.683333333333334
+      },
+      {
+        "fichier": "btc_jour.csv",
+        "retard_suppose_j": 0,
+        "lignes": 15,
+        "confirmees": 0,
+        "delai_median_h": 2.189722222222222,
+        "delai_max_h": 6.683333333333334
+      }
+    ],
+    "revisions": {
+      "h1_recent.csv": 67,
+      "h4/btc_h4_2026-11.csv": 25
     },
     "anomalies": 0,
     "a_verifier": 3

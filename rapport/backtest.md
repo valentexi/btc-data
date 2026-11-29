@@ -1,4 +1,6 @@
-# Backtest BTC, version 2 (29/11/2026 13:50 UTC)
+# Backtest BTC, version 2 (29/11/2026 18:06 UTC)
+
+Identifiant de reproduction : `f61d836d249a` (code 4471ad6, Python 3.12.16, pandas 3.1.1, 126 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -12,12 +14,13 @@
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 712 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 713 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
 - Avec financement réel : résultat sur les seuls trades dont le financement est connu (Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. Aucun financement n'est supposé quand il manque.
 - Moitiés : avant et après le 2021-12-16. Coûts dégradés : frais doublés, glissement triplé.
+- Hypothèses d'exécution (`simulation.HYPOTHESES`, modifiables par variable d'environnement) : glissement des ordres au marché sans stop (entrée à l'ouverture, sortie en fin de durée) 0,00 % (optimiste : spread non collecté) ; ordre limite : exécuté dès que le prix touche le niveau (optimiste) ; sa bougie d'exécution ne compte pas pour les objectifs ; stop et objectif dans la même bougie : stop compté.
 - Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain (Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction (28 nov. 2026), S4 et L7 ne profitent plus d'une information que l'on n'aurait pas eue.
 - Verdicts : « candidat » exige un intervalle entièrement positif, deux moitiés positives, mieux que la référence et un résultat encore positif avec des coûts dégradés.
 
@@ -181,6 +184,7 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 | D-L+ Long sur retour au-dessus d'une résistance cassée, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
 
 - abandonnée : 4 ; en papier : 4 ; exploratoire : 23.
+- Périodes de conception (voir `JOURNAL.md`) : C-L a été retenue pour le papier le 28 nov. 2026 après inspection de tout l'historique, et S4 et L7 le 15 nov. 2026 : leur backtest est dans l'échantillon et ne les confirme pas. Seuls les trades papier postérieurs (C-L : depuis le 29 nov. 2026) peuvent le faire.
 - **Aucune stratégie validée hors échantillon.** Les stratégies « en papier » sont suivies pour accumuler des trades, pas parce qu'elles ont fait leurs preuves.
 
 ## Gestion du risque : simulation en euros
@@ -289,3 +293,58 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 - Dans une bougie de 4 heures, l'ordre entre stop et objectif reste inconnu : le stop est compté.
 - L'historique couvre surtout des marchés haussiers : les règles « long » y sont flattées, les « short » pénalisées.
 - Aucun réglage n'a été ajusté pour améliorer ces résultats.
+## Contrôles de fuite d'information et de profondeur d'historique
+Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce moteur. Fuite : l'historique est coupé à plusieurs dates et tout est recalculé ; chaque valeur connue avant la coupure (indicateurs, biais, régime, ATR, signaux, trades clos) doit être identique. Profondeur : l'historique commence plus tard ; chaque valeur doit redevenir identique après l'initialisation. Ce qui ne se déclenche jamais n'est pas éprouvé, et un contrôle propre n'établit aucune rentabilité.
+
+| Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
+|---|---|---|---|---|
+| 2024-12-29 | 312384 | 0 | 2900 | 0 |
+| 2026-02-02 | 355170 | 0 | 3259 | 0 |
+| 2026-09-30 | 380850 | 0 | 3563 | 0 |
+
+- **Aucune fuite détectée** sur 37 séries.
+
+Parité backtest / papier : chaque trade du backtest des règles suivies en papier est rejoué par le moteur du mode papier (`papier.evaluer`), sur les mêmes bougies, avec le plan que le robot inscrirait. Ne couvre pas l'écart de bougies (papier : perpétuel Kraken en 1 h ; backtest : Coinbase en 4 h).
+
+| Règle | Trades rejoués | Différents | Exemples |
+|---|---|---|---|
+| S4 | 44 | 0 |  |
+| L7 | 80 | 0 |  |
+| C-L | 131 | 0 |  |
+
+Initialisation, en jours après le début de l'historique, avant que la valeur ne soit identique au calcul complet (« jamais » : dépend de tout le passé) :
+
+| Série | début 2018-01-01 | début 2019-01-01 | début 2021-01-01 |
+|---|---|---|---|
+| B.atr | 2 | 2 | 2 |
+| B.regime | 200 | 200 | 200 |
+| J.biais | 199 | 199 | 199 |
+| J.dxy | 2 | 2 | 4 |
+| J.mm200 | 199 | 199 | 199 |
+| J.mm200s | 1399 | 1399 | 1399 |
+| J.mm50 | 49 | 49 | 49 |
+| J.mvrv | 1 | 1 | 1 |
+| J.res20_prec | 20 | 20 | 20 |
+| J.sup20_prec | 20 | 20 | 20 |
+| J.var7 | 7 | 7 | 7 |
+| signal.A-L | 0 | 11 | 0 |
+| signal.B-L-mm200 | 72 | 0 | 140 |
+| signal.B-L-mm200s | 0 | 1317 | 1021 |
+| signal.B-L-mm50 | 9 | 48 | 0 |
+| signal.B-S-mm200 | 38 | 0 | 145 |
+| signal.B-S-mm200s | 0 | 1301 | 1011 |
+| signal.B-S-mm50 | 12 | 47 | 0 |
+| signal.C-L | 0 | 0 | 6 |
+| signal.C-S | 16 | 13 | 0 |
+| signal.D-L | 0 | 0 | 10 |
+| signal.D-S | 19 | 13 | 0 |
+| signal.L2 | 180 | 38 | 199 |
+| signal.L3 | 33 | 198 | 140 |
+| signal.L5 | 179 | 15 | 176 |
+| signal.L7 | 0 | 196 | 0 |
+| signal.S1 | 199 | 54 | 180 |
+| signal.S3 | 196 | 90 | 199 |
+| signal.S4 | 42 | 0 | 68 |
+
+- 8 série(s) sur 37 identiques dès le premier jour (non listées). Toutes les autres se stabilisent après leur fenêtre : aucune ne dépend de tout le passé.
+
