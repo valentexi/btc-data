@@ -1080,6 +1080,14 @@ def test_risque():
     verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 0,25 % (2 €) |" in L, L[:200])
 
 
+def test_provenance_prix():
+    """Après une collecte, le fichier de prix garde la provenance de chaque ligne (ajouter_euros la conserve)."""
+    p = outils.lire("btc_jour.csv")
+    verifier("provenance : colonne source conservée dans le fichier de prix après la collecte",
+             p is not None and "source" in p.columns and p["source"].notna().any(),
+             "" if p is None else str(list(p.columns)))
+
+
 def test_fusionner_tracabilite():
     os.environ["BTC_MAINTENANT"] = "2024-03-01T10:00"
     nom = "essai_trace.csv"
@@ -1127,6 +1135,7 @@ if __name__ == "__main__":
     test_controle_short()
     test_scenarios_et_bougies()
     test_collecte()
+    test_provenance_prix()
     rapport, pap = test_backtest()
     print()
     if ECHECS:

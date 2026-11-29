@@ -818,7 +818,7 @@ def ajouter_euros() -> pd.DataFrame | None:
     p, fx = lire("btc_jour.csv"), lire("eurusd.csv")
     if p is None:
         return None
-    p = p[["date", "ouverture", "haut", "bas", "cloture", "volume_btc"]]
+    p = p[["date", "ouverture", "haut", "bas", "cloture", "volume_btc"] + (["source"] if "source" in p.columns else [])]
     if fx is not None:
         # la BCE ne publie pas le week-end : on reporte le dernier taux connu
         p = p.merge(fx, on="date", how="left").sort_values("date")
