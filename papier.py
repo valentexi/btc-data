@@ -656,7 +656,7 @@ def evaluer_scenario(sc: dict, B4: dict, vue: pd.Timestamp | None) -> dict:
     Baissier : prix sous `seuil_bas` à l'échéance ; haussier : au-dessus de `seuil_haut` ; neutre : entre les deux.
     Jugée sur la clôture de la dernière bougie de 4 heures terminée à l'échéance. Ne compte que si la ligne a été
     enregistrée dans les DELAI_SCENARIO_H heures suivant sa création : une prévision écrite après coup ne vaut rien."""
-    res = {"id": sc.get("id", "?"), "etat": "", "issue": "", "prix": np.nan, "echeance": "", "p_issue": np.nan,
+    res = {"id": sc.get("id", "?"), "source": sc.get("source", ""), "etat": "", "issue": "", "prix": np.nan, "echeance": "", "p_issue": np.nan,
            "brier": np.nan, "compte": "", "p": [np.nan] * 3, "cree": None}
     try:
         cree = _t(sc.get("cree_utc"))
@@ -731,6 +731,21 @@ def section_scenarios(S: list[dict], fx: float) -> list[str]:
         for j, nom in enumerate(ISSUES):
             L.append(f"| {nom} | {nb(float(np.mean([s['p'][j] for s in comptes])) * 100)} % | "
                      f"{nb(float(np.mean([s['issue'] == nom for s in comptes])) * 100)} % |")
+        L.append("")
+    # Depuis le 30 nov. 2026, la veille quotidienne enregistre aussi une prévision par jour (source « veille ») :
+    # série à cadence fixe, jugée à part des analyses à la demande (qui ne sont faites qu'aux moments jugés utiles).
+    groupes = [("analyses à la demande", [s for s in comptes if "veille" not in str(s.get("source", "")).lower()]),
+               ("veille quotidienne", [s for s in comptes if "veille" in str(s.get("source", "")).lower()])]
+    if any(g for _, g in groupes) and any("veille" in str(s.get("source", "")).lower() for s in S):
+        L.append("| Série | Résolues comptées | Indépendantes | Probabilité donnée à l'issue | Brier |")
+        L.append("|---|---|---|---|---|")
+        for nom_g, g in groupes:
+            if g:
+                L.append(f"| {nom_g} | {len(g)} | {independantes(g)} | "
+                         f"{nb(float(np.mean([s['p_issue'] for s in g])) * 100)} % | "
+                         f"{nb(float(np.mean([s['brier'] for s in g])), 2)} |")
+            else:
+                L.append(f"| {nom_g} | 0 | 0 |  |  |")
         L.append("")
     L.append(f"- Prévisions indépendantes (qui ne se recouvrent pas) parmi les comptées résolues : {independantes(comptes)}. "
              f"**Aucune conclusion avant {MIN_SCENARIOS} prévisions comptées résolues.**")

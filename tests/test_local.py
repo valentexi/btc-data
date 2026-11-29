@@ -235,6 +235,15 @@ def test_scenarios_et_bougies():
     verifier("scénario : issue, probabilité donnée et score de Brier", r["etat"] == "résolu" and r["issue"] == "baissier"
              and proche(r["prix"], 95) and proche(r["p_issue"], 0.5) and proche(r["brier"], 0.38) and r["compte"] == "oui",
              str(r))
+    r_a = papier.evaluer_scenario({**sc, "source": "claude (signal 1)"}, B, tot)
+    r_v = papier.evaluer_scenario({**sc, "id": "S2", "source": "veille du 1er janv."}, B, tot)
+    for r_ in (r_a, r_v):
+        r_["seuils"] = "100–110"
+    txt = "\n".join(papier.section_scenarios([r_a, r_v], 1.1))
+    verifier("scénarios : veille quotidienne et analyses jugées à part",
+             "| analyses à la demande | 1 |" in txt and "| veille quotidienne | 1 |" in txt, txt[:300])
+    txt = "\n".join(papier.section_scenarios([r_a], 1.1))
+    verifier("scénarios : pas de tableau par série sans prévision de la veille", "veille quotidienne" not in txt)
     r = papier.evaluer_scenario(sc, B, pd.Timestamp("2024-01-01T09:00", tz="UTC"))
     verifier("scénario : enregistré trop tard, non compté", r["etat"] == "résolu" and r["compte"].startswith("non"))
     r = papier.evaluer_scenario({**sc, "horizon_j": "2"}, B, tot)
