@@ -68,3 +68,4 @@
 - Contrôles de fuite : ils ne vérifient que ce qui passe par `charger`, `regles_jour` et `configurations_h4` ; un
   signal jamais déclenché n'est pas mis à l'épreuve. Un contrôle propre n'établit aucune rentabilité.
 - Moyenne 200 semaines : définitions différentes entre backtest et relevé (voir plus haut).
+- Contrôle de fuite, 29 nov. 2026 au soir : deux faux écarts dus à la coupure (signal de 4 h émis seulement si la bougie d'entrée suivante existe ; trade inachevé qui libérait la position). Le second était un vrai défaut, corrigé : après un trade encore ouvert à la fin des données, plus aucune entrée. Aucun trade du vrai backtest n'a changé.

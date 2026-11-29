@@ -183,8 +183,10 @@ def trades_jour(J, B, masque, sens, stop=STOP, obj=OBJECTIF, jours=DUREE) -> lis
         E = B["o"][i]
         i_max = i + jours * 6 - 1
         t = simuler(B, i, sens, E * (1 - sens * stop), None, E * (1 + sens * obj), i_max)
-        if t is None or _inacheve(t, B, i_max):
+        if t is None:
             continue
+        if _inacheve(t, B, i_max):
+            break                     # position encore ouverte à la fin des données : aucune entrée après elle
         out.append(t)
         libre = t["j"]
     return out
@@ -248,8 +250,10 @@ def trades_h4(B, signaux, sens, k_atr: float | None = None) -> list[dict]:
             stop = E * (1 - sens * d)
         i_max = i + BARRES_MAX - 1
         t = simuler(B, i, sens, stop, E * (1 + sens * M1 * d), E * (1 + sens * M2 * d), i_max)
-        if t is None or _inacheve(t, B, i_max):
+        if t is None:
             continue
+        if _inacheve(t, B, i_max):
+            break                     # position encore ouverte à la fin des données : aucune entrée après elle
         t["aligne"] = bool(B["sur200"][i] if sens == 1 else B["sous200"][i])
         t["week_end"] = bool(B["week_end"][i])
         t["k_atr"] = d * E / a if a > 0 else np.nan

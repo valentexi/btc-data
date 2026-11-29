@@ -79,6 +79,12 @@ def controle_fuites(complet: dict, trades_complets: dict, J: pd.DataFrame) -> li
             if t is None:
                 continue
             idx = s.index[(s.index.str[:10] <= coupe) & s.index.isin(t.index)]
+            if nom.startswith("signal.") and len(t) and " " in str(t.index[-1]):
+                # Signal de 4 h placé sur la dernière bougie de l'historique coupé : il n'est émis que si la bougie
+                # d'entrée suivante existe (entrée à son ouverture). Ce n'est pas une donnée postérieure lue par le
+                # calcul, seulement l'absence de la bougie où l'on entrerait : cette bougie est hors comparaison
+                # (cassure du 2 févr. 2026 sur les données de test, contrôle du 29 nov. 2026).
+                idx = idx[idx < t.index[-1]]
             ok = _egal(s.loc[idx], t.loc[idx])
             n_val += len(idx)
             if (~ok).any():
