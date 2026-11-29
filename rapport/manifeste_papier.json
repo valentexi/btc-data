@@ -1,5 +1,5 @@
 {
- "code": "6bfb0e4c0a078a2b9d86d1a19bb8f40327a94208",
+ "code": "70feb4c5d9fef059eb081b99b940f6c87e7423a3",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "711dff6b472939b325903337193f6df4dc438858ac81d6bce6290ad38fc1310e",
@@ -130,19 +130,19 @@
   "papier/alertes.csv": "604519d315ce2d4489deff80501ce2cf05db9bb91edd441c491be64d3b131fd8",
   "papier/annulations.csv": "f9b73c8944ab70c34ee4f7888186cdb95efb2174059f3012128fb935f46c9a23",
   "papier/configurations.csv": "5f6049528f69c42c6c0e73798002facc7951a797f374ab2cce65fba023196040",
-  "papier/plans.csv": "912869ecba44ad516315d867adf17ba328acfad3801b0bda30ceada74a54bf97",
+  "papier/plans.csv": "d4fe6115067d80d0c05fd5f2da216189f2baf25954aea712b1839888ce6b4924",
   "papier/plans_regles.csv": "06a1a1365618fa1112ab3f10ed9752dcb0cbc90345c07854c63f71179e5e0668",
   "papier/registre.csv": "aabd74d39960283bcae7d0c00ccdfbeaff14e8e9ee2244e65cf9af860cdb6887",
   "papier/resultats.csv": "8c70ef252324bbc7cbf9872df294168af52c0ffba818ef1c19ab4d871ba27ae4",
   "papier/scenarios.csv": "1041b8d14f3b2777f3fbc0972a7cd415716a5a67d54e20a7fad66ffe41194c7f"
  },
- "empreinte_resultat": "902c4809c4616a48b375462a4c31c22ace7c962b962fc58a4c7deff40a69f6f0",
+ "empreinte_resultat": "d5c5ec5e06d8f4bb8c8fc2e78cf88cb322ced0d6e15cfd5dbb07cea30ae9c4b2",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "fcb054c33e1b",
+ "identifiant": "282233f4e081",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -156,7 +156,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-11-29T19:56:21.747224+00:00",
+  "maintenant_utc": "2026-11-29T20:12:58.786310+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",

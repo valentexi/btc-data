@@ -1,6 +1,6 @@
-# Mode papier (29/11/2026 19:56 UTC)
+# Mode papier (29/11/2026 20:12 UTC)
 
-Identifiant de reproduction : `fcb054c33e1b` (code 6bfb0e4, Python 3.12.16, pandas 3.1.1, 133 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `282233f4e081` (code 70feb4c, Python 3.12.16, pandas 3.1.1, 133 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-11-29 18:00 UTC.
 
@@ -52,6 +52,8 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 | Claude · entrées en semaine | 1 | -1,00 R | -1,00 R | 1 |
 | Claude · entrées le week-end | 2 | -0,58 R | -1,16 R | 0 |
 | Claude · régime baissier agité à la création | 3 | -0,72 R | -2,16 R | 1 |
+| Claude · créés avant la méthode 3.2 (29 nov. 2026) | 3 | -0,72 R | -2,16 R | 1 |
+| Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) | 0 | n.d. | n.d. | 0 |
 | Règle S4 | 1 | +1,52 R | +1,52 R | 0 |
 | Règle S4 · entrées en semaine | 1 | +1,52 R | +1,52 R | 0 |
 | Règle L7 | 0 | n.d. | n.d. | 0 |
