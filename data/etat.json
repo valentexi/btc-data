@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-30T06:47:08+00:00",
+  "execution_utc": "2026-11-30T15:15:22+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -12,11 +12,11 @@
     },
     "eurusd": {
       "ok": true,
-      "lignes": 2536,
-      "derniere_date": "2026-11-27",
+      "lignes": 2537,
+      "derniere_date": "2026-11-30",
       "note": "(BCE)",
       "nature": "différée",
-      "age_jours": 3,
+      "age_jours": 0,
       "fraicheur": "à jour"
     },
     "financement": {
@@ -75,20 +75,20 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21716,
-      "derniere_date": "2026-11-30 00:00",
+      "lignes": 21718,
+      "derniere_date": "2026-11-30 08:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.12,
+      "age_jours": 0.14,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1787,
-      "derniere_date": "2026-11-30 05:00",
+      "lignes": 1796,
+      "derniere_date": "2026-11-30 14:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -120,11 +120,11 @@
     },
     "actifs": {
       "ok": true,
-      "lignes": 911,
-      "derniere_date": "2026-11-28",
+      "lignes": 912,
+      "derniere_date": "2026-11-29",
       "note": "(Yahoo Finance)",
       "nature": "différée",
-      "age_jours": 2,
+      "age_jours": 1,
       "fraicheur": "à jour"
     }
   },
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21716,
+        "lignes": 21718,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-11-30 00:00",
+        "fin": "2026-11-30 08:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1787,
+        "lignes": 1796,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-30 05:00",
+        "fin": "2026-11-30 14:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1798,
-        "debut": "2026-09-16 08:00",
-        "fin": "2026-11-30 05:00",
+        "lignes": 1799,
+        "debut": "2026-09-16 16:00",
+        "fin": "2026-11-30 14:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3246,
+        "lignes": 3255,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-11-30 06:00",
+        "fin": "2026-11-30 15:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -293,9 +293,9 @@
       },
       {
         "source": "eurusd",
-        "lignes": 2536,
+        "lignes": 2537,
         "debut": "2017-01-02",
-        "fin": "2026-11-27",
+        "fin": "2026-11-30",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1787,
+      "heures": 1796,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-30 05:00",
-      "moyen": 0.00012273543176127719,
-      "median_abs": 0.00011826016441141007,
-      "p95_abs": 0.0003787955977821554,
+      "fin": "2026-11-30 14:00",
+      "moyen": 0.000123160854536055,
+      "median_abs": 0.00011827643071904426,
+      "p95_abs": 0.00037963678460434247,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [
@@ -398,7 +398,7 @@
       }
     ],
     "revisions": {
-      "btc_jour.csv": 72,
+      "btc_jour.csv": 96,
       "financement_deribit.csv": 3,
       "h1_recent.csv": 269,
       "h4/btc_h4_2026-11.csv": 90
