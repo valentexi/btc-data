@@ -2,7 +2,7 @@
  "code": "8a550a90a70d038363c6d0b48fd7d5fcef2b3bd2",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "0b263d55ec36ce03a3317f36487b09901cb547c734253adb2c81ba473b454802",
+  "data/btc_jour.csv": "0470c9b5eb20d3d43391b038d2f6d415336d5142bb80d3d98d05ec5277b3e470",
   "data/financement_kraken.csv": "0a5c167472b49205f5a6e8e2cd4b1e5df4cfe19d7d6d8d8d87d13229a790c5cf",
   "data/financement_kraken_h.csv": "456be18361a235c8b0b26fb8a58384b2186a6fcc07f92e4cf4678fec4d8f2848",
   "data/h1_kraken.csv": "3aff97596558fb63048ff90d753c4aec80f25fa1bc439e0818a17f264d66b670",
@@ -136,13 +136,13 @@
   "papier/resultats.csv": "d84d2370c8199b47a03dcfb929997ee816ae860874835c58f388141fe4d7f7d0",
   "papier/scenarios.csv": "b21628ba25aba74c1043244412d1817d0bd99d56ceb5ed9b20d27003e6864ea6"
  },
- "empreinte_resultat": "70094d5363177292a7a93226471d61576db1b2ed496a3a1c14ef2b31351edc79",
+ "empreinte_resultat": "a4c0eb20814fcd9d33b0d57d3f5453be68c309cf74afb49f1b6383a078c6ff58",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "1f29eae69c27",
+ "identifiant": "7737306049d0",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -156,7 +156,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-11-30T00:13:26.969451+00:00",
+  "maintenant_utc": "2026-11-30T00:14:17.978665+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
