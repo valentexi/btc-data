@@ -42,17 +42,27 @@ def pire_baisse(eq: np.ndarray) -> float:
     return float((1.0 - e / np.maximum.accumulate(e)).max())
 
 
-def plus_longue_baisse_jours(eq: np.ndarray, dates) -> float:
-    """Plus longue période (en jours) entre un sommet du capital et son retour à ce sommet (ou la fin)."""
+def plus_longue_baisse_jours(eq: np.ndarray, dates, debut=None) -> float:
+    """Plus longue période (en jours) passée sous un ancien sommet du capital : du sommet jusqu'à son retour (ou la fin).
+
+    eq : capital après chaque trade ; dates : sorties des trades ; debut : début de la stratégie (première entrée), où le
+    capital vaut 1. Le temps passé AU sommet, sans baisse, ne compte pas (audit du 30 nov. 2026 : avant, deux gains
+    espacés de cinq mois comptaient pour cinq mois de baisse, et le décompte partait de la première sortie).
+    Mesure aux seules sorties de trades : les pertes latentes pendant un trade ne sont pas vues."""
     if not len(eq):
         return 0.0
     t = pd.to_datetime(pd.Series(list(dates))).to_numpy()
-    sommet, t_sommet, pire = 1.0, t[0], 0.0
+    t0 = pd.Timestamp(debut).tz_localize(None).to_datetime64() if debut is not None else t[0]
+    sommet, t_sommet, sous, pire = 1.0, t0, False, 0.0
     for v, ti in zip(eq, t):
         if v >= sommet:
-            pire = max(pire, (ti - t_sommet) / np.timedelta64(1, "D"))
-            sommet, t_sommet = v, ti
-    pire = max(pire, (t[-1] - t_sommet) / np.timedelta64(1, "D"))
+            if sous:
+                pire = max(pire, (ti - t_sommet) / np.timedelta64(1, "D"))
+            sommet, t_sommet, sous = v, ti, False
+        else:
+            sous = True
+    if sous:
+        pire = max(pire, (t[-1] - t_sommet) / np.timedelta64(1, "D"))
     return float(pire)
 
 
@@ -85,7 +95,7 @@ def analyser(trades: list[dict], niveaux=NIVEAUX, n: int = N_SIM) -> dict | None
     r = np.array([t["R"] for t in tr], float)
     d = np.array([t["d"] for t in tr], float)
     ep = episodes([t["t_entree"] for t in tr])
-    debut, fin = pd.Timestamp(str(tr[0]["t_entree"])), pd.Timestamp(str(tr[-1]["t_sortie"]))
+    debut, fin = pd.Timestamp(min(str(t["t_entree"]) for t in tr)), pd.Timestamp(str(tr[-1]["t_sortie"]))
     annees = max((fin - debut).days / 365.25, 1e-9)
     lo, hi = ic_episodes(r, ep)
     m2 = float(np.mean(r ** 2))
@@ -97,7 +107,8 @@ def analyser(trades: list[dict], niveaux=NIVEAUX, n: int = N_SIM) -> dict | None
         taille = f / d
         out["niveaux"].append({
             "f": f, "final": float(eq[-1]), "annuel": float(eq[-1] ** (1 / annees) - 1) if eq[-1] > 0 else -1.0,
-            "pire_baisse": pire_baisse(eq), "duree_baisse": plus_longue_baisse_jours(eq, [t["t_sortie"] for t in tr]),
+            "pire_baisse": pire_baisse(eq),
+            "duree_baisse": plus_longue_baisse_jours(eq, [t["t_sortie"] for t in tr], debut),
             "taille_med": float(np.median(taille)), "taille_max": float(taille.max()),
             **simulations(r, ep, f, n)})
     return out

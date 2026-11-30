@@ -32,14 +32,17 @@ GLISSEMENT = _param("GLISSEMENT", 0.0010)    # 0,10 % sur toute sortie par stop 
 # (hypothèse optimiste, déclarée comme telle) : l'écart perpétuel/comptant mesuré est de 0,01 % en médiane, mais le
 # spread réel n'est pas collecté.
 GLISSEMENT_MARCHE = _param("GLISSEMENT_MARCHE", 0.0)
+HEURES_JOUR = 24       # un total journalier de financement ne compte que s'il réunit les 24 taux horaires du jour
 FRAIS_STRESS = _param("FRAIS_STRESS", 0.0010)              # conditions dégradées : frais doublés
 GLISSEMENT_STRESS = _param("GLISSEMENT_STRESS", 0.0030)    # et glissement triplé
 HYPOTHESES = {
     "frais_par_ordre": FRAIS, "glissement_sortie_stop": GLISSEMENT, "glissement_ordres_marche": GLISSEMENT_MARCHE,
     "frais_stress": FRAIS_STRESS, "glissement_stress": GLISSEMENT_STRESS,
     "stop_et_objectif_meme_bougie": "stop compté", "ouverture_au_dela_du_stop": "sortie à l'ouverture",
-    "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; sa bougie d'exécution ne compte pas "
-                    "pour les objectifs",
+    "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; rempli en cours de bougie : objectifs de "
+                    "cette bougie ignorés, stop compté (le prix a forcément franchi le niveau avant un stop situé "
+                    "au-delà) ; rempli à l'ouverture (ouverture déjà meilleure que le niveau) : bougie entière, comme "
+                    "une entrée au marché",
     "financement": "réel, réparti également sur les bougies du jour ; jamais supposé quand il manque",
     "entree": "ouverture de la bougie qui suit le signal",
 }
@@ -68,15 +71,33 @@ def barres(h4: pd.DataFrame, fin_jour: dict[str, float] | None = None, pas_h: in
     return B
 
 
+def financement_journalier(df: pd.DataFrame | None, col: str = "cumul_jour_pct") -> dict[str, float]:
+    """Part payée par les longs chaque jour (fraction), lue dans un fichier de financement journalier (en %).
+
+    Jour incomplet (moins de HEURES_JOUR taux horaires, colonne `releves`) : absent, donc inconnu, jamais complété
+    (audit du 30 nov. 2026 : avant, la somme des heures présentes sous-estimait le financement de ces jours)."""
+    if df is None or not len(df):
+        return {}
+    n = df["releves"] if "releves" in df.columns else pd.Series(HEURES_JOUR, index=df.index)
+    return {d: v / 100.0 for d, v, k in zip(df["date"], df[col], n) if v == v and not k < HEURES_JOUR}
+
+
 def simuler(B: dict, i: int, sens: int, stop: float, obj1: float | None, obj2: float, i_max: int,
             entree: float | None = None) -> dict | None:
     """Un trade. Entrée à l'ouverture de la bougie i, ou au prix `entree` (ordre limite exécuté dans la bougie i).
 
     obj1 = None : sortie unique à obj2. Sinon : moitié à obj1, stop ramené à l'entrée, reste à obj2.
     Renvoie None si le stop est déjà dépassé au moment d'entrer.
+
+    Ordre limite (`entree` différent de l'ouverture de la bougie i) : rempli en cours de bougie, en venant de l'ouverture.
+    Le stop, situé au-delà du niveau, ne peut être atteint qu'après le remplissage : il est compté dans la bougie i.
+    Les objectifs, du côté de l'ouverture, ont pu être touchés avant : ils sont ignorés dans la bougie i (prudent).
+    `entree` égal à l'ouverture : l'ordre est rempli à l'ouverture, la bougie entière suit l'entrée (audit du 30 nov.
+    2026 ; avant, ses objectifs étaient ignorés à tort).
     """
     o, h, l, c, fin = B["o"], B["h"], B["l"], B["c"], B["fin"]
     E = float(o[i]) if entree is None else float(entree)
+    en_cours = entree is not None and E != float(o[i])       # ordre limite rempli en cours de bougie
     d = sens * (E - stop) / E
     if not d > 0:
         return None
@@ -105,7 +126,7 @@ def simuler(B: dict, i: int, sens: int, stop: float, obj1: float | None, obj2: f
             motif = "stop" if stop_c == stop else "stop à l'entrée"
             reste = 0.0
             break
-        if j == i and entree is not None:
+        if j == i and en_cours:
             continue          # ordre limite exécuté en cours de bougie : ses plus hauts et plus bas ont pu précéder l'entrée
         remonter = False
         if not moitie_faite and (h[j] >= obj1 if sens == 1 else l[j] <= obj1):

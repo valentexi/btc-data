@@ -13,7 +13,8 @@ Principes :
 - frais et glissement déduits ; financement réel quand il existe, jamais inventé ;
 - trades regroupés par épisodes de marché, intervalle de confiance par bootstrap de blocs ;
 - comparaison à une référence (mêmes plans, entrées à dates régulières) ;
-- test hors échantillon : deux moitiés d'historique, puis sélection année par année ;
+- deux moitiés d'historique et sélection année par année (pseudo hors échantillon : règles et paramètres conçus en
+  2026 sur tout l'historique ; seul le papier est hors échantillon) ;
 - un backtest ne « valide » jamais : au mieux il désigne un candidat à suivre en mode papier.
 
 Lit data/, écrit rapport/backtest.md et rapport/trades.csv.
@@ -28,7 +29,8 @@ import numpy as np
 import pandas as pd
 
 from outils import RACINE, RAPPORT, lire, lire_h4, nb, pct
-from simulation import FRAIS, FRAIS_STRESS, GLISSEMENT, GLISSEMENT_STRESS, barres, plan_structure, simuler
+from simulation import (FRAIS, FRAIS_STRESS, GLISSEMENT, GLISSEMENT_STRESS, HEURES_JOUR, barres, plan_structure,
+                        simuler)
 from stats import (BLOC_MOYEN_J, MIN_EPISODES, MIN_TRADES, N_TIRAGES_SPA, episodes, ic_episodes, resume,
                    serie_journaliere, tests_multiples, tirages_blocs, verdict)
 
@@ -90,8 +92,12 @@ def charger(depuis: str | None = None, jusqu_a: str | None = None):
                 J = J.drop(columns=list(ok.values())).merge(df[["date", *ok]].rename(columns=ok), on="date", how="left")
 
     joindre("peur_avidite.csv", {"valeur": "peur"})
-    joindre("financement_kraken.csv", {"cumul_jour_pct": "fin_kraken"})
-    joindre("financement_deribit.csv", {"cumul_jour_pct": "fin_deribit"})
+    joindre("financement_kraken.csv", {"cumul_jour_pct": "fin_kraken", "releves": "rel_kraken"})
+    joindre("financement_deribit.csv", {"cumul_jour_pct": "fin_deribit", "releves": "rel_deribit"})
+    # Jour incomplet (moins de 24 taux horaires) : son total est inconnu, jamais complété (audit du 30 nov. 2026 ;
+    # avant, la somme des heures présentes sous-estimait le financement de 18 jours Deribit et 6 jours Kraken).
+    for f_, n_ in (("fin_kraken", "rel_kraken"), ("fin_deribit", "rel_deribit")):
+        J.loc[J[n_] < HEURES_JOUR, f_] = np.nan
     joindre("macro.csv", {"dxy": "dxy", "taux_10ans": "taux10", "nasdaq100": "ndx", "vix": "vix"})
     joindre("onchain.csv", {"mvrv": "mvrv", "btc_sur_plateformes": "plateformes"})
     J["fin_jour"] = (J["fin_kraken"].combine_first(J["fin_deribit"])) / 100.0   # part payée par les longs chaque jour
@@ -543,7 +549,11 @@ def test_global(univers: dict[str, list[dict]], B: dict) -> dict:
 # Classement des stratégies (28 nov. 2026). Seuils fixés à l'avance, prudents :
 # - abandonnée : intervalle à 95 % du backtest entièrement négatif ;
 # - dégradée : suivie en papier, au moins 30 trades clos comptés et intervalle à 95 % entièrement négatif ;
-# - validée hors échantillon : « candidat » au backtest ET meilleure au test global avec SPA p < 0,05 ;
+# - validée hors échantillon : suivie en papier, critère préinscrit de JOURNAL.md rempli (au moins 30 trades papier
+#   clos comptés, au moins 10 épisodes, intervalle à 95 % entièrement positif). Seul le papier est hors échantillon ;
+# - significative au backtest : « candidat » au backtest ET meilleure au test global avec SPA p < 0,05. Dans
+#   l'échantillon : à confirmer en papier (audit du 30 nov. 2026 ; avant, ce cas était appelé à tort « validée hors
+#   échantillon ») ;
 # - en papier : suivie en papier (règle inscrite d'office ou plans de Claude de cette configuration) ;
 # - prometteuse : « candidat » ou « positif mais fragile » au backtest, ou plateau de sensibilité au stop ;
 # - exploratoire : tout le reste (pas d'avantage démontré, ou échantillon insuffisant).
@@ -567,10 +577,12 @@ def resultats_papier() -> dict[str, dict]:
             x = R[(R["registre"] == "claude") & (R.get("configuration", "") == cle)]
             clos = x[(x["etat"] == "clos") & (x["compte"] == "oui")]
         r = pd.to_numeric(clos["R"], errors="coerce").dropna().to_numpy()
-        d = {"n": len(r), "r": float(r.mean()) if len(r) else float("nan"), "hi": float("nan"),
-             "ouverts": int((x["etat"] == "ouvert").sum())}
+        d = {"n": len(r), "r": float(r.mean()) if len(r) else float("nan"), "lo": float("nan"), "hi": float("nan"),
+             "episodes": 0, "ouverts": int((x["etat"] == "ouvert").sum())}
         if len(r) >= 5:
-            d["lo"], d["hi"] = ic_episodes(r, episodes(clos["t_entree"][pd.to_numeric(clos["R"], errors="coerce").notna()]))
+            ep = episodes(clos["t_entree"][pd.to_numeric(clos["R"], errors="coerce").notna()])
+            d["lo"], d["hi"] = ic_episodes(r, ep)
+            d["episodes"] = int(ep.max()) + 1
         out[code] = d
     return out
 
@@ -582,8 +594,10 @@ def classer(verdicts: list, plateaux: list[str], tg_tout: dict, papier_: dict[st
     L = ["## Classement des stratégies",
          "Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtest entièrement négatif), dégradée "
          f"(en papier, au moins {MIN_PAPIER} trades clos et intervalle entièrement négatif), exploratoire, prometteuse "
-         "(candidat ou positif mais fragile au backtest, ou plateau de sensibilité au stop), en papier, validée hors "
-         "échantillon (candidat au backtest et meilleure au test global avec SPA p < 0,05). Seuils fixés à l'avance.",
+         "(candidat ou positif mais fragile au backtest, ou plateau de sensibilité au stop), en papier, significative "
+         "au backtest (candidat et meilleure au test global avec SPA p < 0,05 : encore dans l'échantillon), validée "
+         f"hors échantillon (en papier : au moins {MIN_PAPIER} trades clos, {MIN_EPISODES} épisodes et intervalle "
+         "entièrement positif, critère de `JOURNAL.md`). Seuils fixés à l'avance.",
          "", "| Stratégie | Verdict du backtest | Plateau | Papier (clos comptés) | Statut |", "|---|---|---|---|---|"]
     compte = {}
     for nom, v, s in verdicts:
@@ -594,8 +608,11 @@ def classer(verdicts: list, plateaux: list[str], tg_tout: dict, papier_: dict[st
             statut = "abandonnée"
         elif pp and pp["n"] >= MIN_PAPIER and pp.get("hi", float("nan")) < 0:
             statut = "dégradée"
-        elif v.startswith("candidat") and p_spa < 0.05 and meilleure.startswith(code + " "):
+        elif (pp and pp["n"] >= MIN_PAPIER and pp.get("episodes", 0) >= MIN_EPISODES
+              and pp.get("lo", float("nan")) > 0):
             statut = "validée hors échantillon"
+        elif v.startswith("candidat") and p_spa < 0.05 and meilleure.startswith(code + " "):
+            statut = "significative au backtest"
         elif pp is not None:
             statut = "en papier"
         elif v.startswith("candidat") or v == "positif mais fragile" or plateau:
@@ -782,8 +799,9 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
              "Un résultat isolé ne prouve rien.")
     b = wf["bilan"]
     if b.get("n", 0):
-        L.append(f"- Hors échantillon (règle choisie chaque année sur le passé, puis suivie) : {b['n']} trades, "
-                 f"{r_(b['r'])} par trade, intervalle {r_(b['lo'])} à {r_(b['hi'])}.")
+        L.append(f"- Sélection annuelle sur le passé (règle choisie chaque 1er janvier, puis suivie ; pseudo hors "
+                 f"échantillon, voir sa section) : {b['n']} trades, {r_(b['r'])} par trade, intervalle {r_(b['lo'])} "
+                 f"à {r_(b['hi'])}.")
     if eb:
         sens = "aucun lien mesurable" if eb["rho_lo"] <= 0 <= eb["rho_hi"] else (
             "lien positif" if eb["rho"] > 0 else "lien inverse")
@@ -878,7 +896,22 @@ def rapport(J, B) -> tuple[str, pd.DataFrame]:
                  "Blocs de 30 jours pour le bootstrap.")
         L.append("")
 
-    L.append("## Hors échantillon : choisir sur le passé, appliquer ensuite")
+    L.append("## Sélection annuelle sur le passé (pseudo hors échantillon)")
+    L.append("Chaque 1er janvier, à partir de la 4e année, la règle au meilleur R moyen sur ses trades déjà clos (au "
+             "moins 30, R moyen positif) est suivie pendant l'année. Ce test évite de choisir la règle en regardant "
+             "l'année jugée. **Ce n'est pas une validation indépendante** : il ne corrige pas les biais suivants.")
+    L.append("")
+    L.append("| Biais | Corrigé ici ? | Ce qui le traite (en partie) |")
+    L.append("|---|---|---|")
+    L.append("| Choix des paramètres (stops, objectifs, durées, seuils du biais) | non : fixés en 2026 en voyant tout "
+             "l'historique, jamais réestimés sur le passé | grille de sensibilité du stop ; papier |")
+    L.append("| Conception des familles de règles | non : la liste des candidates a été imaginée en novembre 2026, avec "
+             "la connaissance de 2017-2026 | papier seulement |")
+    L.append("| Sélection de la meilleure règle chaque année | oui pour le choix entre candidates ; mais la procédure "
+             "elle-même (critère, date, 3 ans de recul) a été choisie après coup, et ne fait que 7 choix | papier |")
+    L.append("| Tests multiples sur les configurations | non | test global (SPA) : couvre les règles codées, la grille et "
+             "les régimes, pas les idées écartées avant d'être codées ; sa p-valeur est donc plutôt trop favorable |")
+    L.append("")
     L.append("| Année suivie | Règle retenue au 1er janvier | R moyen sur le passé | Trades de l'année | R moyen de l'année |")
     L.append("|---|---|---|---|---|")
     for x in wf["lignes"]:

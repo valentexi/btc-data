@@ -57,7 +57,8 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
 - Stop et objectif dans la même bougie : on compte le stop.
 - Frais et glissement déduits. Financement réel quand il existe, jamais supposé.
 - Trades regroupés par épisodes ; intervalles de confiance par bootstrap de blocs.
-- Tests hors échantillon : deux moitiés, puis sélection année par année.
+- Deux moitiés d'historique, puis sélection année par année : tests **pseudo** hors échantillon. Les règles et leurs
+  paramètres ont été conçus en 2026 en voyant tout l'historique ; seul le mode papier est hors échantillon.
 - Sensibilité à la largeur du stop (depuis le 28 nov. 2026) : chaque configuration 4 h est rejouée avec un stop à
   0,5 à 3 fois l'ATR de 4 heures, mêmes signaux et objectifs en R. On cherche un plateau (3 largeurs voisines encore
   positives avec coûts dégradés), jamais la meilleure case.

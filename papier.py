@@ -67,7 +67,7 @@ import numpy as np
 import pandas as pd
 
 from outils import RACINE, RAPPORT, eur, lire, lire_h4, nb, prix
-from simulation import barres, simuler
+from simulation import barres, financement_journalier, simuler
 from stats import MIN_EPISODES, episodes, ic_episodes
 
 PLANS = os.environ.get("BTC_PLANS", os.path.join(RACINE, "papier", "plans.csv"))
@@ -813,7 +813,7 @@ def main() -> int:
     regles_df = _lire(PLANS_REGLES, COLONNES_REGLES)
     annul = _lire(ANNULATIONS, ["id", "annule_utc", "motif"])
     fk = lire("financement_kraken.csv")
-    fin = {} if fk is None else {d: v / 100.0 for d, v in zip(fk["date"], fk["cumul_jour_pct"])}
+    fin = financement_journalier(fk)                 # jour incomplet (moins de 24 taux horaires) : inconnu
     fh = lire("financement_kraken_h.csv")
     fin_h = None
     if fh is not None:
