@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-30T01:00:08+00:00",
+  "execution_utc": "2026-11-30T03:22:26+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-11-29 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.14,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1782,
-      "derniere_date": "2026-11-30 00:00",
+      "lignes": 1784,
+      "derniere_date": "2026-11-30 02:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.0,
+      "age_jours": 0.02,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1782,
+        "lignes": 1784,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-30 00:00",
+        "fin": "2026-11-30 02:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1793,
+        "lignes": 1795,
         "debut": "2026-09-16 08:00",
-        "fin": "2026-11-30 00:00",
+        "fin": "2026-11-30 02:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3240,
+        "lignes": 3243,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-11-30 00:00",
+        "fin": "2026-11-30 03:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1782,
+      "heures": 1784,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-30 00:00",
-      "moyen": 0.00012258433625956893,
+      "fin": "2026-11-30 02:00",
+      "moyen": 0.00012258607222374003,
       "median_abs": 0.00011805274987508607,
-      "p95_abs": 0.00037900257961710467,
+      "p95_abs": 0.00037891978688312503,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [
