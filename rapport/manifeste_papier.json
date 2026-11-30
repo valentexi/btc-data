@@ -1,12 +1,12 @@
 {
- "code": "8a550a90a70d038363c6d0b48fd7d5fcef2b3bd2",
+ "code": "827604d1d8857c69431f6b5e79e5fa7b001e1277",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "0470c9b5eb20d3d43391b038d2f6d415336d5142bb80d3d98d05ec5277b3e470",
+  "data/btc_jour.csv": "0b263d55ec36ce03a3317f36487b09901cb547c734253adb2c81ba473b454802",
   "data/financement_kraken.csv": "0a5c167472b49205f5a6e8e2cd4b1e5df4cfe19d7d6d8d8d87d13229a790c5cf",
   "data/financement_kraken_h.csv": "456be18361a235c8b0b26fb8a58384b2186a6fcc07f92e4cf4678fec4d8f2848",
-  "data/h1_kraken.csv": "3aff97596558fb63048ff90d753c4aec80f25fa1bc439e0818a17f264d66b670",
-  "data/h1_recent.csv": "a98b2c926b7f0e4e03aae8ce62a693752b91b4e7eba6f74ca63a7c5d2584ffed",
+  "data/h1_kraken.csv": "d33941dead77fc273a46e7fcd13d7aebcc027d6bf1d89b0b013be0f0047fe0c8",
+  "data/h1_recent.csv": "9afaa83dbe3069453ead91262339c0cd353bdfa230e93e386a9ef946473da73c",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -133,30 +133,30 @@
   "papier/plans.csv": "67163238e911ff0356e16331cc925792bdf15c7f1b43dfa4cbb1f5431a7ffb0f",
   "papier/plans_regles.csv": "06a1a1365618fa1112ab3f10ed9752dcb0cbc90345c07854c63f71179e5e0668",
   "papier/registre.csv": "ed296f7a0d4642af68de8db0bec236c0b63adfb1be8bbe0047a6dca5de857592",
-  "papier/resultats.csv": "d84d2370c8199b47a03dcfb929997ee816ae860874835c58f388141fe4d7f7d0",
+  "papier/resultats.csv": "4cbf3ed7a10f83c64172e8d471c9c7df3bd594903b5bfa9e0d0d8107b3e73ab0",
   "papier/scenarios.csv": "b21628ba25aba74c1043244412d1817d0bd99d56ceb5ed9b20d27003e6864ea6"
  },
- "empreinte_resultat": "a4c0eb20814fcd9d33b0d57d3f5453be68c309cf74afb49f1b6383a078c6ff58",
+ "empreinte_resultat": "e25f105c15d34f042831d91bba35514c924ea0463f86a83d240e225a1910283f",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "7737306049d0",
+ "identifiant": "d50ba32a643c",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
-   "financement": "réel, réparti également sur les bougies du jour ; jamais supposé quand il manque",
+   "financement": "réel ; total du jour (24 taux horaires, sinon inconnu) réparti également sur ses bougies, ou taux horaires quand ils sont fournis (papier) ; bougie tenue en entier : payé ou reçu ; bougie tenue en partie (sortie, entrée en cours de bougie) : payé s'il coûte, jamais reçu ; jamais supposé quand il manque",
    "frais_par_ordre": 0.0005,
    "frais_stress": 0.001,
    "glissement_ordres_marche": 0.0,
    "glissement_sortie_stop": 0.001,
    "glissement_stress": 0.003,
-   "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; sa bougie d'exécution ne compte pas pour les objectifs",
+   "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; rempli en cours de bougie : objectifs de cette bougie ignorés, stop compté (le prix a forcément franchi le niveau avant un stop situé au-delà) ; rempli à l'ouverture (ouverture déjà meilleure que le niveau) : bougie entière, comme une entrée au marché",
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-11-30T00:14:17.978665+00:00",
+  "maintenant_utc": "2026-11-30T01:00:08.602055+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",

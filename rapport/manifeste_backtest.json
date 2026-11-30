@@ -1,8 +1,8 @@
 {
- "code": "8a550a90a70d038363c6d0b48fd7d5fcef2b3bd2",
+ "code": "827604d1d8857c69431f6b5e79e5fa7b001e1277",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "0470c9b5eb20d3d43391b038d2f6d415336d5142bb80d3d98d05ec5277b3e470",
+  "data/btc_jour.csv": "0b263d55ec36ce03a3317f36487b09901cb547c734253adb2c81ba473b454802",
   "data/financement_deribit.csv": "1ac20be140211a101c6eece94bac7e55484f58b7fcfc7f75bc00faf50001634b",
   "data/financement_kraken.csv": "0a5c167472b49205f5a6e8e2cd4b1e5df4cfe19d7d6d8d8d87d13229a790c5cf",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
@@ -127,15 +127,15 @@
   "data/macro.csv": "d6063a39b87b8596e82755cf37829f4cc301756c6ffde6c56b7b0f9799094614",
   "data/onchain.csv": "1bbc8b8e6c3e9ab9874b8ef68b84dcded341d9e67495f48d64bb04e9b6b162a7",
   "data/peur_avidite.csv": "0624016daf6c4d565766af0dfac6dd1fda09c81beb12d095fa1339f075514b0d",
-  "papier/resultats.csv": "d84d2370c8199b47a03dcfb929997ee816ae860874835c58f388141fe4d7f7d0"
+  "papier/resultats.csv": "4cbf3ed7a10f83c64172e8d471c9c7df3bd594903b5bfa9e0d0d8107b3e73ab0"
  },
- "empreinte_resultat": "fe6cce048048049fd5d4bba7c021bd480a5b1b28c718f2a750e84bf007657a77",
+ "empreinte_resultat": "96bf75d7952ddace7b8926ff89b3e2df52ebc98febce74a9770af468d11f45a1",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "56b51cb23085",
+ "identifiant": "d0035c1fe5ea",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
@@ -176,13 +176,13 @@
   },
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
-   "financement": "réel, réparti également sur les bougies du jour ; jamais supposé quand il manque",
+   "financement": "réel ; total du jour (24 taux horaires, sinon inconnu) réparti également sur ses bougies, ou taux horaires quand ils sont fournis (papier) ; bougie tenue en entier : payé ou reçu ; bougie tenue en partie (sortie, entrée en cours de bougie) : payé s'il coûte, jamais reçu ; jamais supposé quand il manque",
    "frais_par_ordre": 0.0005,
    "frais_stress": 0.001,
    "glissement_ordres_marche": 0.0,
    "glissement_sortie_stop": 0.001,
    "glissement_stress": 0.003,
-   "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; sa bougie d'exécution ne compte pas pour les objectifs",
+   "ordre_limite": "exécuté dès que le prix touche le niveau (optimiste) ; rempli en cours de bougie : objectifs de cette bougie ignorés, stop compté (le prix a forcément franchi le niveau avant un stop situé au-delà) ; rempli à l'ouverture (ouverture déjà meilleure que le niveau) : bougie entière, comme une entrée au marché",
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },

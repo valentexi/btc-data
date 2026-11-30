@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-30T00:14:17+00:00",
+  "execution_utc": "2026-11-30T01:00:08+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-11-29 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.01,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1781,
-      "derniere_date": "2026-11-29 23:00",
+      "lignes": 1782,
+      "derniere_date": "2026-11-30 00:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.01,
+      "age_jours": 0.0,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1781,
+        "lignes": 1782,
         "debut": "2026-09-16 19:00",
-        "fin": "2026-11-29 23:00",
+        "fin": "2026-11-30 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1792,
+        "lignes": 1793,
         "debut": "2026-09-16 08:00",
-        "fin": "2026-11-29 23:00",
+        "fin": "2026-11-30 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1781,
+      "heures": 1782,
       "debut": "2026-09-16 19:00",
-      "fin": "2026-11-29 23:00",
-      "moyen": 0.00012253156871332128,
-      "median_abs": 0.00011797974051286353,
-      "p95_abs": 0.00037904397598409467,
+      "fin": "2026-11-30 00:00",
+      "moyen": 0.00012258433625956893,
+      "median_abs": 0.00011805274987508607,
+      "p95_abs": 0.00037900257961710467,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [
@@ -398,7 +398,7 @@
       }
     ],
     "revisions": {
-      "btc_jour.csv": 24,
+      "btc_jour.csv": 48,
       "financement_deribit.csv": 3,
       "h1_recent.csv": 269,
       "h4/btc_h4_2026-11.csv": 90
