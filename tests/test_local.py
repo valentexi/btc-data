@@ -1174,6 +1174,73 @@ def test_audit_bugs():
     verifier("risque : baisse jamais rattrapée, comptée jusqu'à la fin", proche(jours, 60.0), f"{jours}")
 
 
+def test_audit_conventions():
+    """Changements de conventions de l'audit du moteur (30 nov. 2026)."""
+    plat = (100, 101, 99, 100)
+    # 1. Financement : bougie tenue en partie, payé s'il coûte, jamais reçu
+    for jour, attendu, nom in ((-0.0012, -0.0004, "reçu : bougie du stop non créditée"),
+                               (0.0012, 0.0006, "payé : bougie du stop comptée")):
+        t = sim.simuler(bougies([plat, plat, (100, 100, 95, 96)], fin=jour), 0, 1, 96.5, None, 120, 2)
+        verifier(f"financement {nom}", t["motif"] == "stop" and proche(t["fin"], attendu, 1e-12), f"{t['fin']}")
+    t = sim.simuler(bougies([plat, (100, 105, 99, 104), (104, 105, 103, 104)], fin=-0.0012), 0, 1, 96, 104.8, 120, 2)
+    verifier("financement reçu : la moitié sortie à l'objectif 1 n'est pas créditée dans sa bougie",
+             t["motif"] == "objectif 1 puis durée" and proche(t["fin"], -0.0002 * 2.0, 1e-12), f"{t['fin']}")
+    t = sim.simuler(bougies([(102, 103, 99.5, 101), plat], fin=-0.0012), 0, 1, 97, None, 120, 1, entree=100.0)
+    verifier("financement reçu : bougie d'une entrée en cours de bougie non créditée", proche(t["fin"], -0.0002, 1e-12),
+             f"{t['fin']}")
+    t = sim.simuler(bougies([(102, 103, 99.5, 101), plat], fin=0.0012), 0, 1, 97, None, 120, 1, entree=100.0)
+    verifier("financement payé : bougie d'une entrée en cours de bougie comptée", proche(t["fin"], 0.0004, 1e-12))
+    t = sim.simuler(bougies([plat, (90, 91, 89, 90)], fin=-0.0012), 0, 1, 96, None, 120, 1)
+    verifier("financement reçu : bougie d'une sortie à l'ouverture non créditée", t["motif"] == "stop"
+             and proche(t["fin"], -0.0002, 1e-12))
+    t = sim.simuler(bougies([plat] * 6, fin=-0.0012), 0, 1, 90, None, 120, 5)
+    verifier("financement reçu : jour entier tenu jusqu'à la clôture, crédité en entier", proche(t["fin"], -0.0012, 1e-12))
+
+    # 2. Taux horaires : prioritaires quand toutes les heures de la bougie sont connues
+    df = pd.DataFrame({"date": ["2024-01-01 00:00", "2024-01-01 04:00", "2024-01-01 08:00"], "ouverture": [100.0] * 3,
+                       "haut": [101.0] * 3, "bas": [99.0] * 3, "cloture": [100.0] * 3})
+    heures = pd.date_range("2024-01-01 00:00", periods=8, freq="h")       # 0 h à 7 h : 4e heure de la 2e bougie absente
+    fh = pd.Series(0.0001, index=heures).drop(pd.Timestamp("2024-01-01 07:00"))
+    B = sim.barres(df, {"2024-01-01": 0.0012}, fin_horaire=fh)
+    verifier("taux horaires : somme des heures, sinon part du jour", proche(B["fin"][0], 0.0004, 1e-12)
+             and proche(B["fin"][1], 0.0002, 1e-12) and proche(B["fin"][2], 0.0002, 1e-12), str(B["fin"]))
+    B = sim.barres(df, None, fin_horaire=fh)
+    verifier("taux horaires : heure manquante sans total du jour, inconnu", proche(B["fin"][0], 0.0004, 1e-12)
+             and np.isnan(B["fin"][1]) and np.isnan(B["fin"][2]))
+    B = sim.barres(df.assign(date=["2024-01-01 00:00", "2024-01-01 01:00", "2024-01-01 02:00"]), None, pas_h=1,
+                   fin_horaire=fh)
+    verifier("taux horaires : bougies d'une heure", np.allclose(B["fin"], 0.0001))
+
+    # 3. Simulations de risque : épisodes entiers, autant que dans le passé
+    import risque
+    groupes = [np.array([1.0]), np.array([2.0, 2.0]), np.array([3.0, 3.0, 3.0])]
+    rng = np.random.default_rng(0)
+    entiers = True
+    for _ in range(200):
+        x = risque.tirage_episodes(groupes, rng)
+        runs = [(v, sum(1 for _ in g)) for v, g in __import__("itertools").groupby(x)]
+        entiers &= all(n % int(v) == 0 for v, n in runs) and sum(n // int(v) for v, n in runs) == 3
+    verifier("risque : chaque historique simulé = 3 épisodes entiers, aucun coupé", entiers)
+    a = risque.simulations(np.array([1.0, -1.0, 0.5, -1.0]), np.array([0, 1, 2, 3]), 0.01, n=50)
+    verifier("risque : épisodes d'un trade, nombre de trades constant", a["trades_p5"] == a["trades_p95"] == 4)
+    a = risque.simulations(np.array([1.0, -1.0, 0.5]), np.array([0, 0, 1]), 0.01, n=200)
+    verifier("risque : épisodes inégaux, nombre de trades variable", a["trades_p5"] < a["trades_p95"],
+             f"{a['trades_p5']} {a['trades_p95']}")
+
+    # 4. Kelly exact : maximum de E[log(1 + f·R)]
+    verifier("Kelly exact : pari à 2 contre 1, une chance sur deux = 25 %", proche(risque.kelly_exact([2, -1]), 0.25, 1e-9)
+             and proche(risque.kelly([2, -1]), 0.2))
+    verifier("Kelly exact : espérance négative, 0", risque.kelly_exact([0.5, -1]) == 0.0)
+    r = np.random.default_rng(3).choice([2.4, 1.2, -1.0, -1.0, 0.3], size=200)
+    f = risque.kelly_exact(r)
+    verifier("Kelly exact : dérivée nulle à l'optimum", abs(np.mean(r / (1 + f * r))) < 1e-9 and f > 0, f"{f:.4f}")
+    tr = [{"R": x, "d": 0.02, "t_entree": f"2024-{1 + k // 28:02d}-{1 + k % 28:02d}",
+           "t_sortie": f"2024-{1 + k // 28:02d}-{1 + k % 28:02d} 12:00"} for k, x in enumerate(r[:60])]
+    L = "\n".join(risque.section({"X essai": tr}, n=50))
+    verifier("risque : section avec Kelly exact et nombre de trades simulés", "maximum exact de E[log(1 + f·R)]" in L
+             and "épisodes entiers par historique" in L, L[:400])
+
+
 def test_provenance_prix():
     """Après une collecte, le fichier de prix garde la provenance de chaque ligne (ajouter_euros la conserve)."""
     p = outils.lire("btc_jour.csv")
@@ -1232,6 +1299,7 @@ if __name__ == "__main__":
     test_provenance_prix()
     rapport, pap = test_backtest()
     test_audit_bugs()
+    test_audit_conventions()
     print()
     if ECHECS:
         print(f"{len(ECHECS)} ECHEC(S) : {ECHECS}")

@@ -819,12 +819,17 @@ def main() -> int:
     if fh is not None:
         fin_h = pd.Series(fh["taux_8h_pct"].to_numpy(float),
                           index=pd.to_datetime(fh["date"]).to_numpy().astype("datetime64[s]")).sort_index()
-    B4 = barres(h4.sort_values("date").reset_index(drop=True), fin)
+    # Taux horaires réels de Kraken (début de l'heure, UTC) : prioritaires sur la part du total journalier (30 nov. 2026)
+    fin_heure = None if fh is None else pd.Series(fh["taux_8h_pct"].to_numpy(float) / 8 / 100,
+                                                  index=pd.to_datetime(fh["date"]))
+    B4 = barres(h4.sort_values("date").reset_index(drop=True), fin, fin_horaire=fin_heure)
     h1 = lire("h1_recent.csv")
-    B1 = barres(h1.sort_values("date").reset_index(drop=True), fin, pas_h=1) if h1 is not None and len(h1) > 48 else None
+    B1 = (barres(h1.sort_values("date").reset_index(drop=True), fin, pas_h=1, fin_horaire=fin_heure)
+          if h1 is not None and len(h1) > 48 else None)
 
     hk = lire("h1_kraken.csv")
-    BK = barres(hk.sort_values("date").reset_index(drop=True), fin, pas_h=1) if hk is not None and len(hk) > 48 else None
+    BK = (barres(hk.sort_values("date").reset_index(drop=True), fin, pas_h=1, fin_horaire=fin_heure)
+          if hk is not None and len(hk) > 48 else None)
     scenarios = _lire(SCENARIOS, COLONNES_SCENARIOS)
     controle = None
     B_reg = None                                     # bougies du backtest, pour le régime à la création des plans

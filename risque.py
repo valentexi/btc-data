@@ -9,12 +9,17 @@ pendant un trade de quelques jours sont négligées.
 
 Pour chaque stratégie suivie en papier et chaque niveau de risque :
 - historique : rendement total et annuel, pire baisse du capital, plus longue période sous un ancien sommet ;
-- simulations : 2 000 historiques alternatifs, en tirant au sort des épisodes de marché entiers (les trades d'un même
-  épisode restent ensemble) ; capital final médian et défavorable (5e centile), probabilité d'une baisse de 20 % et
-  d'une perte de la moitié du capital (« ruine ») ;
+- simulations : 2 000 historiques alternatifs, en tirant au sort, avec remise, autant d'épisodes de marché entiers que
+  dans le passé (les trades d'un même épisode restent ensemble, aucun épisode n'est coupé ; le nombre de trades varie
+  donc d'un historique à l'autre, comme dans stats.ic_episodes) ; capital final médian et défavorable (5e centile),
+  probabilité d'une baisse de 20 % et d'une perte de la moitié du capital (« ruine ») ;
 - taille de position : risque / distance au stop, en part du capital ; au-delà de 100 %, il faut du levier.
-Kelly (part du capital à risquer qui maximise la croissance) : m / E[R²] ; calculé aussi sur la borne basse de
-l'intervalle de m. Une borne basse négative veut dire : le bon niveau de risque n'est pas démontré supérieur à zéro.
+Kelly (part du capital à risquer qui maximise la croissance E[log(1 + f·R)]) : deux calculs (audit du 30 nov. 2026).
+- approximation m / E[R²] : maximum du développement d'ordre 2 de E[log(1 + f·R)] ; négative quand m < 0 ;
+- exact : maximum de E[log(1 + f·R)] sur f ≥ 0 (racine de E[R / (1 + f·R)] = 0), jamais négatif.
+Calculés aussi sur la borne basse de l'intervalle de m (pour l'exact : R décalés pour que leur moyenne soit la borne
+basse). Borne basse négative (approximation) ou nulle (exact) : aucun niveau de risque n'est démontré profitable.
+Les deux supposent connue l'espérance, qui ne l'est pas : ils surestiment le bon niveau, même quand il est positif.
 
 Aucun levier n'est recommandé parce qu'il améliorerait le passé. Rien ici ne passe d'ordre.
 """
@@ -72,20 +77,42 @@ def kelly(r) -> float:
     return float(np.mean(r)) / m2 if m2 > 0 else float("nan")
 
 
+def kelly_exact(r) -> float:
+    """f ≥ 0 qui maximise E[log(1 + f·R)] (1 + f·R > 0 pour tous les trades) ; 0 si m ≤ 0."""
+    r = np.asarray(r, float)
+    if not len(r) or r.mean() <= 0:
+        return 0.0
+    if r.min() >= 0:
+        return float("inf")
+    lo, hi = 0.0, (1.0 / -r.min()) * (1 - 1e-12)
+    for _ in range(200):                     # E[R / (1 + f·R)] décroît strictement : bissection
+        f = 0.5 * (lo + hi)
+        if np.mean(r / (1 + f * r)) > 0:
+            lo = f
+        else:
+            hi = f
+    return float(lo)
+
+
+def tirage_episodes(groupes: list[np.ndarray], rng) -> np.ndarray:
+    """Un historique alternatif : autant d'épisodes que dans le passé, tirés avec remise et gardés entiers."""
+    return np.concatenate([groupes[k] for k in rng.integers(len(groupes), size=len(groupes))])
+
+
 def simulations(r, ep, f: float, n: int = N_SIM, graine: int = 0) -> dict:
-    """Historiques alternatifs : épisodes tirés avec remise jusqu'à retrouver le nombre de trades du passé."""
+    """Historiques alternatifs par épisodes entiers (audit du 30 nov. 2026 : avant, les épisodes étaient tirés jusqu'à
+    retrouver le nombre de trades du passé et le dernier était coupé)."""
     r, ep = np.asarray(r, float), np.asarray(ep, int)
     groupes = [r[ep == k] for k in range(int(ep.max()) + 1)] if len(r) else []
     rng = np.random.default_rng(graine)
-    finals, baisses = np.empty(n), np.empty(n)
+    finals, baisses, tailles = np.empty(n), np.empty(n), np.empty(n)
     for s in range(n):
-        tir = []
-        while len(tir) < len(r):
-            tir.extend(groupes[rng.integers(len(groupes))])
-        eq = courbe(np.array(tir[:len(r)]), f)
-        finals[s], baisses[s] = eq[-1], pire_baisse(eq)
+        tir = tirage_episodes(groupes, rng)
+        eq = courbe(tir, f)
+        finals[s], baisses[s], tailles[s] = eq[-1], pire_baisse(eq), len(tir)
     return {"median": float(np.median(finals)), "p5": float(np.percentile(finals, 5)),
-            "p_baisse": float(np.mean(baisses >= SEUIL_BAISSE)), "p_ruine": float(np.mean(baisses >= SEUIL_RUINE))}
+            "p_baisse": float(np.mean(baisses >= SEUIL_BAISSE)), "p_ruine": float(np.mean(baisses >= SEUIL_RUINE)),
+            "trades_p5": float(np.percentile(tailles, 5)), "trades_p95": float(np.percentile(tailles, 95))}
 
 
 def analyser(trades: list[dict], niveaux=NIVEAUX, n: int = N_SIM) -> dict | None:
@@ -101,7 +128,8 @@ def analyser(trades: list[dict], niveaux=NIVEAUX, n: int = N_SIM) -> dict | None
     m2 = float(np.mean(r ** 2))
     out = {"n": len(r), "episodes": int(ep.max()) + 1, "debut": str(debut)[:10], "fin": str(fin)[:10],
            "annees": annees, "r": float(r.mean()), "lo": lo, "hi": hi, "kelly": kelly(r),
-           "kelly_bas": lo / m2 if m2 > 0 else float("nan"), "niveaux": []}
+           "kelly_bas": lo / m2 if m2 > 0 else float("nan"), "kelly_exact": kelly_exact(r),
+           "kelly_exact_bas": kelly_exact(r - (r.mean() - lo)) if lo == lo else float("nan"), "niveaux": []}
     for f in niveaux:
         eq = courbe(r, f)
         taille = f / d
@@ -135,17 +163,21 @@ def section(strategies: dict[str, list[dict]], capital: float = CAPITAL_EUR, n: 
          f"Capital {e_(1)} (dépôt Kraken). Plafonds de perte par trade décidés le 30 nov. 2026 selon la solidité de la "
          "lecture : 5 €, 10 € et 25 €, soit 1 %, 2 % et 5 % ; le suivi papier, lui, se lit en R. Risque fixe en part du "
          "capital courant, R du backtest nets de frais et de glissement. Simulations : "
-         f"{n} historiques alternatifs, épisodes de marché tirés au sort. « Ruine » : le capital passe un jour sous la "
-         f"moitié de son sommet ({q_(SEUIL_RUINE)} de baisse). Taille de position = risque / distance au stop.", ""]
+         f"{n} historiques alternatifs, épisodes de marché entiers tirés au sort. « Ruine » : le capital passe un "
+         f"jour sous la moitié de son sommet ({q_(SEUIL_RUINE)} de baisse). Taille de position = risque / distance au stop.", ""]
     for nom, tr in strategies.items():
         a = analyser(tr, n=n)
         if a is None:
             L += [f"**{nom}** : pas assez de trades.", ""]
             continue
+        x0 = a["niveaux"][0] if a["niveaux"] else {}
         L.append(f"**{nom}** : {a['n']} trades ({a['episodes']} épisodes), du {a['debut']} au {a['fin']} ; "
-                 f"{r_(a['r'])} par trade, intervalle {r_(a['lo'])} à {r_(a['hi'])}. Kelly : {q_(a['kelly'])} du "
-                 f"capital par trade ; sur la borne basse de l'intervalle : {q_(a['kelly_bas'])}"
-                 + (" (négatif : aucun niveau de risque n'est démontré profitable)." if a["kelly_bas"] < 0 else "."))
+                 f"{r_(a['r'])} par trade, intervalle {r_(a['lo'])} à {r_(a['hi'])}. Kelly : approximation "
+                 f"m/E[R²] {q_(a['kelly'])}, maximum exact de E[log(1 + f·R)] {q_(a['kelly_exact'])} du capital par "
+                 f"trade ; sur la borne basse de l'intervalle : {q_(a['kelly_bas'])} et {q_(a['kelly_exact_bas'])}"
+                 + (" (aucun niveau de risque n'est démontré profitable)." if a["kelly_bas"] < 0 else ".")
+                 + (f" Simulations : {a['episodes']} épisodes entiers par historique, soit {x0['trades_p5']:.0f} à "
+                    f"{x0['trades_p95']:.0f} trades (5 à 95 % des cas)." if x0 else ""))
         L.append("")
         L.append("| Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | "
                  "Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |")
