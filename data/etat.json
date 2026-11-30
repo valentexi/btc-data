@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-11-30T06:40:47+00:00",
+  "execution_utc": "2026-11-30T06:46:14+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,7 +79,7 @@
       "derniere_date": "2026-11-30 00:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.11,
+      "age_jours": 0.12,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
@@ -398,7 +398,7 @@
       }
     ],
     "revisions": {
-      "btc_jour.csv": 48,
+      "btc_jour.csv": 72,
       "financement_deribit.csv": 3,
       "h1_recent.csv": 269,
       "h4/btc_h4_2026-11.csv": 90
