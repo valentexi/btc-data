@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (29/11/2026 23:34 UTC)
+# Backtest BTC, version 2 (30/11/2026 00:13 UTC)
 
-Identifiant de reproduction : `b19dcd3ab233` (code 7282a7f, Python 3.12.16, pandas 3.1.1, 126 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `1195ad370a15` (code 8a550a9, Python 3.12.16, pandas 3.1.1, 126 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `b19dcd3ab233` (code 7282a7f, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 714 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-11-29 (21 715 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -236,15 +236,15 @@ Capital 500 € (dépôt Kraken). Plafonds de perte par trade décidés le 30 no
 | Short | -0,06 R sur 385 | -0,31 R sur 101 |
 
 ## Le biais mécanique prédit-il la suite ?
-Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-11-21. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
+Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-11-22. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
 
 | Biais | Jours | Épisodes | Variation à 7 jours | Médiane | Hausse | À 14 jours | Écart à la moyenne | Intervalle à 95 % de l'écart |
 |---|---|---|---|---|---|---|---|---|
 | ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,7 % à +1,2 % |
-| −4 à −2 | 685 | 55 | +0,0 % | -0,1 % | 50 % | +0,4 % | -0,8 % | -2,1 % à +0,3 % |
-| −1 à +1 (neutre) | 1200 | 74 | +1,2 % | +0,5 % | 53 % | +2,4 % | +0,3 % | -0,4 % à +1,2 % |
-| +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,5 % à +1,1 % |
-| ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,0 % |
+| −4 à −2 | 686 | 55 | +0,0 % | -0,1 % | 50 % | +0,4 % | -0,8 % | -2,1 % à +0,3 % |
+| −1 à +1 (neutre) | 1200 | 74 | +1,2 % | +0,5 % | 53 % | +2,4 % | +0,3 % | -0,5 % à +1,2 % |
+| +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,6 % à +1,1 % |
+| ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,1 % |
 
 Si l'intervalle de l'écart contient zéro, la classe ne se distingue pas d'un jour quelconque. Blocs de 30 jours pour le bootstrap.
 
@@ -281,10 +281,10 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 ## Suivi de tendance sans stop, sans levier
 | Stratégie | Période | Rendement annuel | Pire baisse | Temps en position | Détenir sur la même période |
 |---|---|---|---|---|---|
-| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-11-28 | +41,2 % | -70,7 % | 56 % | +41,8 % |
-| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-01 au 2026-11-28 | +23,7 % | -65,5 % | 59 % | +37,4 % |
-| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-11-28 | -18,2 % | -92,1 % | 44 % | +41,8 % |
-| Short sous la moyenne 200 jours, avec financement réel | 2019-05-01 au 2026-11-28 | -18,4 % | -87,3 % | 41 % | +37,4 % |
+| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-11-29 | +41,2 % | -70,7 % | 56 % | +41,9 % |
+| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-01 au 2026-11-29 | +23,6 % | -65,5 % | 59 % | +37,6 % |
+| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-11-29 | -18,3 % | -92,1 % | 44 % | +41,9 % |
+| Short sous la moyenne 200 jours, avec financement réel | 2019-05-01 au 2026-11-29 | -18,5 % | -87,3 % | 41 % | +37,6 % |
 
 ## Limites
 - Les définitions mécaniques approchent les configurations de la méthode ; elles ne reproduisent pas le jugement d'une analyse (choix des niveaux, lecture des flux, actualité).
@@ -298,9 +298,9 @@ Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce 
 
 | Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
 |---|---|---|---|---|
-| 2024-12-29 | 312372 | 0 | 2900 | 0 |
-| 2026-02-02 | 355158 | 0 | 3259 | 0 |
-| 2026-09-30 | 380838 | 0 | 3563 | 0 |
+| 2024-12-30 | 312479 | 0 | 2902 | 0 |
+| 2026-02-03 | 355265 | 0 | 3264 | 0 |
+| 2026-10-01 | 380945 | 0 | 3563 | 0 |
 
 - **Aucune fuite détectée** sur 37 séries.
 
