@@ -1241,6 +1241,39 @@ def test_audit_conventions():
              and "épisodes entiers par historique" in L, L[:400])
 
 
+def test_validation_spa():
+    """Reality Check et SPA (stats.tests_multiples) face à des cas connus et à une seconde implémentation (audit du
+    30 nov. 2026, audit/validation_spa.py ; étude complète de taille et de puissance dans AUDIT.md)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(ICI), "audit"))
+    import validation_spa as V
+    n, k, S = 1000, 10, V.serie
+    g = np.random.default_rng(0)
+    perd = np.column_stack([S(n, g, -0.3, p_trade=.05) for _ in range(k)])
+    fort = np.column_stack([S(n, g, 1.0, p_trade=.05)] + [S(n, g, p_trade=.05) for _ in range(k - 1)])
+    foule = np.column_stack([S(n, g, 0.6, p_trade=.05)] + [S(n, g, -0.6, p_trade=.05) for _ in range(k - 1)])
+    calme = np.column_stack([S(n, g, 0.25, p_trade=.05, echelle=.3)] + [S(n, g, p_trade=.05, echelle=4)
+                                                                         for _ in range(k - 1)])
+    a, b, c, d = (stats.tests_multiples(x, n_tirages=500) for x in (perd, fort, foule, calme))
+    verifier("SPA : toutes perdantes, aucune conclusion", a["p_spa"] > 0.9 and a["p_rc"] > 0.9, f"{a['p_spa']} {a['p_rc']}")
+    verifier("SPA : une règle nettement rentable détectée", b["p_spa"] < 0.01 and b["p_rc"] < 0.01 and b["meilleure"] == 0)
+    verifier("SPA : une rentable parmi des perdantes, au moins aussi puissant que le Reality Check",
+             c["p_spa"] <= c["p_rc"] and c["p_spa"] < 0.05, f"{c['p_spa']} {c['p_rc']}")
+    verifier("SPA : rentable peu volatile parmi des nulles très volatiles, détectée par le SPA seul",
+             d["p_spa"] < 0.05 and d["p_rc"] > 0.2, f"{d['p_spa']} {d['p_rc']}")
+    for graine in (101, 104):
+        gn = np.random.default_rng(graine)
+        nul = np.column_stack([S(n, gn, p_trade=.05) for _ in range(k)])
+        r, i = stats.tests_multiples(nul, n_tirages=1000), V.spa_independant(nul, 1000, graine=7)
+        verifier(f"SPA : accord avec l'implémentation indépendante (jeu {graine})",
+                 abs(r["p_spa"] - i["p_spa"]) < 0.06 and abs(r["p_rc"] - i["p_rc"]) < 0.06,
+                 f"{r['p_spa']:.3f}/{i['p_spa']:.3f} {r['p_rc']:.3f}/{i['p_rc']:.3f}")
+        x10 = nul.copy()
+        x10[:, 2] *= 10
+        e = stats.tests_multiples(x10, n_tirages=1000)
+        verifier(f"SPA : studentisé, insensible à l'échelle d'une règle (jeu {graine})", abs(e["p_spa"] - r["p_spa"]) < 1e-9
+                 and e["p_rc"] != r["p_rc"], f"{e['p_spa']} {r['p_spa']} / RC {e['p_rc']} {r['p_rc']}")
+
+
 def test_provenance_prix():
     """Après une collecte, le fichier de prix garde la provenance de chaque ligne (ajouter_euros la conserve)."""
     p = outils.lire("btc_jour.csv")
@@ -1300,6 +1333,7 @@ if __name__ == "__main__":
     rapport, pap = test_backtest()
     test_audit_bugs()
     test_audit_conventions()
+    test_validation_spa()
     print()
     if ECHECS:
         print(f"{len(ECHECS)} ECHEC(S) : {ECHECS}")
