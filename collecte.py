@@ -217,7 +217,9 @@ def src_financement():
             "releves": g.count(),
         }
     ).reset_index()
-    out = out[(out["date"] < aujourd_hui()) & (out["releves"] >= 20)]  # jours complets seulement
+    # jours passés d'au moins 20 relevés, enregistrés avec leur nombre de relevés ; backtest et papier n'utilisent que
+    # les jours à 24 relevés (simulation.HEURES_JOUR)
+    out = out[(out["date"] < aujourd_hui()) & (out["releves"] >= 20)]
     # Taux heure par heure des 120 derniers jours : le mode papier vérifie avec eux les conditions de financement.
     h = pd.DataFrame({"date": pd.to_datetime(df["timestamp"], utc=True).dt.strftime("%Y-%m-%d %H:%M"),
                       "taux_8h_pct": df["relativeFundingRate"].astype(float) * 8 * 100})

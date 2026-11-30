@@ -665,7 +665,7 @@ def test_backtest():
     verifier("backtest : financement réel sur une partie seulement", 0 < trades["R_fin"].notna().mean() < 1,
              f"{trades['R_fin'].notna().mean():.2f}")
     verifier("backtest : sections attendues", all(s in texte for s in (
-        "## En bref", "Intervalle à 95 %", "Hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
+        "## En bref", "Intervalle à 95 %", "pseudo hors échantillon", "biais mécanique", "Sensibilité à la liquidité",
         "Avec financement réel", "Suivi de tendance", "Test global", "SPA de Hansen",
         "Résultats par régime de marché", "avec filtres de régime", "Classement des stratégies",
         "Gestion du risque")))
@@ -1068,7 +1068,17 @@ def test_papier_cl_et_classement():
              and "en papier |" in L and "| A-L Long | positif mais fragile |  |  | prometteuse |" in L
              and "| S4 Short | candidat, à confirmer en papier |  |  | prometteuse |" in L and "Aucune stratégie validée" in L)
     L = "\n".join(backtest.classer(v, [], {"R": {"p_spa": 0.01, "nom": "S4 Short"}}, {}))
-    verifier("classement : validée seulement si candidat et meilleure au test global", "| validée hors échantillon |" in L)
+    verifier("classement : candidat et meilleure au test global = significative au backtest, jamais validée sans papier",
+             "| S4 Short | candidat, à confirmer en papier |  |  | significative au backtest |" in L
+             and "| validée hors échantillon |" not in L, L)
+    ok_p = {"n": 30, "r": 0.4, "lo": 0.05, "hi": 0.8, "episodes": 12, "ouverts": 0}
+    L = "\n".join(backtest.classer(v, [], {"R": {"p_spa": 0.5, "nom": "S4 Short"}}, {"C-L": ok_p}))
+    verifier("classement : validée hors échantillon par le seul critère papier (30 trades, 10 épisodes, intervalle > 0)",
+             "| C-L Long | pas d'avantage démontré |  | 30 clos, +0,40 R, 0 ouvert(s) | validée hors échantillon |" in L, L)
+    peu = {**ok_p, "episodes": 8}
+    L = "\n".join(backtest.classer(v, [], {"R": {"p_spa": 0.5, "nom": "S4 Short"}}, {"C-L": peu}))
+    verifier("classement : moins de 10 épisodes papier, pas validée", "| validée hors échantillon |" not in L
+             and "30 clos, +0,40 R, 0 ouvert(s) | en papier |" in L)
 
 
 def test_risque():
@@ -1090,6 +1100,178 @@ def test_risque():
              and 0 <= n1["p_ruine"] <= n1["p_baisse"] <= 1, f"{n1['pire_baisse']:.3f} {n3['pire_baisse']:.3f}")
     L = "\n".join(risque.section({"X essai": tr}, n=100))
     verifier("risque : section avec levier signalé", "**X essai**" in L and "⚠ levier" in L and "| 1 % (5 €) |" in L and "| 5 % (25 €) |" in L, L[:200])
+
+
+def test_audit_bugs():
+    """Corrections de l'audit du moteur (30 nov. 2026)."""
+    F = sim.FRAIS
+    plat = (103, 103, 103, 103)
+    # 1. Ordre limite rempli à l'ouverture : la bougie entière suit l'entrée, ses objectifs comptent
+    t = sim.simuler(bougies([(99, 105, 98.5, 103), plat]), 0, 1, 97, None, 104, 1, entree=99.0)
+    verifier("limite remplie à l'ouverture : objectif de la bougie d'entrée compté", t["motif"] == "objectif"
+             and t["j"] == 0 and proche(t["net"], 104 / 99 - 1 - 2 * F), f"{t['motif']} {t['j']}")
+    t = sim.simuler(bougies([(99, 105, 96.5, 103), plat]), 0, 1, 97, None, 104, 1, entree=99.0)
+    verifier("limite remplie à l'ouverture : stop et objectif dans la bougie, stop compté", t["motif"] == "stop")
+    # Rempli en cours de bougie : le stop, au-delà du niveau, est forcément postérieur au remplissage
+    t = sim.simuler(bougies([(102, 103, 97, 99), plat]), 0, 1, 98, None, 104, 1, entree=100.0)
+    verifier("limite remplie en cours de bougie : stop de la même bougie compté (long)", t["motif"] == "stop"
+             and t["j"] == 0 and proche(t["R"], -1.0), f"{t['R']:.4f}")
+    t = sim.simuler(bougies([(98, 103, 97.5, 101), plat]), 0, -1, 102, None, 96, 1, entree=100.0)
+    verifier("limite remplie en cours de bougie : stop de la même bougie compté (short)", t["motif"] == "stop"
+             and t["j"] == 0)
+    t = sim.simuler(bougies([(102, 106, 99.5, 103), plat]), 0, 1, 97, None, 105, 1, entree=100.0)
+    verifier("limite remplie en cours de bougie : objectif de la même bougie ignoré", t["motif"] == "durée"
+             and t["j"] == 1, f"{t['motif']}")
+    # Bout en bout dans le papier : ouverture 99 sous la limite 100, remplie à l'ouverture, objectif 104 compté
+    plan = {"id": "X", "cree_utc": "2024-01-01T00:00", "source": "test", "sens": "long", "declencheur": "limite",
+            "entree": "100", "stop": "97", "obj1": "", "obj2": "104", "expire_utc": "2024-01-02T00:00",
+            "risque_eur": "2.5"}
+    r = papier.evaluer(plan, bougies([(99, 105, 98.5, 103), plat]))
+    verifier("papier : limite remplie à l'ouverture, objectif dans la bougie d'entrée", r["etat"] == "clos"
+             and r["motif"] == "objectif" and proche(r["prix_entree"], 99.0), f"{r['etat']} {r['motif']}")
+    r = papier.evaluer(plan, bougies([(96, 98, 95, 97), plat]))
+    verifier("papier : ouverture déjà au-delà du stop, plan annulé", r["etat"].startswith("annulé : stop déjà dépassé"))
+
+    # 2. Financement : un jour incomplet est inconnu, jamais complété
+    df = pd.DataFrame({"date": ["2024-01-01", "2024-01-02", "2024-01-03"], "cumul_jour_pct": [0.03, 0.02, float("nan")],
+                       "releves": [24, 23, 24]})
+    f = sim.financement_journalier(df)
+    verifier("financement : jour à 23 relevés exclu, jour vide exclu", f == {"2024-01-01": 0.0003}, str(f))
+    verifier("financement : sans colonne de relevés, tout est gardé",
+             sim.financement_journalier(df.drop(columns="releves").iloc[:2]) == {"2024-01-01": 0.0003, "2024-01-02": 0.0002})
+    fk = outils.lire("financement_kraken.csv")
+    fd = outils.lire("financement_deribit.csv")
+    jour = fk["date"].iloc[-5]
+    J0, _ = backtest.charger()
+    avant_d = float(J0.loc[J0["date"] == jour, "fin_deribit"].iloc[0])
+    try:
+        fk2 = fk.copy()
+        fk2.loc[fk2["date"] == jour, "releves"] = 23
+        fk2.to_csv(outils.chemin("financement_kraken.csv"), index=False)
+        J1, _ = backtest.charger()
+        ligne = J1[J1["date"] == jour].iloc[0]
+        verifier("backtest : jour Kraken incomplet inconnu, Deribit complet pris à la place",
+                 ligne["fin_kraken"] != ligne["fin_kraken"] and proche(ligne["fin_jour"], avant_d / 100),
+                 f"{ligne['fin_kraken']} {ligne['fin_jour']}")
+        fd2 = fd.copy()
+        fd2.loc[fd2["date"] == jour, "releves"] = 23
+        fd2.to_csv(outils.chemin("financement_deribit.csv"), index=False)
+        J2, _ = backtest.charger()
+        x = J2.loc[J2["date"] == jour, "fin_jour"].iloc[0]
+        verifier("backtest : deux sources incomplètes, financement du jour inconnu", x != x, str(x))
+    finally:
+        fk.to_csv(outils.chemin("financement_kraken.csv"), index=False)
+        fd.to_csv(outils.chemin("financement_deribit.csv"), index=False)
+
+    # 3. Durée sous un sommet : le temps passé au sommet ne compte pas ; départ à la première entrée
+    import risque
+    jours = risque.plus_longue_baisse_jours(np.array([1.01, 1.0201]), ["2024-01-01", "2024-06-01"], "2023-12-30")
+    verifier("risque : deux gains espacés, aucune baisse", proche(jours, 0.0), f"{jours}")
+    jours = risque.plus_longue_baisse_jours(np.array([0.99, 1.02]), ["2024-01-10", "2024-03-01"], "2024-01-01")
+    verifier("risque : perte au premier trade, comptée depuis la première entrée", proche(jours, 60.0), f"{jours}")
+    jours = risque.plus_longue_baisse_jours(np.array([1.05, 1.0, 0.98]), ["2024-01-01", "2024-02-01", "2024-03-01"],
+                                            "2023-12-01")
+    verifier("risque : baisse jamais rattrapée, comptée jusqu'à la fin", proche(jours, 60.0), f"{jours}")
+
+
+def test_audit_conventions():
+    """Changements de conventions de l'audit du moteur (30 nov. 2026)."""
+    plat = (100, 101, 99, 100)
+    # 1. Financement : bougie tenue en partie, payé s'il coûte, jamais reçu
+    for jour, attendu, nom in ((-0.0012, -0.0004, "reçu : bougie du stop non créditée"),
+                               (0.0012, 0.0006, "payé : bougie du stop comptée")):
+        t = sim.simuler(bougies([plat, plat, (100, 100, 95, 96)], fin=jour), 0, 1, 96.5, None, 120, 2)
+        verifier(f"financement {nom}", t["motif"] == "stop" and proche(t["fin"], attendu, 1e-12), f"{t['fin']}")
+    t = sim.simuler(bougies([plat, (100, 105, 99, 104), (104, 105, 103, 104)], fin=-0.0012), 0, 1, 96, 104.8, 120, 2)
+    verifier("financement reçu : la moitié sortie à l'objectif 1 n'est pas créditée dans sa bougie",
+             t["motif"] == "objectif 1 puis durée" and proche(t["fin"], -0.0002 * 2.0, 1e-12), f"{t['fin']}")
+    t = sim.simuler(bougies([(102, 103, 99.5, 101), plat], fin=-0.0012), 0, 1, 97, None, 120, 1, entree=100.0)
+    verifier("financement reçu : bougie d'une entrée en cours de bougie non créditée", proche(t["fin"], -0.0002, 1e-12),
+             f"{t['fin']}")
+    t = sim.simuler(bougies([(102, 103, 99.5, 101), plat], fin=0.0012), 0, 1, 97, None, 120, 1, entree=100.0)
+    verifier("financement payé : bougie d'une entrée en cours de bougie comptée", proche(t["fin"], 0.0004, 1e-12))
+    t = sim.simuler(bougies([plat, (90, 91, 89, 90)], fin=-0.0012), 0, 1, 96, None, 120, 1)
+    verifier("financement reçu : bougie d'une sortie à l'ouverture non créditée", t["motif"] == "stop"
+             and proche(t["fin"], -0.0002, 1e-12))
+    t = sim.simuler(bougies([plat] * 6, fin=-0.0012), 0, 1, 90, None, 120, 5)
+    verifier("financement reçu : jour entier tenu jusqu'à la clôture, crédité en entier", proche(t["fin"], -0.0012, 1e-12))
+
+    # 2. Taux horaires : prioritaires quand toutes les heures de la bougie sont connues
+    df = pd.DataFrame({"date": ["2024-01-01 00:00", "2024-01-01 04:00", "2024-01-01 08:00"], "ouverture": [100.0] * 3,
+                       "haut": [101.0] * 3, "bas": [99.0] * 3, "cloture": [100.0] * 3})
+    heures = pd.date_range("2024-01-01 00:00", periods=8, freq="h")       # 0 h à 7 h : 4e heure de la 2e bougie absente
+    fh = pd.Series(0.0001, index=heures).drop(pd.Timestamp("2024-01-01 07:00"))
+    B = sim.barres(df, {"2024-01-01": 0.0012}, fin_horaire=fh)
+    verifier("taux horaires : somme des heures, sinon part du jour", proche(B["fin"][0], 0.0004, 1e-12)
+             and proche(B["fin"][1], 0.0002, 1e-12) and proche(B["fin"][2], 0.0002, 1e-12), str(B["fin"]))
+    B = sim.barres(df, None, fin_horaire=fh)
+    verifier("taux horaires : heure manquante sans total du jour, inconnu", proche(B["fin"][0], 0.0004, 1e-12)
+             and np.isnan(B["fin"][1]) and np.isnan(B["fin"][2]))
+    B = sim.barres(df.assign(date=["2024-01-01 00:00", "2024-01-01 01:00", "2024-01-01 02:00"]), None, pas_h=1,
+                   fin_horaire=fh)
+    verifier("taux horaires : bougies d'une heure", np.allclose(B["fin"], 0.0001))
+
+    # 3. Simulations de risque : épisodes entiers, autant que dans le passé
+    import risque
+    groupes = [np.array([1.0]), np.array([2.0, 2.0]), np.array([3.0, 3.0, 3.0])]
+    rng = np.random.default_rng(0)
+    entiers = True
+    for _ in range(200):
+        x = risque.tirage_episodes(groupes, rng)
+        runs = [(v, sum(1 for _ in g)) for v, g in __import__("itertools").groupby(x)]
+        entiers &= all(n % int(v) == 0 for v, n in runs) and sum(n // int(v) for v, n in runs) == 3
+    verifier("risque : chaque historique simulé = 3 épisodes entiers, aucun coupé", entiers)
+    a = risque.simulations(np.array([1.0, -1.0, 0.5, -1.0]), np.array([0, 1, 2, 3]), 0.01, n=50)
+    verifier("risque : épisodes d'un trade, nombre de trades constant", a["trades_p5"] == a["trades_p95"] == 4)
+    a = risque.simulations(np.array([1.0, -1.0, 0.5]), np.array([0, 0, 1]), 0.01, n=200)
+    verifier("risque : épisodes inégaux, nombre de trades variable", a["trades_p5"] < a["trades_p95"],
+             f"{a['trades_p5']} {a['trades_p95']}")
+
+    # 4. Kelly exact : maximum de E[log(1 + f·R)]
+    verifier("Kelly exact : pari à 2 contre 1, une chance sur deux = 25 %", proche(risque.kelly_exact([2, -1]), 0.25, 1e-9)
+             and proche(risque.kelly([2, -1]), 0.2))
+    verifier("Kelly exact : espérance négative, 0", risque.kelly_exact([0.5, -1]) == 0.0)
+    r = np.random.default_rng(3).choice([2.4, 1.2, -1.0, -1.0, 0.3], size=200)
+    f = risque.kelly_exact(r)
+    verifier("Kelly exact : dérivée nulle à l'optimum", abs(np.mean(r / (1 + f * r))) < 1e-9 and f > 0, f"{f:.4f}")
+    tr = [{"R": x, "d": 0.02, "t_entree": f"2024-{1 + k // 28:02d}-{1 + k % 28:02d}",
+           "t_sortie": f"2024-{1 + k // 28:02d}-{1 + k % 28:02d} 12:00"} for k, x in enumerate(r[:60])]
+    L = "\n".join(risque.section({"X essai": tr}, n=50))
+    verifier("risque : section avec Kelly exact et nombre de trades simulés", "maximum exact de E[log(1 + f·R)]" in L
+             and "épisodes entiers par historique" in L, L[:400])
+
+
+def test_validation_spa():
+    """Reality Check et SPA (stats.tests_multiples) face à des cas connus et à une seconde implémentation (audit du
+    30 nov. 2026, audit/validation_spa.py ; étude complète de taille et de puissance dans AUDIT.md)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(ICI), "audit"))
+    import validation_spa as V
+    n, k, S = 1000, 10, V.serie
+    g = np.random.default_rng(0)
+    perd = np.column_stack([S(n, g, -0.3, p_trade=.05) for _ in range(k)])
+    fort = np.column_stack([S(n, g, 1.0, p_trade=.05)] + [S(n, g, p_trade=.05) for _ in range(k - 1)])
+    foule = np.column_stack([S(n, g, 0.6, p_trade=.05)] + [S(n, g, -0.6, p_trade=.05) for _ in range(k - 1)])
+    calme = np.column_stack([S(n, g, 0.25, p_trade=.05, echelle=.3)] + [S(n, g, p_trade=.05, echelle=4)
+                                                                         for _ in range(k - 1)])
+    a, b, c, d = (stats.tests_multiples(x, n_tirages=500) for x in (perd, fort, foule, calme))
+    verifier("SPA : toutes perdantes, aucune conclusion", a["p_spa"] > 0.9 and a["p_rc"] > 0.9, f"{a['p_spa']} {a['p_rc']}")
+    verifier("SPA : une règle nettement rentable détectée", b["p_spa"] < 0.01 and b["p_rc"] < 0.01 and b["meilleure"] == 0)
+    verifier("SPA : une rentable parmi des perdantes, au moins aussi puissant que le Reality Check",
+             c["p_spa"] <= c["p_rc"] and c["p_spa"] < 0.05, f"{c['p_spa']} {c['p_rc']}")
+    verifier("SPA : rentable peu volatile parmi des nulles très volatiles, détectée par le SPA seul",
+             d["p_spa"] < 0.05 and d["p_rc"] > 0.2, f"{d['p_spa']} {d['p_rc']}")
+    for graine in (101, 104):
+        gn = np.random.default_rng(graine)
+        nul = np.column_stack([S(n, gn, p_trade=.05) for _ in range(k)])
+        r, i = stats.tests_multiples(nul, n_tirages=1000), V.spa_independant(nul, 1000, graine=7)
+        verifier(f"SPA : accord avec l'implémentation indépendante (jeu {graine})",
+                 abs(r["p_spa"] - i["p_spa"]) < 0.06 and abs(r["p_rc"] - i["p_rc"]) < 0.06,
+                 f"{r['p_spa']:.3f}/{i['p_spa']:.3f} {r['p_rc']:.3f}/{i['p_rc']:.3f}")
+        x10 = nul.copy()
+        x10[:, 2] *= 10
+        e = stats.tests_multiples(x10, n_tirages=1000)
+        verifier(f"SPA : studentisé, insensible à l'échelle d'une règle (jeu {graine})", abs(e["p_spa"] - r["p_spa"]) < 1e-9
+                 and e["p_rc"] != r["p_rc"], f"{e['p_spa']} {r['p_spa']} / RC {e['p_rc']} {r['p_rc']}")
 
 
 def test_provenance_prix():
@@ -1149,6 +1331,9 @@ if __name__ == "__main__":
     test_collecte()
     test_provenance_prix()
     rapport, pap = test_backtest()
+    test_audit_bugs()
+    test_audit_conventions()
+    test_validation_spa()
     print()
     if ECHECS:
         print(f"{len(ECHECS)} ECHEC(S) : {ECHECS}")
