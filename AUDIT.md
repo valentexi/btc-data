@@ -1,4 +1,4 @@
-# Audit de reproductibilité et de robustesse (29 nov. 2026)
+# Audit de reproductibilité et de robustesse (29 nov. 2026) et audit du moteur (30 nov. 2026)
 
 ## 1. Diagnostic avant modification
 
@@ -69,3 +69,122 @@
   signal jamais déclenché n'est pas mis à l'épreuve. Un contrôle propre n'établit aucune rentabilité.
 - Moyenne 200 semaines : définitions différentes entre backtest et relevé (voir plus haut).
 - Contrôle de fuite, 29 nov. 2026 au soir : deux faux écarts dus à la coupure (signal de 4 h émis seulement si la bougie d'entrée suivante existe ; trade inachevé qui libérait la position). Le second était un vrai défaut, corrigé : après un trade encore ouvert à la fin des données, plus aucune entrée. Aucun trade du vrai backtest n'a changé.
+
+## 5. Audit du moteur (30 nov. 2026)
+
+Objet : `simulation.py`, `stats.py`, `risque.py`, `backtest.py`. But : fiabiliser le moteur, pas améliorer les résultats.
+Aucune règle ni aucun seuil de trading changé, aucune stratégie supprimée, aucune donnée historique réécrite. Rapports
+et manifestes d'avant : `rapport/archives/2026-11-30_avant_audit_407b26c/`. Chaque modification est dans `JOURNAL.md`.
+
+### Diagnostic et décision
+
+| Point | Fonction | Constat | Type | Décision |
+|---|---|---|---|---|
+| Ordre limite et stop dans la bougie d'exécution | `simulation.simuler` | Le scénario signalé (stop déclenché par un mouvement antérieur à l'entrée) est impossible : un ordre limite n'est rempli au niveau qu'en venant de l'ouverture, et le prix franchit forcément le niveau avant un stop situé au-delà. Vrai défaut : un ordre rempli **à l'ouverture** ignorait les objectifs de sa bougie (trop pessimiste) | bug | Objectifs ignorés seulement pour un remplissage en cours de bougie |
+| Financement | `simulation.barres`, `simuler`, `backtest.charger`, `papier` | Total du jour réparti également ; bougie de sortie comptée entière ; jours de 20 à 23 taux horaires sommés (18 jours Deribit, 6 Kraken). Erreur mesurée : 0,0006 R par trade en médiane, 0,058 R au plus | bug (jours incomplets) et convention (présence) | Jour incomplet inconnu ; présence partielle : payé s'il coûte, jamais reçu ; papier aux taux horaires Kraken. Taux horaires Deribit non conservés (option retenue à la validation) |
+| Bootstrap des simulations de risque | `risque.simulations` | `tir[:len(r)]` coupait le dernier épisode (effet mesuré : 0,4 point au plus sur la probabilité de baisse) | convention | Autant d'épisodes entiers que dans le passé ; nombre de trades variable, affiché |
+| Reality Check, SPA, bootstrap stationnaire | `stats.tests_multiples` | Conforme à White (2000) et Hansen (2005) : statistiques, recentrage consistant au seuil −√(2 log log n), studentisation, p-valeurs | aucun défaut | Validation ajoutée (ci-dessous), aucune correction |
+| Kelly | `risque.kelly` | m/E[R²] est le maximum de l'approximation d'ordre 2 de E[log(1 + f·R)], non sa solution exacte | convention | Kelly exact affiché à côté |
+| Pire baisse | `risque.pire_baisse` | Correct | — | — |
+| Plus longue baisse | `risque.plus_longue_baisse_jours` | Comptait le temps passé au sommet ; partait de la première sortie | bug | Corrigé ; aucune durée changée pour les quatre stratégies suivies |
+| Walk-forward | `backtest.walk_forward`, `classer` | Présenté comme « hors échantillon » ; ne corrige ni le choix des paramètres, ni la conception des familles, ni la procédure de sélection, ni les tests multiples. Statut « validée hors échantillon » accordé sur le seul backtest (règle du 28 nov.) | bug de présentation | Pseudo hors échantillon avec tableau des biais ; « validée » par le seul critère papier |
+
+### Validation du test global (`audit/validation_spa.py`)
+Seconde implémentation écrite d'après les articles : variance de long terme par le noyau du bootstrap stationnaire
+(stats.py : écart-type des moyennes bootstrap), tirages générés autrement. Sur les mêmes données, avec des tirages
+indépendants, les p-valeurs concordent à l'erreur de tirage près (écart de 0,032 au plus sur 21 jeux). Elle donne aussi les
+variantes « basse » et « haute » de Hansen, dans l'ordre attendu (basse ≤ consistante ≤ haute).
+
+Taux de rejet au seuil de 5 % : 2 500 jours, 30 règles, une sortie de trade 3 % des jours, 399 tirages par test.
+
+| Cas | Jeux | Reality Check | SPA |
+|---|---|---|---|
+| Aucune rentable | 1 500 | 4,9 % | 5,7 % |
+| Variances très différentes (×0,3 à ×4), toutes nulles | 1 500 | 6,3 % | 5,7 % |
+| 30 nulles fortement corrélées (ρ = 0,9) | 1 500 | 4,4 % | 4,4 % |
+| Toutes perdantes (−0,2 R) | 1 500 | 0,0 % | 0,1 % |
+| Une seule rentable (+0,5 R) parmi 29 nulles | 400 | 69,2 % | 68,8 % |
+| Une rentable parmi 29 nettement perdantes (−0,5 R) | 400 | 65,8 % | 91,0 % |
+| Une rentable peu volatile parmi 29 nulles très volatiles | 400 | 4,5 % | 68,8 % |
+
+Erreur de Monte-Carlo : ±0,6 point avec 1 500 jeux, ±1,1 avec 400. Lecture :
+- **Taille** : proche de 5 % quand aucune règle n'est rentable. Le SPA est à 5,7 %, soit 1,2 erreur-type au-dessus :
+  au plus une légère tendance à trop conclure, sans effet sur le verdict actuel (p = 0,97). Le Reality Check passe à
+  6,3 % quand les variances diffèrent.
+- **Dépendance** : des règles très corrélées ne sont pas trop pénalisées (4,4 %). Le tirage commun à toutes les
+  règles garde leurs corrélations.
+- **Puissance** : le SPA fait nettement mieux que le Reality Check quand des règles perdantes ou très volatiles
+  entourent la bonne, comme l'annonce Hansen. Le SPA ne dépend pas de l'échelle de chaque règle : c'est vérifié dans
+  les tests du dépôt.
+- **Limites** : R gaussiens, sans grappes de volatilité ni queues épaisses. Pas de comparaison au paquet `arch` de
+  K. Sheppard, qui n'est pas installé.
+
+### Avant / après, stratégie par stratégie
+Mêmes données (commit `407b26c`), même heure de référence, rapports archivés. R et coûts dégradés : identiques pour les
+3 953 trades appariés. Un trade L6 entre le 2019-05-05 au lieu du 2019-05-04, avec le même R : le 1er mai 2019 n'a que
+23 taux horaires, sa moyenne de financement sur 3 jours n'existe plus le 4. Résultat avec financement : 1 343 trades
+changés (35 par les jours incomplets, 0,012 R au plus ; 1 318 par la présence partielle, 0,058 R au plus, jamais plus
+favorables), 2 devenus inconnus. Test global (SPA p = 0,97 avec filtres de régime), verdicts, classement, contrôles de
+fuite et parité (255 trades sur 255) : inchangés.
+
+| Règle | Trades | R moyen avant → après | R coûts dégradés avant → après | Trades avec financement avant → après | R avec financement : avant → après bugs → après conventions |
+|---|---|---|---|---|---|
+| L0 | 516 → 516 | +0,009 → +0,009 | -0,040 → -0,040 | 394 → 394 | -0,045 → -0,045 → -0,045 |
+| L1 | 230 → 230 | -0,133 → -0,133 | -0,186 → -0,186 | 179 → 179 | -0,151 → -0,151 → -0,152 |
+| L2 | 211 → 211 | -0,102 → -0,102 | -0,155 → -0,155 | 161 → 161 | -0,119 → -0,119 → -0,120 |
+| L3 | 19 → 19 | -0,469 → -0,469 | -0,530 → -0,530 | 18 → 18 | -0,438 → -0,438 → -0,439 |
+| L4 | 231 → 231 | -0,174 → -0,174 | -0,229 → -0,229 | 135 → 135 | -0,160 → -0,160 → -0,162 |
+| L5 | 131 → 131 | -0,220 → -0,220 | -0,276 → -0,276 | 86 → 86 | -0,215 → -0,215 → -0,217 |
+| L6 | 273 → 273 | +0,027 → +0,027 | -0,021 → -0,021 | 273 → 273 | +0,031 → +0,031 → +0,030 |
+| L7 | 80 → 80 | +0,196 → +0,196 | +0,154 → +0,154 | 76 → 76 | +0,147 → +0,147 → +0,147 |
+| S0 | 517 → 517 | -0,049 → -0,049 | -0,098 → -0,098 | 395 → 394 | -0,035 → -0,035 → -0,036 |
+| S1 | 75 → 75 | -0,132 → -0,132 | -0,186 → -0,186 | 49 → 49 | -0,286 → -0,286 → -0,287 |
+| S2 | 87 → 87 | -0,137 → -0,137 | -0,191 → -0,191 | 87 → 86 | -0,101 → -0,102 → -0,108 |
+| S3 | 217 → 217 | -0,048 → -0,048 | -0,096 → -0,096 | 161 → 161 | -0,064 → -0,064 → -0,064 |
+| S4 | 44 → 44 | +0,072 → +0,072 | +0,027 → +0,027 | 38 → 38 | +0,062 → +0,062 → +0,062 |
+| A-L | 116 → 116 | -0,150 → -0,150 | -0,237 → -0,237 | 94 → 94 | -0,172 → -0,172 → -0,172 |
+| A-L+ | 49 → 49 | -0,110 → -0,110 | -0,199 → -0,199 | 48 → 48 | -0,103 → -0,103 → -0,103 |
+| A-S | 208 → 208 | -0,079 → -0,079 | -0,177 → -0,177 | 173 → 173 | -0,037 → -0,037 → -0,040 |
+| A-S+ | 59 → 59 | -0,174 → -0,174 | -0,276 → -0,276 | 46 → 46 | -0,172 → -0,172 → -0,172 |
+| B-L-mm200 | 28 → 28 | -0,239 → -0,239 | -0,333 → -0,333 | 26 → 26 | -0,291 → -0,291 → -0,291 |
+| B-L-mm200s | 29 → 29 | +0,168 → +0,168 | +0,076 → +0,076 | 29 → 29 | +0,161 → +0,161 → +0,160 |
+| B-L-mm50 | 109 → 109 | +0,009 → +0,009 | -0,084 → -0,084 | 83 → 83 | +0,092 → +0,092 → +0,092 |
+| B-S-mm200 | 35 → 35 | -0,269 → -0,269 | -0,378 → -0,378 | 35 → 35 | -0,262 → -0,262 → -0,263 |
+| B-S-mm200s | 24 → 24 | -0,483 → -0,483 | -0,597 → -0,597 | 24 → 24 | -0,475 → -0,475 → -0,476 |
+| B-S-mm50 | 107 → 107 | -0,039 → -0,039 | -0,138 → -0,138 | 83 → 83 | -0,054 → -0,054 → -0,056 |
+| C-L | 131 → 131 | +0,095 → +0,095 | +0,021 → +0,021 | 101 → 101 | +0,003 → +0,003 → +0,003 |
+| C-L+ | 83 → 83 | +0,038 → +0,038 | -0,038 → -0,038 | 75 → 75 | +0,002 → +0,002 → +0,002 |
+| C-S | 67 → 67 | -0,107 → -0,107 | -0,183 → -0,183 | 52 → 52 | -0,121 → -0,121 → -0,121 |
+| C-S+ | 44 → 44 | +0,009 → +0,009 | -0,061 → -0,061 | 31 → 31 | +0,141 → +0,140 → +0,140 |
+| D-L | 97 → 97 | -0,207 → -0,207 | -0,301 → -0,301 | 79 → 79 | -0,316 → -0,316 → -0,316 |
+| D-L+ | 63 → 63 | -0,243 → -0,243 | -0,332 → -0,332 | 56 → 56 | -0,292 → -0,292 → -0,292 |
+| D-S | 45 → 45 | -0,114 → -0,114 | -0,212 → -0,212 | 34 → 34 | -0,104 → -0,105 → -0,105 |
+| D-S+ | 29 → 29 | -0,044 → -0,044 | -0,134 → -0,134 | 20 → 20 | +0,044 → +0,044 → +0,043 |
+
+Risque (S4, L7, C-L, D-S) :
+- capital historique, pire baisse et durée de baisse : inchangés ;
+- simulations : probabilité d'une baisse de 20 % déplacée de 2,6 points au plus (S4 à 2 % : 14,3 → 11,7 %), ruine à
+  5 % de 1,3 point au plus (S4 : 6,2 → 4,9 %) ;
+- trades par historique simulé : S4 29 à 63, L7 63 à 99, C-L 115 à 148, D-S 42 à 48 ;
+- Kelly exact : S4 6,0 %, L7 17,6 %, C-L 7,6 %, D-S 0 %, et 0 % pour les quatre sur la borne basse.
+
+Papier : R identique pour les 20 plans. R avec financement de 6 plans clos décalé de 0,005 R au plus (taux horaires et
+présence partielle).
+
+### Pourquoi les chiffres bougent si peu
+Aucune correction ne touche le R du backtest :
+- le backtest n'a pas d'ordre limite ;
+- le financement n'entre que dans le résultat « avec financement » et dans le signal de L6 ;
+- les autres changements portent sur la simulation du risque et sur la présentation.
+
+Le verdict reste donc celui d'avant : **aucune stratégie n'a démontré d'avantage exploitable.**
+
+### Limites restantes
+- Financement : taux horaires Deribit (avant novembre 2025) non conservés, total journalier réparti également. Mode de
+  paiement exact non confirmé par la documentation consultée (Kraken : l'horodatage est le début de la période ; pages
+  d'aide Kraken et Deribit inaccessibles), d'où la convention prudente sur les bougies tenues en partie.
+- Suivi de tendance avec financement : les jours au financement inconnu sont sautés (variation reportée sur le jour
+  suivant, sans financement).
+- Ordre limite dont l'ouverture est déjà au-delà du stop : plan annulé, pas une petite perte immédiate. Sur un marché
+  ouvert en continu, ce cas suppose un plan créé avec le prix déjà au-delà de son stop.
+- Kelly : calculé avec une espérance supposée connue, ce qui surestime le bon niveau de risque.

@@ -35,7 +35,7 @@ Coinbase. Rien n'est corrigé ni remplacé : le résultat est dans `data/etat.js
 | `h4/btc_h4_AAAA-MM.csv` | Coinbase, heures agrégées (secours : Kraken) | Bougies de 4 heures depuis 2017 |
 | `eurusd.csv` | Banque centrale européenne | Taux de référence, différé |
 | `financement_kraken.csv` | Kraken Futures | Financement réel du contrat perpétuel, un an glissant puis cumulé |
-| `financement_kraken_h.csv` | Kraken Futures | Financement heure par heure, 120 jours (conditions des plans) |
+| `financement_kraken_h.csv` | Kraken Futures | Financement heure par heure depuis le 18 juil. 2026, cumulé (conditions des plans, financement du mode papier) |
 | `financement_deribit.csv` | Deribit | Financement réel du contrat perpétuel depuis 2019 |
 | `derives_instantane.csv` | Kraken Futures, Deribit | Relevé instantané : intérêt ouvert, financement, options (puts/calls, échéance principale) |
 | `kraken_contrat.csv` | Kraken Futures | Marges, levier maximum et frais réels du contrat PF_XBTUSD |
@@ -55,7 +55,9 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
   Corrigé le 28 nov. 2026 : avant, le backtest lisait la valeur du jour même, ce qui flattait S4 (+0,24 R par trade
   au lieu de +0,07 R).
 - Stop et objectif dans la même bougie : on compte le stop.
-- Frais et glissement déduits. Financement réel quand il existe, jamais supposé.
+- Frais et glissement déduits. Financement réel quand il existe, jamais supposé : un jour de moins de 24 taux
+  horaires est inconnu ; une bougie où la position n'est présente qu'en partie compte le financement s'il est payé,
+  jamais s'il est reçu (depuis le 30 nov. 2026).
 - Trades regroupés par épisodes ; intervalles de confiance par bootstrap de blocs.
 - Deux moitiés d'historique, puis sélection année par année : tests **pseudo** hors échantillon. Les règles et leurs
   paramètres ont été conçus en 2026 en voyant tout l'historique ; seul le mode papier est hors échantillon.
@@ -76,8 +78,9 @@ Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fia
 un risque fixe de 0,5 %, 1 %, 2 % et 5 % du capital par trade, en euros sur le dépôt Kraken de 500 € (les plafonds de
 perte de 5 €, 10 € et 25 € par trade décidés le 30 nov. 2026 valent 1 %, 2 % et 5 %) :
 capital final, rendement annuel, pire baisse, plus longue période sous un sommet, 2 000 historiques alternatifs
-(épisodes tirés au sort) avec cas défavorable, probabilité d'une baisse de 20 % et de 50 %, taille de position et
-levier nécessaire, critère de Kelly et sa borne basse. Aucun levier n'est recommandé.
+(autant d'épisodes entiers que dans le passé, tirés au sort ; le nombre de trades varie et il est affiché) avec cas
+défavorable, probabilité d'une baisse de 20 % et de 50 %, taille de position et levier nécessaire, critère de Kelly
+(approximation m/E[R²] et maximum exact de E[log(1 + f·R)]) et sa borne basse. Aucun levier n'est recommandé.
 
 ## Mode papier
 Deux registres de plans, rejoués heure par heure par `papier.py` (résultat net de frais et de glissement) :
@@ -110,8 +113,10 @@ par le robot sur les seules bougies closes) ; les plans peuvent indiquer leur `s
 (colonnes facultatives, dans l'en-tête de `papier/plans.csv` depuis le 29 nov. 2026, vides sur les lignes
 antérieures, ce qui ne change pas leur empreinte ; une ligne ne doit jamais avoir plus de champs que l'en-tête). Le
 rapport papier sépare les plans de Claude créés avant et après la méthode 3.2 (stop d'au moins 1 ATR). Le rapport de
-backtest classe chaque stratégie (abandonnée, dégradée, exploratoire, prometteuse, en papier, validée hors
-échantillon) avec des seuils écrits dans `backtest.py`.
+backtest classe chaque stratégie (abandonnée, dégradée, exploratoire, prometteuse, en papier, significative au
+backtest, validée hors échantillon) avec des seuils écrits dans `backtest.py`. « Validée hors échantillon » ne
+s'obtient que par le critère papier ci-dessous ; un avantage au backtest, même au test global, reste « dans
+l'échantillon » (corrigé le 30 nov. 2026).
 
 Critère de passage en réel (`rapport/papier.md`) : bilans à 30, 60 et 100 plans comptés clos, puis tous les 50 ;
 un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entièrement au-dessus de 0 R, avec au moins
@@ -144,7 +149,11 @@ retournement et la condition éliminatoire du short (support, financement en dir
   (chaque trade de S4, L7 et C-L rejoué par le moteur papier). Inspirés de Freqtrade, portés sur ce moteur.
 - **Disponibilité au moment du signal** : la section « Qualité des données » du relevé compare l'heure de première
   collecte à l'heure de décision supposée par le backtest.
-- Audit et choix (Freqtrade, NautilusTrader) : `AUDIT.md`. Décisions, périodes de conception et expérience
+- **Validation du test global** : `audit/validation_spa.py` (seconde implémentation du Reality Check et du SPA,
+  taux de rejet sur données synthétiques ; résultats dans `AUDIT.md`), en partie rejouée par les tests du dépôt.
+- **Archives** : avant un changement du moteur, les rapports et manifestes publiés sont copiés dans
+  `rapport/archives/` et ne sont plus modifiés.
+- Audit et choix (Freqtrade, NautilusTrader), audit du moteur du 30 nov. 2026 : `AUDIT.md`. Décisions, périodes de conception et expérience
   prospective préinscrite : `JOURNAL.md`.
 
 ## Lancer à la main
