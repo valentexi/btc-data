@@ -12,3 +12,4 @@ SC030,2026-11-26T06:39:06,claude,7,56000,64500,32,46,22,Signal 30 : Analyse BTC 
 SC032,2026-11-26T22:05,claude (signal 32),7,56500,63500,35,43,22,Analyse BTC du 26 nov. à 23 h 03 (Paris) ; prix de marque Kraken 60 610 $
 SC034,2026-11-30T00:12,claude (signal 34),7,56500,63500,33,45,22,Analyse BTC du 30 nov. à 1 h 10 (Paris) ; Kraken 60 042 $
 SV20261130,2026-11-30T06:45,veille du 30 nov,7,58000,62000,38,37,25,"Veille du 30 nov. à 7 h 45 (Paris) ; prix de marque Kraken 60 075 $ à 6 h 40 UTC ; biais −7 ; demi-volatilité à 7 jours ≈ 3,2 %"
+SV20261201,2026-12-01T06:43,veille du 1er déc,7,58500,62000,37,40,23,"Veille du 1er déc. à 7 h 45 (Paris) ; prix de marque Kraken 60 235 $ à 6 h 40 UTC ; biais −6 ; demi-volatilité à 7 jours ≈ 3,1 % ; P020 expiré sans entrée"
