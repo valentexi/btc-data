@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-01T06:44:22+00:00",
+  "execution_utc": "2026-12-01T06:45:11+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -398,7 +398,7 @@
       }
     ],
     "revisions": {
-      "btc_jour.csv": 168,
+      "btc_jour.csv": 192,
       "financement_deribit.csv": 5,
       "h1_recent.csv": 269,
       "h4/btc_h4_2026-11.csv": 90
