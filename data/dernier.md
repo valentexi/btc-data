@@ -1,4 +1,4 @@
-# Dernier relevé BTC (01/12/2026 06:45 UTC)
+# Dernier relevé BTC (01/12/2026 06:46 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,7 +16,7 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 62 943 € (68 570 $) | -13,2 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-01 à 06:44 UTC) : 0,0163 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0085 % (positif : les longs paient les shorts) ; Deribit : -0,0004 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-01 à 06:45 UTC) : 0,0163 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0087 % (positif : les longs paient les shorts) ; Deribit : -0,0004 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-11-30 : 0,0049 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0039 % (positif : les longs paient les shorts)
 - Intérêt ouvert sur le contrat Kraken : 2 263 BTC (relevé du 2026-12-01)
 - Volatilité implicite (DVOL) : 52,3 le 2026-11-30
@@ -98,7 +98,7 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-01 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-11-30 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-11-30 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-01 00:00 | 0.11 j | à jour | (Coinbase, heures agrégées) |
+| h4 | historique | ok | 2026-12-01 00:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
 | h1_kraken | historique | ok | 2026-12-01 05:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-11-30 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-01 | 0 j | à jour | (Deribit) |
