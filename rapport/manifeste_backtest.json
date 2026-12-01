@@ -1,8 +1,8 @@
 {
- "code": "8a6a87d612058ac415f937d7402052a9a55e0532",
+ "code": "691d0efb054c10040a6ed689d664b2c7e5cbd99f",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "80031dcf64bad196ae86631d5aeebef2f562acf53d42e28e0e7632c837d2281b",
+  "data/btc_jour.csv": "573b52d41d6c9e84345b5ea247e854e2672d3fb78774951ac26c8aafaa4297fa",
   "data/financement_deribit.csv": "ab8a4dadf32c916f22a973d4f09e58ebe3cadaf08cddb975c2ad66465d49cc54",
   "data/financement_kraken.csv": "fbd535aa4283912435deafce05961ec7f90e823ad7f562591559cb7793e44a9b",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
@@ -123,20 +123,20 @@
   "data/h4/btc_h4_2026-08.csv": "5ece7c78e3c66051d9c1073e7d713110041d34f1713e865f2fa59886bfab2602",
   "data/h4/btc_h4_2026-09.csv": "1cba2a43232d6a7d9bbe482af8a977168fc6719d4f3c99609ad304f534ba5a0b",
   "data/h4/btc_h4_2026-10.csv": "1e7ffd7020880f5ffd1a564405d455f4d53ebd9b194af122a0014709445a3bc3",
-  "data/h4/btc_h4_2026-11.csv": "332a91585d92381e5f0aaa1c15301dd0212d64ac305c3c3460fa3985e79df928",
-  "data/h4/btc_h4_2026-12.csv": "1b1f46e5edc45f6077b5dfc3dc833a687a28d972c46c06568b87d39140a9ba70",
-  "data/macro.csv": "9e80fd3b9106978c79622d5a39922972506349eecd23ada7c6676aa3e0ddb05d",
+  "data/h4/btc_h4_2026-11.csv": "70176d92592b05116874ca60f8b252b3367d7152a59932c2702b21572714efa8",
+  "data/h4/btc_h4_2026-12.csv": "69ef33f201ec9453c9be4826e541f31c0f169154757d01c7e5b1efa1c74cd67a",
+  "data/macro.csv": "25f873201952a81cc9f298b6609f1ad27ab9b110441d761c925a3882fd89bf4f",
   "data/onchain.csv": "e74d31ee9c334ce4a6e8aacf0cf9aa196d26387b9e44e32dc1f4ed4c2d39324d",
   "data/peur_avidite.csv": "1ebbe0278740bf25d6d8a07c0a7f62ecff5700682eba8bc37e173465346a6752",
   "papier/resultats.csv": "324aea4e0ab91ada75f6b689b33d998c0bf2d5c5c92f86f716071d1bcd9d938a"
  },
- "empreinte_resultat": "4383ff2992eacf5e2a5a9882e94c5f035e0386f4f1f347ef2aa28882f6fd2bf5",
+ "empreinte_resultat": "a1537e7d17eeb448efdb1ddf1a704459b24c00e78ea86a7070993c801d632f27",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "f6c2a8d66e4a",
+ "identifiant": "01acc07e352b",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
