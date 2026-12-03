@@ -1,9 +1,9 @@
-# Backtest BTC, version 2 (02/12/2026 06:43 UTC)
+# Backtest BTC, version 2 (03/12/2026 04:24 UTC)
 
-Identifiant de reproduction : `cf36111eaebd` (code 9ee8f78, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `cc1f8f2baf7f` (code 71936db, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
-**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
+**AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,96).
 
 - 31 règles ou configurations testées, dont 26 avec assez de trades pour conclure (au moins 30 trades et 10 épisodes).
 - **Aucune configuration n'a d'avantage statistique démontré après frais.**
@@ -14,7 +14,7 @@ Identifiant de reproduction : `cf36111eaebd` (code 9ee8f78, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-02 (21 728 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-03 (21 734 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -97,8 +97,8 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 
 | Règle | haussier calme | haussier agité | baissier calme | baissier agité |
 |---|---|---|---|---|
-| *Référence long (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | +0,00 R (1182) | -0,00 R (1107) | -0,03 R (709) |
-| *Référence short (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | -0,10 R (1182) | -0,02 R (1107) | -0,07 R (709) |
+| *Référence long (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | +0,00 R (1182) | -0,00 R (1107) | -0,03 R (710) |
+| *Référence short (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | -0,10 R (1182) | -0,02 R (1107) | -0,07 R (710) |
 | L0 Référence : long chaque lundi | -0,07 R (186) | +0,20 R (84) | -0,05 R (173) | -0,04 R (44) |
 | L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,14 R (160) |
 | L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,14 R (159) |
@@ -135,14 +135,14 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 - Un régime où une règle perd nettement est une condition où il vaut mieux ne pas la suivre.
 
 ## Test global : la meilleure règle bat-elle le hasard des tests multiples ?
-Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3623 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
+Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3624 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
 
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
-| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,83) | 145 | +0,16 R | p = 0,773 | p = 0,799 |
-| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,36) | 145 | +0,12 R | p = 0,973 | p = 0,966 |
-| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,83) | 145 | +0,16 R | p = 0,810 | p = 0,967 |
-| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,36) | 145 | +0,12 R | p = 0,984 | p = 1,000 |
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,82) | 145 | +0,16 R | p = 0,752 | p = 0,801 |
+| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,976 | p = 0,970 |
+| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,82) | 145 | +0,16 R | p = 0,788 | p = 0,962 |
+| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,35) | 145 | +0,12 R | p = 0,985 | p = 0,998 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
 
@@ -163,7 +163,7 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
 | S2 Short en avidité extrême (Fear & Greed ≥ 80) | pas d'avantage démontré |  |  | exploratoire |
 | S3 Short chaque lundi sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
-| S4 Short quand le biais mécanique est ≤ −5 | pas d'avantage démontré |  | 1 clos, +1,52 R, 0 ouvert(s) | en papier |
+| S4 Short quand le biais mécanique est ≤ −5 | pas d'avantage démontré |  | 1 clos, +1,52 R, 1 ouvert(s) | en papier |
 | A-L Long sur rejet d'un support (plus bas de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
 | A-L+ Long sur rejet d'un support (plus bas de 20 jours), dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
 | A-S Short sur rejet d'une résistance (plus haut de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
@@ -236,12 +236,12 @@ Capital 500 € (dépôt Kraken). Plafonds de perte par trade décidés le 30 no
 | Short | -0,06 R sur 385 | -0,31 R sur 101 |
 
 ## Le biais mécanique prédit-il la suite ?
-Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-11-24. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
+Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-11-25. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
 
 | Biais | Jours | Épisodes | Variation à 7 jours | Médiane | Hausse | À 14 jours | Écart à la moyenne | Intervalle à 95 % de l'écart |
 |---|---|---|---|---|---|---|---|---|
-| ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,7 % à +1,1 % |
-| −4 à −2 | 688 | 55 | -0,0 % | -0,1 % | 49 % | +0,4 % | -0,8 % | -2,2 % à +0,3 % |
+| ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,8 % à +1,0 % |
+| −4 à −2 | 689 | 55 | -0,0 % | -0,1 % | 49 % | +0,4 % | -0,8 % | -2,2 % à +0,3 % |
 | −1 à +1 (neutre) | 1200 | 74 | +1,2 % | +0,5 % | 53 % | +2,4 % | +0,3 % | -0,5 % à +1,2 % |
 | +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,6 % à +1,1 % |
 | ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,1 % |
@@ -290,10 +290,10 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 ## Suivi de tendance sans stop, sans levier
 | Stratégie | Période | Rendement annuel | Pire baisse | Temps en position | Détenir sur la même période |
 |---|---|---|---|---|---|
-| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-01 | +41,2 % | -70,7 % | 56 % | +41,8 % |
-| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-01 | +23,4 % | -65,5 % | 59 % | +37,3 % |
-| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-01 | -18,3 % | -92,1 % | 44 % | +41,8 % |
-| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-01 | -18,5 % | -87,3 % | 41 % | +37,3 % |
+| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-02 | +41,2 % | -70,7 % | 56 % | +41,6 % |
+| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-02 | +23,4 % | -65,5 % | 59 % | +37,0 % |
+| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-02 | -18,2 % | -92,1 % | 44 % | +41,6 % |
+| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-02 | -18,3 % | -87,3 % | 41 % | +37,0 % |
 
 ## Limites
 - Les définitions mécaniques approchent les configurations de la méthode ; elles ne reproduisent pas le jugement d'une analyse (choix des niveaux, lecture des flux, actualité).
@@ -307,9 +307,9 @@ Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce 
 
 | Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
 |---|---|---|---|---|
-| 2025-01-01 | 312693 | 0 | 2904 | 0 |
-| 2026-02-05 | 355479 | 0 | 3279 | 0 |
-| 2026-10-03 | 381159 | 0 | 3564 | 0 |
+| 2025-01-02 | 312800 | 0 | 2904 | 0 |
+| 2026-02-06 | 355586 | 0 | 3284 | 0 |
+| 2026-10-04 | 381266 | 0 | 3564 | 0 |
 
 - **Aucune fuite détectée** sur 37 séries.
 
