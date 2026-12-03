@@ -85,28 +85,37 @@ def corps_entree(x: dict, fx: float, dernier_prix: float | None, quand: pd.Times
     ident, sens = x["id"], x["sens"]
     t_decl = _t(x.get("t_declenche"))
     t_ent = _t(x.get("t_entree"))
+    regle = x.get("registre") == "regle"
     stop, obj1, obj2 = _f(x.get("stop")), _f(x.get("obj1")), _f(x.get("obj2"))
+    if regle:                                  # règles mécaniques : niveaux calculés par le robot à l'entrée
+        stop = stop or _f(x.get("stop_calcule"))
+        obj2 = obj2 or _f(x.get("obj2_calcule"))
     prevue = _f(x.get("entree_prevue"))
     E = _f(x.get("prix_entree")) or prevue or dernier_prix
+    nom = f"règle {x.get('strategie') or x.get('configuration') or ''} · {ident}".replace("  ", " ") if regle else ident
     if x["etat"] == "déclenché, entrée à la prochaine bougie":
-        titre = f"BTC · {ident} déclenché : {sens}"
+        titre = f"BTC · {nom} déclenché : {sens}"
         tete = (f"{DESTINATAIRE} Plan **{ident}** ({sens}) **déclenché** par la clôture du {paris(t_decl)} (Paris). "
                 "Entrée théorique à l'ouverture de la bougie qui commence.")
     else:
         retard = (quand - t_ent).total_seconds() / 3600 if t_ent is not None else 0
-        titre = f"BTC · {ident} : entrée papier ({sens})"
+        titre = f"BTC · {nom} : entrée papier ({sens})"
         tete = (f"{DESTINATAIRE} Plan **{ident}** ({sens}) **entré en papier** le {paris(t_ent)} (Paris) à "
                 f"{prix(E, fx)}." + (f" Il y a {nb(retard, 0)} h : trop tard pour suivre en réel." if retard > 2 else ""))
     L = [tete, ""]
+    if regle:
+        L += ["Plan d'une **règle mécanique** (étalon suivi d'office par le robot), pas un plan de Claude : "
+              "aucune analyse ne l'a validé.", ""]
     if dernier_prix:
         L.append(f"- Dernier prix connu (clôture horaire) : {prix(dernier_prix, fx)}")
     if prevue:
         L.append(f"- Entrée prévue au plan : {prix(prevue, fx)}")
     if stop and E:
         objectifs = " puis ".join(prix(o, fx) for o in (obj1, obj2) if o)
-        taille, qte = _taille(prevue or E, stop, _f(x.get("risque_eur")) or 2.5, fx)
+        risque = 10.0 if regle else (_f(x.get("risque_eur")) or 2.5)   # règle : exemple au plafond « moyenne »
+        taille, qte = _taille(prevue or E, stop, risque, fx)
         L.append(f"- Stop : {prix(stop, fx)} ; objectifs : {objectifs}")
-        L.append(f"- Perte au stop prévue {eur(_f(x.get('risque_eur')) or 2.5, 2)} : taille ≈ {eur(taille)}, soit "
+        L.append(f"- Perte au stop {'(exemple) ' if regle else 'prévue '}{eur(risque, 2)} : taille ≈ {eur(taille)}, soit "
                  f"{nb(qte, 4)} BTC ; levier choisi à l'ordre (x2 : marge ≈ {eur(taille / 2)} ; x5 : ≈ {eur(taille / 5)}), "
                  "liquidation au moins deux fois plus loin que le stop, **marge isolée**")
     ratio = _f(x.get("stop_atr"))
@@ -127,7 +136,8 @@ def corps_entree(x: dict, fx: float, dernier_prix: float | None, quand: pd.Times
 def corps_sortie(x: dict, fx: float) -> tuple[str, str]:
     R, e = _f(x.get("R")), _f(x.get("eur"))
     res = f"{R:+.2f} R".replace(".", ",") + (f" ({eur(e, 2)})" if e is not None else "")
-    titre = f"BTC · {x['id']} clos : {x['motif']}, {res}"
+    nom = f"règle {x.get('strategie') or ''} · {x['id']}".replace("  ", " ") if x.get("registre") == "regle" else x["id"]
+    titre = f"BTC · {nom} clos : {x['motif']}, {res}"
     corps = (f"{DESTINATAIRE} Plan **{x['id']}** ({x['sens']}) **clos** le {paris(_t(x.get('t_sortie')))} (Paris) : "
              f"{x['motif']}, {res}. Entrée papier à {prix(_f(x.get('prix_entree')), fx)}."
              f"\n\nCompté au critère : {x.get('compte') or 'non'}"
@@ -141,7 +151,8 @@ def main(client=None) -> int:
         return 0
     quand = maintenant()
     R = pd.read_csv(RESULTATS, dtype=str).fillna("")
-    R = R[R["registre"] == "claude"]
+    # Plans de Claude et, depuis le 3 déc. 2026, plans des règles S4, L7 et CL (étalon) : une issue à l'entrée et à la sortie.
+    R = R[R["registre"].isin(["claude", "regle"])]
     deja = pd.read_csv(ALERTES, dtype=str).fillna("") if os.path.exists(ALERTES) else \
         pd.DataFrame(columns=["cle", "envoye_utc", "issue", "mode"])
     faits = {r["cle"]: r for _, r in deja.iterrows()}

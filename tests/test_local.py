@@ -341,6 +341,13 @@ def test_papier_v3():
     titre, corps = alertes.corps_entree(x, 1.1, 63000.0, pd.Timestamp("2030-01-01T00:20", tz="UTC"))
     verifier("alerte : titre et ordres", "P9 déclenché" in titre and "marge isolée" in corps and "0,5 %" in corps
              and outils.prix(63100, 1.1) in corps and "@valentexi" in corps, titre)
+    xr = {"id": "S4-2030-01-01", "sens": "short", "etat": "ouvert", "t_entree": "2030-01-01 00:00",
+          "prix_entree": "58862", "stop": "", "obj2": "", "stop_calcule": "61216.5", "obj2_calcule": "55036",
+          "risque_eur": "2.5", "registre": "regle", "strategie": "S4", "detail": ""}
+    titre_r, corps_r = alertes.corps_entree(xr, 1.1, 58900.0, pd.Timestamp("2030-01-01T00:20", tz="UTC"))
+    verifier("alerte : plan d'une règle signalé comme étalon",
+             "règle S4" in titre_r and "règle mécanique" in corps_r and outils.prix(61216.5, 1.1) in corps_r
+             and "(exemple)" in corps_r, titre_r)
 
 
 # -------------------------------------------------------------- 4. collecte

@@ -1,0 +1,47 @@
+name: Métronome
+
+# GitHub ne tient pas les lancements programmés de « Collecte BTC » : du 30 nov. au 3 déc. 2026, un à trois passages
+# programmés par jour sur les 24 attendus, avec des trous de plus de 20 heures. Les alertes arrivaient donc avec un
+# jour de retard, ou pas du tout (événement de plus de 48 h ignoré).
+#
+# Ce métronome lance « Collecte BTC » une fois par heure pendant un peu moins de cinq heures, puis se relance
+# lui-même. Le jeton du dépôt (GITHUB_TOKEN) a le droit de lancer un workflow par workflow_dispatch : aucun jeton
+# personnel n'est nécessaire. Ses propres lancements programmés ne servent qu'à le redémarrer si la chaîne casse.
+# Dépôt public : les minutes de GitHub Actions sont gratuites.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 */4 * * *"               # redémarrage de secours, si la chaîne s'est arrêtée
+
+permissions:
+  actions: write                         # lancer « Collecte BTC » et se relancer
+
+concurrency:
+  group: metronome                       # un seul métronome à la fois (un autre attend, au plus)
+  cancel-in-progress: false
+
+jobs:
+  battre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Lancer la collecte toutes les heures
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if gh api -X POST "repos/$REPO/actions/workflows/collecte.yml/dispatches" -f ref=main; then
+              echo "$(date -u +%H:%M) collecte lancée ($i/5)"
+            else
+              echo "$(date -u +%H:%M) échec du lancement ($i/5), nouvel essai dans une heure"
+            fi
+            sleep 3420                     # 57 minutes ; le métronome suivant relance aussitôt
+          done
+      - name: Se relancer
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$REPO/actions/workflows/metronome.yml/dispatches" -f ref=main
