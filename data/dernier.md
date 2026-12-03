@@ -1,4 +1,4 @@
-# Dernier relevé BTC (03/12/2026 06:46 UTC)
+# Dernier relevé BTC (03/12/2026 18:51 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 302 € (68 720 $) | -14,4 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-03 à 06:46 UTC) : 0,0039 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0283 % (positif : les longs paient les shorts) ; Deribit : -0,0024 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-03 à 18:50 UTC) : 0,0131 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0036 % (positif : les longs paient les shorts) ; Deribit : -0,0333 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-02 : 0,0058 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0046 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 515 BTC (relevé du 2026-12-03)
+- Intérêt ouvert sur le contrat Kraken : 2 190 BTC (relevé du 2026-12-03)
 - Volatilité implicite (DVOL) : 51,2 le 2026-12-02
-- Options Deribit, rapport puts/calls : 0,80 en positions ouvertes, 2,09 en volume sur 24 h (relevé du 2026-12-03)
-- Échéance d'options la plus chargée : 2026-12-25, 175 612 BTC en positions ouvertes, « max pain » à 64 480 € (70 000 $)
+- Options Deribit, rapport puts/calls : 0,83 en positions ouvertes, 1,84 en volume sur 24 h (relevé du 2026-12-03)
+- Échéance d'options la plus chargée : 2026-12-25, 177 146 BTC en positions ouvertes, « max pain » à 64 480 € (70 000 $)
 - Fear & Greed : 13 le 2026-12-03, 11 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,12 le 2026-12-02
 
@@ -30,7 +30,7 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 - Sept derniers jours : 11-26 -3, 11-27 -4, 11-28 -2, 11-29 -3, 11-30 -3, 12-01 -3, 12-02 -5
 - Règles mécaniques suivies en papier : **S4 active** (short quand le biais mécanique est ≤ −5). Quand une règle est active, son plan est inscrit d'office dans `papier/plans_regles.csv` (signaux suivis depuis la clôture du 2026-11-15, une position à la fois par règle).
 - Règle CL (long sur cassure en clôture du plus haut des 20 jours, suivie en papier depuis le 2026-11-28) : pas de signal à cette clôture.
-- **Régime de marché (bougie de 4 h du 2026-12-03 00:00 UTC) : baissier agité** (tendance : clôture de la veille face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».
+- **Régime de marché (bougie de 4 h du 2026-12-03 12:00 UTC) : baissier agité** (tendance : clôture de la veille face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».
 
 Supports majeurs (définition de la méthode), clôture du 2026-12-02 à 54 216 € (58 857 $) :
 
@@ -56,12 +56,12 @@ Supports majeurs (définition de la méthode), clôture du 2026-12-02 à 54 216
 ## Six dernières bougies de 4 heures terminées (heure de début, UTC ; Paris = UTC + 1 h en hiver)
 | Début (UTC) | Ouverture | Plus haut | Plus bas | Clôture |
 |---|---|---|---|---|
-| 2026-12-02 04:00 | 59 788 $ | 60 217 $ | 59 606 $ | 55 376 € (60 116 $) |
-| 2026-12-02 08:00 | 60 113 $ | 60 672 $ | 59 502 $ | 55 228 € (59 955 $) |
-| 2026-12-02 12:00 | 59 955 $ | 60 085 $ | 59 142 $ | 54 936 € (59 638 $) |
 | 2026-12-02 16:00 | 59 638 $ | 60 138 $ | 59 263 $ | 55 023 € (59 733 $) |
 | 2026-12-02 20:00 | 59 733 $ | 59 780 $ | 58 715 $ | 54 216 € (58 857 $) |
 | 2026-12-03 00:00 | 58 857 $ | 59 565 $ | 58 857 $ | 54 622 € (59 298 $) |
+| 2026-12-03 04:00 | 59 298 $ | 59 375 $ | 55 763 $ | 51 637 € (56 057 $) |
+| 2026-12-03 08:00 | 56 057 $ | 56 355 $ | 52 033 $ | 48 261 € (52 393 $) |
+| 2026-12-03 12:00 | 52 398 $ | 54 729 $ | 50 730 $ | 50 298 € (54 603 $) |
 
 ## Contrat perpétuel Kraken PF_XBTUSD (barème lu le 2026-12-03)
 - Marge initiale 10,0 %, marge de maintenance 5,0 %, levier maximum x10.
@@ -91,15 +91,15 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | Source | Nature | Lancement | Dernière donnée | Âge | Fraîcheur | Remarque |
 |---|---|---|---|---|---|---|
 | prix | historique | ok | 2026-12-02 | 1 j | à jour | (Coinbase) |
-| eurusd | différée | ok | 2026-12-02 | 1 j | à jour | (BCE) |
+| eurusd | différée | ok | 2026-12-03 | 0 j | à jour | (BCE) |
 | financement | historique | ok | 2026-12-02 | 1 j | à jour | (Kraken Futures) |
 | derives | instantanée | ok | 2026-12-03 | 0 j | à jour | (Kraken Futures, Deribit) |
 | dvol | historique | ok | 2026-12-02 | 1 j | à jour | (Deribit) |
 | peur_avidite | historique | ok | 2026-12-03 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-02 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans) |
 | onchain | différée | ok | 2026-12-02 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-03 00:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-03 05:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-03 12:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-03 17:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-02 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-03 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-03 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers) |
@@ -111,15 +111,15 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 | Fichier | Lignes | Période | Doublons | Trous (récents) | Bougies incohérentes | Sauts | Hors bornes | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | prix | 3623 | 2017-01-01 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
-| h4 | 21734 | 2017-01-01 → 2026-12-03 00:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-09-19 → 2026-12-03 05:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-09-19 → 2026-12-03 05:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h4 | 21737 | 2017-01-01 → 2026-12-03 12:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
+| h1_kraken | 1799 | 2026-09-19 → 2026-12-03 17:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-09-19 → 2026-12-03 17:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 386 | 2025-11-12 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 3318 | 2026-07-18 → 2026-12-03 06:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 3330 | 2026-07-18 → 2026-12-03 18:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2773 | 2019-05-01 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2080 | 2021-03-24 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3224 | 2018-02-01 → 2026-12-03 | 0 | 4 (0) | 0 |  |  | à vérifier |
-| eurusd | 2539 | 2017-01-02 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
+| eurusd | 2540 | 2017-01-02 → 2026-12-03 | 0 | 0 (0) | 0 |  |  | ok |
 | macro | 2531 | 2017-01-03 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
 | onchain | 3623 | 2017-01-01 → 2026-12-02 | 0 | 0 (0) | 0 |  |  | ok |
 

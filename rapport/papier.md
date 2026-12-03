@@ -1,10 +1,10 @@
-# Mode papier (03/12/2026 06:46 UTC)
+# Mode papier (03/12/2026 18:51 UTC)
 
-Identifiant de reproduction : `ed9b58805f78` (code 7eb6227, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `c6879db67347` (code eb84a52, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-03 05:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-03 17:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-03 05:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-03 17:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 19. Entrés : 5 (clos 5, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 14. Abandonnés (condition non remplie) : 0.
@@ -23,19 +23,19 @@ S4 : short quand le biais mécanique est ≤ −5. L7 : long quand il est ≥ +5
 
 CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backtest telle quelle, long quand la clôture journalière casse le plus haut des 20 jours précédents ; stop 1,5 % sous le niveau cassé (distance entre 1,5 % et 6 %, sinon pas de trade), moitié à 1,2 R, reste à 2,4 R, 5 jours au plus. Seule configuration avec un plateau de sensibilité au stop, sans avantage démontré au test global : suivie pour accumuler des trades, pas parce qu'elle est validée.
 
-- S4 : 1 clos, 100 % gagnants, +1,52 R par trade, +1,52 R au total (3,81 €) ; ouverts 1.
+- S4 : 2 clos, 100 % gagnants, +1,52 R par trade, +3,05 R au total (7,62 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
 - CL : aucun plan clos ; ouverts 0.
-- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 1. Pour mémoire, long systématique à chaque plan de Claude -0,55 R, short systématique +0,48 R.
+- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 2. Pour mémoire, long systématique à chaque plan de Claude -0,55 R, short systématique +0,59 R.
 
 ## Largeur des stops face à la volatilité
 Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée) : à 1, le stop est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici ne change les résultats ni le critère. Repère : stop d'au moins 1,0 ATR.
 
-- Plans entrés : 7, dont 3 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,72 R sur 3, stop large +0,48 R sur 3. Trop peu de plans pour conclure : à relire au premier bilan.
+- Plans entrés : 7, dont 3 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,72 R sur 3, stop large +0,74 R sur 4. Trop peu de plans pour conclure : à relire au premier bilan.
 
 | Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S4-2026-12-02 | règle | short | ouvert | en cours | +0,83 R | 4,00 % | 1,80 % | 2,22 | 0,90 R | 0,30 R |
+| S4-2026-12-02 | règle | short | clos | objectif | +1,52 R | 4,00 % | 1,80 % | 2,22 | 2,95 R | 0,30 R |
 | P019 | Claude | short | clos | objectif 1 puis durée | +0,91 R | 2,54 % | 1,69 % | 1,50 | 2,01 R | 0,52 R |
 | P018 | Claude | short | clos | stop | -1,00 R | 1,85 % | 2,22 % | 0,83 ⚠ | 0,17 R | 1,78 R |
 | P015 | Claude | short | clos | stop | -1,00 R | 2,17 % | 2,81 % | 0,77 ⚠ | 0,57 R | 2,18 R |
@@ -55,41 +55,41 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 | Claude · régime baissier agité à la création | 4 | -0,31 R | -1,25 R | 0 |
 | Claude · créés avant la méthode 3.2 (29 nov. 2026) | 4 | -0,31 R | -1,25 R | 0 |
 | Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) | 0 | n.d. | n.d. | 0 |
-| Règle S4 | 1 | +1,52 R | +1,52 R | 1 |
-| Règle S4 · entrées en semaine | 1 | +1,52 R | +1,52 R | 1 |
+| Règle S4 | 2 | +1,52 R | +3,05 R | 0 |
+| Règle S4 · entrées en semaine | 2 | +1,52 R | +3,05 R | 0 |
 | Règle L7 | 0 | n.d. | n.d. | 0 |
 | Règle CL | 0 | n.d. | n.d. | 0 |
 
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 16. Résolues : 9 (comptées : 9). En cours : 7.
+- Enregistrées : 16. Résolues : 10 (comptées : 10). En cours : 6.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 42 % (au hasard : 33 %).
-- Score de Brier moyen : 0,53 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
-- L'issue jugée la plus probable s'est réalisée dans 67 % des cas.
+- Score de Brier moyen : 0,52 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
+- L'issue jugée la plus probable s'est réalisée dans 70 % des cas.
 
 | Issue | Probabilité moyenne annoncée | Fréquence observée |
 |---|---|---|
-| baissier | 34 % | 56 % |
-| neutre | 44 % | 44 % |
+| baissier | 34 % | 50 % |
+| neutre | 44 % | 50 % |
 | haussier | 22 % | 0 % |
 
 | Série | Résolues comptées | Indépendantes | Probabilité donnée à l'issue | Brier |
 |---|---|---|---|---|
-| analyses à la demande | 9 | 2 | 42 % | 0,53 |
+| analyses à la demande | 10 | 2 | 42 % | 0,52 |
 | veille quotidienne | 0 | 0 |  |  |
 
 - Prévisions indépendantes (qui ne se recouvrent pas) parmi les comptées résolues : 2. **Aucune conclusion avant 20 prévisions comptées résolues.**
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
-| SV20261203 | 2026-12-03 06:44 | 2026-12-10 06:44 | 51 124 € (55 500 $) et 54 348 € (59 000 $) | 35 % / 43 % / 22 % | en cours | 54 622 € (59 298 $) | haussier (provisoire) |  | oui |
-| SV20261202 | 2026-12-02 06:41 | 2026-12-09 06:41 | 53 427 € (58 000 $) et 56 651 € (61 500 $) | 36 % / 42 % / 22 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
-| SV20261201 | 2026-12-01 06:43 | 2026-12-08 06:43 | 53 887 € (58 500 $) et 57 111 € (62 000 $) | 37 % / 40 % / 23 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
-| SV20261130 | 2026-11-30 06:45 | 2026-12-07 06:45 | 53 427 € (58 000 $) et 57 111 € (62 000 $) | 38 % / 37 % / 25 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
-| SC034 | 2026-11-30 00:12 | 2026-12-07 00:12 | 52 045 € (56 500 $) et 58 493 € (63 500 $) | 33 % / 45 % / 22 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
-| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 52 045 € (56 500 $) et 58 493 € (63 500 $) | 35 % / 43 % / 22 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
-| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 584 € (56 000 $) et 59 414 € (64 500 $) | 32 % / 46 % / 22 % | en cours | 54 622 € (59 298 $) | neutre (provisoire) |  | oui |
+| SV20261203 | 2026-12-03 06:44 | 2026-12-10 06:44 | 51 124 € (55 500 $) et 54 348 € (59 000 $) | 35 % / 43 % / 22 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SV20261202 | 2026-12-02 06:41 | 2026-12-09 06:41 | 53 427 € (58 000 $) et 56 651 € (61 500 $) | 36 % / 42 % / 22 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SV20261201 | 2026-12-01 06:43 | 2026-12-08 06:43 | 53 887 € (58 500 $) et 57 111 € (62 000 $) | 37 % / 40 % / 23 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SV20261130 | 2026-11-30 06:45 | 2026-12-07 06:45 | 53 427 € (58 000 $) et 57 111 € (62 000 $) | 38 % / 37 % / 25 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SC034 | 2026-11-30 00:12 | 2026-12-07 00:12 | 52 045 € (56 500 $) et 58 493 € (63 500 $) | 33 % / 45 % / 22 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 52 045 € (56 500 $) et 58 493 € (63 500 $) | 35 % / 43 % / 22 % | en cours | 50 298 € (54 603 $) | baissier (provisoire) |  | oui |
+| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 584 € (56 000 $) et 59 414 € (64 500 $) | 32 % / 46 % / 22 % | résolu | 54 622 € (59 298 $) | neutre | 46 % | oui |
 | SC028 | 2026-11-25 17:23 | 2026-12-02 17:23 | 50 663 € (55 000 $) et 57 111 € (62 000 $) | 33 % / 47 % / 20 % | résolu | 54 936 € (59 638 $) | neutre | 47 % | oui |
 | SC026 | 2026-11-24 10:16 | 2026-12-01 10:16 | 51 584 € (56 000 $) et 58 954 € (64 000 $) | 30 % / 50 % / 20 % | résolu | 55 844 € (60 625 $) | neutre | 50 % | oui |
 | SC025 | 2026-11-23 15:20 | 2026-11-30 15:20 | 54 348 € (59 000 $) et 61 717 € (67 000 $) | 28 % / 50 % / 22 % | résolu | 54 620 € (59 295 $) | neutre | 50 % | oui |
@@ -133,7 +133,7 @@ Aucune modification détectée sur les 39 lignes enregistrées (`papier/registre
 ## Détail des plans des règles
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S4-2026-12-02 | 2026-12-03T00:00 | 2026-12-03 04:23 | short | ouvert | 2026-12-03 00:00 à 54 221 € (58 862 $) |  | en cours | +0,83 R | 2,07 € | S4 | contrat Kraken |
+| S4-2026-12-02 | 2026-12-03T00:00 | 2026-12-03 04:23 | short | clos | 2026-12-03 00:00 à 54 221 € (58 862 $) | 2026-12-03 09:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 | S4-2026-11-15 | 2026-11-16T00:00 | 2026-11-16 06:16 | short | clos | 2026-11-16 00:00 à 60 164 € (65 314 $) | 2026-11-20 15:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 
 Un plan « ouvert » affiche son résultat provisoire à la dernière clôture. Résultats hors financement quand celui de Kraken n'est pas encore publié pour la période.
