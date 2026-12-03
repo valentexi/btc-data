@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-03T19:01:03+00:00",
+  "execution_utc": "2026-12-03T19:57:04+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-12-03 12:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.13,
+      "age_jours": 0.16,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1800,
+      "lignes": 1799,
       "derniere_date": "2026-12-03 18:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.0,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -172,8 +172,8 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1800,
-        "debut": "2026-09-19 19:00",
+        "lignes": 1799,
+        "debut": "2026-09-19 20:00",
         "fin": "2026-12-03 18:00",
         "doublons": 0,
         "desordre": 0,
@@ -189,8 +189,8 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1800,
-        "debut": "2026-09-19 19:00",
+        "lignes": 1799,
+        "debut": "2026-09-19 20:00",
         "fin": "2026-12-03 18:00",
         "doublons": 0,
         "desordre": 0,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1800,
-      "debut": "2026-09-19 19:00",
+      "heures": 1799,
+      "debut": "2026-09-19 20:00",
       "fin": "2026-12-03 18:00",
-      "moyen": 0.00012742284590296803,
-      "median_abs": 0.00012144424236021356,
-      "p95_abs": 0.000396689620791435,
+      "moyen": 0.0001274528118945529,
+      "median_abs": 0.00012149324714327836,
+      "p95_abs": 0.0003966967963928924,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [

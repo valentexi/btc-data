@@ -1,12 +1,12 @@
 {
- "code": "74d4b624d821e7fe39268a53cadb0f1307741561",
+ "code": "cfc94e36ce91afe67467ff121f78efba48b860df",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "931a4879d9f3f7015d01db07b9bd741f761192616c5175e0ee5ec46ffbac8de4",
   "data/financement_kraken.csv": "4437a2046d46be5fbb0d19adb608c4bb24979b98fbbfd5fc29cf9037df631271",
   "data/financement_kraken_h.csv": "a2821653759d6e7ad94eb66524a794ea3e1315aaa940ffc99721842eaeefc52a",
-  "data/h1_kraken.csv": "b9bfdc4023a79305607096833cfce104107ab10114ac702762fe1a680471242f",
-  "data/h1_recent.csv": "75cd4ef4828419ed2dd1e46b8c0b83be3a6b3590fcad388e835725306b0b2b1f",
+  "data/h1_kraken.csv": "e595383f39b1e6de3fc247fe92be6e7d8af61e4af5c33674cec45803a86d80f6",
+  "data/h1_recent.csv": "a0fd6f460ab9aaa2272a272d358713e757910823ff7f814ab7459c27a8667ae4",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -137,13 +137,13 @@
   "papier/resultats.csv": "6ed57e13679fcd4c52d20e55618f304c57fdc19e9bc9b8a64a9ee8acf59ee56c",
   "papier/scenarios.csv": "0b568d65f0dc01b94c0fb51b6ec90e014486eb88dbccd4fc911ea75acca50b91"
  },
- "empreinte_resultat": "ca3a672ba7e2d1ae3a0e77eb9bc14490ecc8983498564f7a027daa48ed195aa9",
+ "empreinte_resultat": "acd2e997662686d08d8975397089fe9fc84b705e54c6242095e1a8e41ed9e54b",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "19ba2a1a8a47",
+ "identifiant": "fcc69fb5a56d",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-03T19:01:03.826820+00:00",
+  "maintenant_utc": "2026-12-03T19:57:04.383311+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
