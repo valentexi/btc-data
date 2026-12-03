@@ -124,8 +124,14 @@ un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entiè
 
 ## Alertes
 `alertes.py` ouvre une issue GitHub quand un plan de Claude se déclenche (ordres à vérifier, taille pour la perte au stop
-prévue par le plan), la commente et la ferme à la sortie, et signale toute modification du registre. Notification sur le
-téléphone avec l'appli GitHub (notifications activées pour ce dépôt). N'envoie rien hors de GitHub Actions.
+prévue par le plan), la commente et la ferme à la sortie, et signale toute modification du registre. Depuis le 3 déc. 2026,
+les plans des règles S4, L7 et CL ont aussi leur issue, signalés comme étalon. Notification sur le téléphone avec l'appli
+GitHub (notifications activées pour ce dépôt). N'envoie rien hors de GitHub Actions. Un événement détecté plus de 48 h
+après coup est enregistré sans alerte.
+
+`.github/workflows/metronome.yml` lance « Collecte BTC » toutes les heures (GitHub ne tenait qu'un à trois de ses
+lancements programmés par jour, avec des trous de plus de 20 heures) et se relance seul ; ses propres lancements
+programmés, toutes les 4 heures, ne servent qu'à le redémarrer. Jeton du dépôt, aucun jeton personnel.
 
 ## Lecture mécanique dans le relevé
 `regles.py` calcule, pour `data/dernier.md` : le biais mécanique du jour (cinq familles du backtest), l'état des
