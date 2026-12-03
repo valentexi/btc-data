@@ -1,12 +1,12 @@
 {
- "code": "2a61fd53b047a4c3508d9c98a931b3b095c2eb3c",
+ "code": "ec5148461baecb617faed27280ee083fdee112fd",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "931a4879d9f3f7015d01db07b9bd741f761192616c5175e0ee5ec46ffbac8de4",
   "data/financement_kraken.csv": "4437a2046d46be5fbb0d19adb608c4bb24979b98fbbfd5fc29cf9037df631271",
-  "data/financement_kraken_h.csv": "36ed6d59e89699c42d6d341450d1bc7ebec769ca5a4134d1e4dc8b5684f63ba2",
-  "data/h1_kraken.csv": "d06736ff116af5660523101253037d61b216339cc5b0f70ce2ed7a62fd25d83a",
-  "data/h1_recent.csv": "7d0eeaeb1dca58e2b7d64609f30d3d561991d179dc49f381d65eb22a40fca129",
+  "data/financement_kraken_h.csv": "dd7c4e06f1f8137aab663be15390004791da2905ba2d7edeb57e1b5dbd7211c0",
+  "data/h1_kraken.csv": "8ea0bb7b1fb83b933b709513d4e7cc3ccb4ff51c2bf228b68c8b8f7888801b90",
+  "data/h1_recent.csv": "0704acbfc614b9795fe6e56f5b0120d9804dc31fb9e9cb789074b28b1c09b8a6",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -137,13 +137,13 @@
   "papier/resultats.csv": "6ed57e13679fcd4c52d20e55618f304c57fdc19e9bc9b8a64a9ee8acf59ee56c",
   "papier/scenarios.csv": "0b568d65f0dc01b94c0fb51b6ec90e014486eb88dbccd4fc911ea75acca50b91"
  },
- "empreinte_resultat": "9cbe4c400d74a3495255054584f22cae517ff006e730c58fb410ca2be0b28433",
+ "empreinte_resultat": "b77d1def4c74e7e0b942a2e16b84767101300f214d387bf68e02f27ceb49816a",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "32293f1d66bc",
+ "identifiant": "c5e9b192eecd",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-03T22:48:18.952995+00:00",
+  "maintenant_utc": "2026-12-03T23:45:28.308138+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
