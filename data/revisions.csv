@@ -690,3 +690,6 @@ collecte_utc,fichier,date,colonne,ancien,nouveau
 2026-12-01T23:15:35Z,h4/btc_h4_2026-11.csv,2026-11-30 16:00,volume_btc,2961.746722,2961.6350659199998
 2026-12-02T06:42:35Z,financement_deribit.csv,2026-11-28,taux_8h_pct,-9.405641033e-06,-9.814581947957305e-06
 2026-12-02T06:42:35Z,financement_deribit.csv,2026-11-28,releves,24.0,23.0
+2026-12-03T04:52:15Z,financement_deribit.csv,2026-11-29,taux_8h_pct,-0.001646943786,-0.001716450547213734
+2026-12-03T04:52:15Z,financement_deribit.csv,2026-11-29,cumul_jour_pct,-0.004940831357,-0.004934795323239484
+2026-12-03T04:52:15Z,financement_deribit.csv,2026-11-29,releves,24.0,23.0
