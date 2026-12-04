@@ -1,13 +1,13 @@
-# Mode papier (04/12/2026 16:07 UTC)
+# Mode papier (04/12/2026 16:08 UTC)
 
-Identifiant de reproduction : `23e41c5a6e5c` (code ce2c107, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `39cd7f35e6e2` (code 3b0079e, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-04 15:00 UTC.
 
 Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-04 15:00 UTC.
 
 ## Plans de Claude
-- Enregistrés : 19. Entrés : 5 (clos 5, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 14. Abandonnés (condition non remplie) : 0.
+- Enregistrés : 20. Entrés : 5 (clos 5, ouverts 0). En attente : 1. Expirés ou annulés sans entrée : 14. Abandonnés (condition non remplie) : 0.
 - **Comptés au critère** (enregistrés avant leur entrée, jamais modifiés) : 4 clos, 25 % gagnants, -0,31 R par trade, -1,25 R au total (-3,12 €). Ouverts et comptés : 0.
 - Hors critère : P001 (enregistré après l'entrée).
 - Tous les plans entrés, pour mémoire : 5 clos, 20 % gagnants, -0,45 R par trade, -2,25 R au total (-5,62 €), intervalle à 95 % -0,45 R à -0,45 R.
@@ -44,6 +44,9 @@ Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant
 | P007 | Claude | short | clos | durée | -0,16 R | 2,50 % | 2,64 % | 0,95 ⚠ | 0,65 R | 0,81 R |
 | P001 | Claude | long | clos | stop | -1,00 R | 3,94 % | 1,65 % | 2,38 | 0,21 R | 1,02 R |
 
+Plans en attente (entrée prévue, ATR actuel) :
+- P021 (short) : stop 4,66 %, ATR 4 h 4,57 %, soit 1,02 ATR.
+
 ## Par configuration et par jour d'entrée
 Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premier bilan (30 plans) : avec quelques plans par ligne, ces moyennes ne veulent rien dire.
 
@@ -64,7 +67,7 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 18. Résolues : 11 (comptées : 11). En cours : 7.
+- Enregistrées : 19. Résolues : 11 (comptées : 11). En cours : 8.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 42 % (au hasard : 33 %).
 - Score de Brier moyen : 0,53 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
 - L'issue jugée la plus probable s'est réalisée dans 64 % des cas.
@@ -84,6 +87,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
+| SC037 | 2026-12-04 16:07 | 2026-12-11 16:07 | 44 334 € (48 000 $) et 50 799 € (55 000 $) | 30 % / 47 % / 23 % | en cours | 47 158 € (51 058 $) | neutre (provisoire) |  | oui |
 | SV20261204 | 2026-12-04 06:41 | 2026-12-11 06:41 | 45 257 € (49 000 $) et 50 337 € (54 500 $) | 38 % / 40 % / 22 % | en cours | 47 158 € (51 058 $) | neutre (provisoire) |  | oui |
 | SC036 | 2026-12-03 18:52 | 2026-12-10 18:52 | 44 334 € (48 000 $) et 51 261 € (55 500 $) | 30 % / 45 % / 25 % | en cours | 47 158 € (51 058 $) | neutre (provisoire) |  | oui |
 | SV20261203 | 2026-12-03 06:44 | 2026-12-10 06:44 | 51 261 € (55 500 $) et 54 493 € (59 000 $) | 35 % / 43 % / 22 % | en cours | 47 158 € (51 058 $) | baissier (provisoire) |  | oui |
@@ -104,7 +108,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 | SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 264 € (62 000 $) et 62 667 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 56 155 € (60 799 $) | baissier | 45 % | oui |
 
 ## Intégrité du registre
-Aucune modification détectée sur les 42 lignes enregistrées (`papier/registre.csv`).
+Aucune modification détectée sur les 44 lignes enregistrées (`papier/registre.csv`).
 
 ## Annulations
 - P009 : demandée pour 2026-11-18T14:51, effective le 2026-11-18 18:49 UTC (Gain/risque au dernier objectif 1,49 frais compris (sous 1,5) : remplacé par P010 (objectif 2 à 61 800 $)).
@@ -113,6 +117,7 @@ Aucune modification détectée sur les 42 lignes enregistrées (`papier/registre
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P021 | 2026-12-04T16:07 | 2026-12-04 16:08 | short | en attente du déclencheur |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P020 | 2026-11-30T00:12 | 2026-11-30 00:13 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | clos | 2026-11-27 04:00 à 56 656 € (61 341 $) | 2026-11-29 20:00 | objectif 1 puis durée | +0,91 R | 2,29 € | oui | D-S | contrat Kraken |
 | P018 | 2026-11-25T17:23 | 2026-11-25 17:24 | short | clos | 2026-11-25 18:00 à 55 048 € (59 600 $) | 2026-11-26 00:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
