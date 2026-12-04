@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-04T22:27:43+00:00",
+  "execution_utc": "2026-12-04T22:34:23+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,7 +79,7 @@
       "derniere_date": "2026-12-04 16:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.1,
+      "age_jours": 0.11,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
