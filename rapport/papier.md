@@ -1,10 +1,10 @@
-# Mode papier (04/12/2026 22:34 UTC)
+# Mode papier (04/12/2026 23:31 UTC)
 
-Identifiant de reproduction : `25eab60a7dc2` (code 932f09e, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `68501a4381e0` (code 3764d9c, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-04 21:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-04 22:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-04 21:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-04 22:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 20. Entrés : 5 (clos 5, ouverts 0). En attente : 1. Expirés ou annulés sans entrée : 14. Abandonnés (condition non remplie) : 0.
@@ -26,7 +26,7 @@ CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backte
 - S4 : 3 clos, 100 % gagnants, +1,52 R par trade, +4,57 R au total (11,43 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
 - CL : aucun plan clos ; ouverts 0.
-- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 3. Pour mémoire, long systématique à chaque plan de Claude -0,57 R, short systématique +0,59 R.
+- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 3. Pour mémoire, long systématique à chaque plan de Claude -0,57 R, short systématique +0,64 R.
 
 ## Largeur des stops face à la volatilité
 Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée) : à 1, le stop est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici ne change les résultats ni le critère. Repère : stop d'au moins 1,0 ATR.
