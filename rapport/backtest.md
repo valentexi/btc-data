@@ -1,4 +1,4 @@
-# Backtest BTC, version 2 (04/12/2026 06:42 UTC)
+# Backtest BTC, version 2 (04/12/2026 06:43 UTC)
 
 Identifiant de reproduction : `b17ccacffdf8` (code aeca3bb, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
