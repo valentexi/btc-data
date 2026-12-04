@@ -1,10 +1,10 @@
-# Mode papier (04/12/2026 18:46 UTC)
+# Mode papier (04/12/2026 19:43 UTC)
 
-Identifiant de reproduction : `6ca805efbcc6` (code 190988a, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `777ccb39b43f` (code df217d2, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-04 17:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-04 18:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-04 17:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-04 18:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 20. Entrés : 5 (clos 5, ouverts 0). En attente : 1. Expirés ou annulés sans entrée : 14. Abandonnés (condition non remplie) : 0.
@@ -23,19 +23,19 @@ S4 : short quand le biais mécanique est ≤ −5. L7 : long quand il est ≥ +5
 
 CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backtest telle quelle, long quand la clôture journalière casse le plus haut des 20 jours précédents ; stop 1,5 % sous le niveau cassé (distance entre 1,5 % et 6 %, sinon pas de trade), moitié à 1,2 R, reste à 2,4 R, 5 jours au plus. Seule configuration avec un plateau de sensibilité au stop, sans avantage démontré au test global : suivie pour accumuler des trades, pas parce qu'elle est validée.
 
-- S4 : 2 clos, 100 % gagnants, +1,52 R par trade, +3,05 R au total (7,62 €) ; ouverts 1.
+- S4 : 3 clos, 100 % gagnants, +1,52 R par trade, +4,57 R au total (11,43 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
 - CL : aucun plan clos ; ouverts 0.
-- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 2. Pour mémoire, long systématique à chaque plan de Claude -0,55 R, short systématique +0,59 R.
+- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 3. Pour mémoire, long systématique à chaque plan de Claude -0,55 R, short systématique +0,59 R.
 
 ## Largeur des stops face à la volatilité
 Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée) : à 1, le stop est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici ne change les résultats ni le critère. Repère : stop d'au moins 1,0 ATR.
 
-- Plans entrés : 8, dont 3 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,72 R sur 3, stop large +0,74 R sur 4. Trop peu de plans pour conclure : à relire au premier bilan.
+- Plans entrés : 8, dont 3 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,72 R sur 3, stop large +0,90 R sur 5. Trop peu de plans pour conclure : à relire au premier bilan.
 
 | Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S4-2026-12-03 | règle | short | ouvert | en cours | +1,18 R | 4,00 % | 3,73 % | 1,07 | 1,31 R | 0,37 R |
+| S4-2026-12-03 | règle | short | clos | objectif | +1,52 R | 4,00 % | 3,73 % | 1,07 | 1,87 R | 0,37 R |
 | S4-2026-12-02 | règle | short | clos | objectif | +1,52 R | 4,00 % | 1,80 % | 2,22 | 2,95 R | 0,30 R |
 | P019 | Claude | short | clos | objectif 1 puis durée | +0,91 R | 2,54 % | 1,69 % | 1,50 | 2,01 R | 0,52 R |
 | P018 | Claude | short | clos | stop | -1,00 R | 1,85 % | 2,22 % | 0,83 ⚠ | 0,17 R | 1,78 R |
@@ -59,8 +59,8 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 | Claude · régime baissier agité à la création | 4 | -0,31 R | -1,25 R | 0 |
 | Claude · créés avant la méthode 3.2 (29 nov. 2026) | 4 | -0,31 R | -1,25 R | 0 |
 | Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) | 0 | n.d. | n.d. | 0 |
-| Règle S4 | 2 | +1,52 R | +3,05 R | 1 |
-| Règle S4 · entrées en semaine | 2 | +1,52 R | +3,05 R | 1 |
+| Règle S4 | 3 | +1,52 R | +4,57 R | 0 |
+| Règle S4 · entrées en semaine | 3 | +1,52 R | +4,57 R | 0 |
 | Règle L7 | 0 | n.d. | n.d. | 0 |
 | Règle CL | 0 | n.d. | n.d. | 0 |
 
@@ -141,7 +141,7 @@ Aucune modification détectée sur les 44 lignes enregistrées (`papier/registre
 ## Détail des plans des règles
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S4-2026-12-03 | 2026-12-04T00:00 | 2026-12-04 00:42 | short | ouvert | 2026-12-04 00:00 à 48 742 € (52 773 $) |  | en cours | +1,18 R | 2,94 € | S4 | contrat Kraken |
+| S4-2026-12-03 | 2026-12-04T00:00 | 2026-12-04 00:42 | short | clos | 2026-12-04 00:00 à 48 742 € (52 773 $) | 2026-12-04 18:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 | S4-2026-12-02 | 2026-12-03T00:00 | 2026-12-03 04:23 | short | clos | 2026-12-03 00:00 à 54 366 € (58 862 $) | 2026-12-03 09:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 | S4-2026-11-15 | 2026-11-16T00:00 | 2026-11-16 06:16 | short | clos | 2026-11-16 00:00 à 60 325 € (65 314 $) | 2026-11-20 15:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 
