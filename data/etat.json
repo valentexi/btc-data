@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-04T00:42:20+00:00",
+  "execution_utc": "2026-12-04T01:39:20+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -59,7 +59,7 @@
       "ok": true,
       "lignes": 2532,
       "derniere_date": "2026-12-03",
-      "note": "(Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans)",
+      "note": "(Trésor américain, CBOE, Yahoo Finance)",
       "nature": "différée",
       "age_jours": 1,
       "fraicheur": "à jour"
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-03 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.07,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-03 23:00",
+      "derniere_date": "2026-12-04 00:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.03,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-20 01:00",
-        "fin": "2026-12-03 23:00",
+        "debut": "2026-09-20 02:00",
+        "fin": "2026-12-04 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-20 01:00",
-        "fin": "2026-12-03 23:00",
+        "debut": "2026-09-20 02:00",
+        "fin": "2026-12-04 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3336,
+        "lignes": 3337,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-04 00:00",
+        "fin": "2026-12-04 01:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-20 01:00",
-      "fin": "2026-12-03 23:00",
-      "moyen": 0.00012805123944455504,
+      "debut": "2026-09-20 02:00",
+      "fin": "2026-12-04 00:00",
+      "moyen": 0.0001280963224596617,
       "median_abs": 0.00012201657471822003,
       "p95_abs": 0.00039686431192322843,
       "max_abs": 0.00299708243226382
@@ -399,10 +399,10 @@
     ],
     "revisions": {
       "btc_jour.csv": 216,
-      "financement_deribit.csv": 10,
+      "financement_deribit.csv": 12,
       "h1_recent.csv": 337,
       "h4/btc_h4_2026-11.csv": 113,
-      "macro.csv": 18
+      "macro.csv": 38
     },
     "anomalies": 0,
     "a_verifier": 3

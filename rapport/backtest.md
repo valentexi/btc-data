@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (04/12/2026 00:42 UTC)
+# Backtest BTC, version 2 (04/12/2026 01:39 UTC)
 
-Identifiant de reproduction : `803a2318cd9b` (code 73e75cd, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `9bc9b62136d6` (code b9a7252, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,96).
@@ -163,7 +163,7 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
 | S2 Short en avidité extrême (Fear & Greed ≥ 80) | pas d'avantage démontré |  |  | exploratoire |
 | S3 Short chaque lundi sous la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
-| S4 Short quand le biais mécanique est ≤ −5 | pas d'avantage démontré |  | 2 clos, +1,52 R, 0 ouvert(s) | en papier |
+| S4 Short quand le biais mécanique est ≤ −5 | pas d'avantage démontré |  | 2 clos, +1,52 R, 1 ouvert(s) | en papier |
 | A-L Long sur rejet d'un support (plus bas de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
 | A-L+ Long sur rejet d'un support (plus bas de 20 jours), dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
 | A-S Short sur rejet d'une résistance (plus haut de 20 jours) | pas d'avantage démontré |  |  | exploratoire |
