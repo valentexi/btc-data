@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (05/12/2026 21:23 UTC)
+# Backtest BTC, version 2 (05/12/2026 22:20 UTC)
 
-Identifiant de reproduction : `cb523e0430fc` (code 5a8922b, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `45d86b316903` (code 5f3c843, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
