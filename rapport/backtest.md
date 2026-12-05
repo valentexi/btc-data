@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (05/12/2026 11:53 UTC)
+# Backtest BTC, version 2 (05/12/2026 12:50 UTC)
 
-Identifiant de reproduction : `9444c4e32ea4` (code a14de2f, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `750d62b98542` (code 358124f, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -14,12 +14,12 @@ Identifiant de reproduction : `9444c4e32ea4` (code a14de2f, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-05 (21 747 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-05 (21 748 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
 - Avec financement réel : résultat sur les seuls trades dont le financement est connu (Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. Aucun financement n'est supposé quand il manque.
-- Moitiés : avant et après le 2021-12-18. Coûts dégradés : frais doublés, glissement triplé.
+- Moitiés : avant et après le 2021-12-19. Coûts dégradés : frais doublés, glissement triplé.
 - Hypothèses d'exécution (`simulation.HYPOTHESES`, modifiables par variable d'environnement) : glissement des ordres au marché sans stop (entrée à l'ouverture, sortie en fin de durée) 0,00 % (optimiste : spread non collecté) ; ordre limite : exécuté dès que le prix touche le niveau (optimiste) ; rempli en cours de bougie : objectifs de cette bougie ignorés, stop compté (le prix a forcément franchi le niveau avant un stop situé au-delà) ; rempli à l'ouverture (ouverture déjà meilleure que le niveau) : bougie entière, comme une entrée au marché ; stop et objectif dans la même bougie : stop compté.
 - Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain (Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction (28 nov. 2026), S4 et L7 ne profitent plus d'une information que l'on n'aurait pas eue.
 - Verdicts : « candidat » exige un intervalle entièrement positif, deux moitiés positives, mieux que la référence et un résultat encore positif avec des coûts dégradés.
@@ -41,7 +41,7 @@ Stop 4 %, objectif 6,5 %, 7 jours au plus, sortie unique.
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | 75 | 34 | 36 % | -0,13 R | -0,32 R à +0,07 R | -0,07 R | -0,29 R sur 49 (contre -0,29 R sans) | -0,07 R | -0,26 R | -0,19 R | pas d'avantage démontré |
 | S2 Short en avidité extrême (Fear & Greed ≥ 80) | 87 | 16 | 33 % | -0,14 R | -0,37 R à +0,20 R | -0,07 R | -0,11 R sur 86 (contre -0,14 R sans) | -0,17 R | -0,02 R | -0,19 R | pas d'avantage démontré |
 | S3 Short chaque lundi sous la moyenne 200 jours | 218 | 52 | 43 % | -0,04 R | -0,18 R à +0,09 R | -0,07 R | -0,05 R sur 162 (contre -0,06 R sans) | +0,02 R | -0,08 R | -0,09 R | pas d'avantage démontré |
-| S4 Short quand le biais mécanique est ≤ −5 | 46 | 20 | 50 % | +0,14 R | -0,27 R à +0,44 R | -0,07 R | +0,14 R sur 40 (contre +0,13 R sans) | -0,08 R | +0,20 R | +0,09 R | pas d'avantage démontré |
+| S4 Short quand le biais mécanique est ≤ −5 | 47 | 20 | 51 % | +0,16 R | -0,26 R à +0,49 R | -0,07 R | +0,14 R sur 40 (contre +0,13 R sans) | -0,08 R | +0,23 R | +0,12 R | pas d'avantage démontré |
 
 ## Configurations de la méthode, en bougies de 4 heures
 Entrée à l'ouverture de la bougie qui suit le signal. Stop derrière l'extrême des 3 dernières bougies (entre 1,5 % et 6 % ; au-delà, pas de trade). Moitié de la position sortie à 1,2 R, stop ramené à l'entrée, reste à 2,4 R, 5 jours au plus.
@@ -111,7 +111,7 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | -1,00 R (1) | aucun trade | -0,02 R (34) | -0,20 R (40) |
 | S2 Short en avidité extrême (Fear & Greed ≥ 80) | +0,58 R (7) | -0,20 R (80) | aucun trade | aucun trade |
 | S3 Short chaque lundi sous la moyenne 200 jours | -1,00 R (1) | -0,16 R (3) | -0,04 R (170) | -0,02 R (44) |
-| S4 Short quand le biais mécanique est ≤ −5 | aucun trade | -0,52 R (5) | +0,38 R (13) | +0,14 R (28) |
+| S4 Short quand le biais mécanique est ≤ −5 | aucun trade | -0,52 R (5) | +0,38 R (13) | +0,19 R (29) |
 | A-L Long sur rejet d'un support (plus bas de 20 jours) | +0,04 R (21) | -0,22 R (28) | +0,04 R (32) | -0,36 R (34) |
 | A-L+ Long sur rejet d'un support (plus bas de 20 jours), dans le sens de la moyenne 200 jours | +0,04 R (21) | -0,22 R (28) | aucun trade | aucun trade |
 | A-S Short sur rejet d'une résistance (plus haut de 20 jours) | -0,05 R (60) | -0,02 R (80) | -0,25 R (36) | -0,03 R (24) |
@@ -139,9 +139,9 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
-| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,87) | 151 | +0,16 R | p = 0,757 | p = 0,780 |
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,87) | 151 | +0,16 R | p = 0,758 | p = 0,781 |
 | dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,38) | 145 | +0,12 R | p = 0,985 | p = 0,944 |
-| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,87) | 151 | +0,16 R | p = 0,792 | p = 0,967 |
+| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,87) | 151 | +0,16 R | p = 0,793 | p = 0,966 |
 | dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,38) | 145 | +0,12 R | p = 0,992 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
@@ -199,14 +199,14 @@ Capital 500 € (dépôt Kraken). Plafonds de perte par trade décidés le 30 no
 | 2 % (10 €) | 671 € | +4,2 % | 13,1 % | 982 j | 671 € | 485 € | 5,2 % | 0,0 % | 50,0 % (50,0 %) |
 | 5 % (25 €) | 973 € | +9,8 % | 30,1 % | 982 j | 973 € | 439 € | 79,0 % | 2,1 % | 125,0 % (125,0 %) ⚠ levier |
 
-**S4 Short quand le biais mécanique est ≤ −5** : 46 trades (20 épisodes), du 2018-02-08 au 2026-12-04 ; +0,14 R par trade, intervalle -0,27 R à +0,44 R. Kelly : approximation m/E[R²] 10,5 %, maximum exact de E[log(1 + f·R)] 11,0 % du capital par trade ; sur la borne basse de l'intervalle : -20,8 % et 0,0 % (aucun niveau de risque n'est démontré profitable). Simulations : 20 épisodes entiers par historique, soit 32 à 64 trades (5 à 95 % des cas).
+**S4 Short quand le biais mécanique est ≤ −5** : 47 trades (20 épisodes), du 2018-02-08 au 2026-12-05 ; +0,16 R par trade, intervalle -0,26 R à +0,49 R. Kelly : approximation m/E[R²] 12,6 %, maximum exact de E[log(1 + f·R)] 13,4 % du capital par trade ; sur la borne basse de l'intervalle : -19,5 % et 0,0 % (aucun niveau de risque n'est démontré profitable). Simulations : 20 épisodes entiers par historique, soit 32 à 65 trades (5 à 95 % des cas).
 
 | Risque par trade | Capital final (historique) | Par an | Pire baisse | Plus longue baisse | Simulations : médiane | 5 % des cas sous | Baisse ≥ 20 % | Ruine | Position médiane (max) |
 |---|---|---|---|---|---|---|---|---|---|
-| 0,5 % (2 €) | 515 € | +0,3 % | 2,9 % | 1196 j | 515 € | 482 € | 0,0 % | 0,0 % | 12,5 % (12,5 %) |
-| 1 % (5 €) | 531 € | +0,7 % | 5,8 % | 1196 j | 529 € | 463 € | 0,1 % | 0,0 % | 25,0 % (25,0 %) |
-| 2 % (10 €) | 560 € | +1,3 % | 11,5 % | 1196 j | 556 € | 428 € | 7,8 % | 0,0 % | 50,0 % (50,0 %) |
-| 5 % (25 €) | 634 € | +2,7 % | 27,0 % | 1198 j | 626 € | 329 € | 72,9 % | 2,6 % | 125,0 % (125,0 %) ⚠ levier |
+| 0,5 % (2 €) | 519 € | +0,4 % | 2,9 % | 1196 j | 518 € | 483 € | 0,0 % | 0,0 % | 12,5 % (12,5 %) |
+| 1 % (5 €) | 539 € | +0,8 % | 5,8 % | 1196 j | 536 € | 467 € | 0,1 % | 0,0 % | 25,0 % (25,0 %) |
+| 2 % (10 €) | 577 € | +1,6 % | 11,5 % | 1196 j | 570 € | 434 € | 7,6 % | 0,0 % | 50,0 % (50,0 %) |
+| 5 % (25 €) | 683 € | +3,6 % | 27,0 % | 1198 j | 667 € | 337 € | 72,5 % | 2,4 % | 125,0 % (125,0 %) ⚠ levier |
 
 **D-S Short sur rebond raté (retour sous un support cassé)** : 45 trades (40 épisodes), du 2017-09-19 au 2026-11-20 ; -0,11 R par trade, intervalle -0,43 R à +0,21 R. Kelly : approximation m/E[R²] -9,3 %, maximum exact de E[log(1 + f·R)] 0,0 % du capital par trade ; sur la borne basse de l'intervalle : -35,2 % et 0,0 % (aucun niveau de risque n'est démontré profitable). Simulations : 40 épisodes entiers par historique, soit 42 à 48 trades (5 à 95 % des cas).
 
@@ -277,7 +277,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 |---|---|---|---|
 | 3 % | -0,12 R (293) | -0,14 R (266) | -0,15 R (264) |
 | 4 % | -0,10 R (261) | -0,12 R (215) | -0,12 R (208) |
-| 6 % | -0,05 R (223) | -0,05 R (160) | -0,04 R (143) |
+| 6 % | -0,06 R (224) | -0,06 R (161) | -0,05 R (144) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
 
@@ -317,7 +317,7 @@ Parité backtest / papier : chaque trade du backtest des règles suivies en papi
 
 | Règle | Trades rejoués | Différents | Exemples |
 |---|---|---|---|
-| S4 | 46 | 0 |  |
+| S4 | 47 | 0 |  |
 | L7 | 80 | 0 |  |
 | C-L | 131 | 0 |  |
 
