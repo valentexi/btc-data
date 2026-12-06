@@ -1,10 +1,10 @@
 {
-  "execution_utc": "2026-12-05T23:17:40+00:00",
+  "execution_utc": "2026-12-06T00:14:44+00:00",
   "sources": {
     "prix": {
       "ok": true,
-      "lignes": 3625,
-      "derniere_date": "2026-12-04",
+      "lignes": 3626,
+      "derniere_date": "2026-12-05",
       "note": "(Coinbase)",
       "nature": "historique",
       "age_jours": 1,
@@ -16,13 +16,13 @@
       "derniere_date": "2026-12-04",
       "note": "(BCE)",
       "nature": "différée",
-      "age_jours": 1,
+      "age_jours": 2,
       "fraicheur": "à jour"
     },
     "financement": {
       "ok": true,
-      "lignes": 388,
-      "derniere_date": "2026-12-04",
+      "lignes": 389,
+      "derniere_date": "2026-12-05",
       "note": "(Kraken Futures)",
       "nature": "historique",
       "age_jours": 1,
@@ -30,8 +30,8 @@
     },
     "derives": {
       "ok": true,
-      "lignes": 22,
-      "derniere_date": "2026-12-05",
+      "lignes": 23,
+      "derniere_date": "2026-12-06",
       "note": "(Kraken Futures, Deribit)",
       "nature": "instantanée",
       "age_jours": 0,
@@ -39,8 +39,8 @@
     },
     "dvol": {
       "ok": true,
-      "lignes": 2082,
-      "derniere_date": "2026-12-04",
+      "lignes": 2083,
+      "derniere_date": "2026-12-05",
       "note": "(Deribit)",
       "nature": "historique",
       "age_jours": 1,
@@ -48,8 +48,8 @@
     },
     "peur_avidite": {
       "ok": true,
-      "lignes": 3226,
-      "derniere_date": "2026-12-05",
+      "lignes": 3227,
+      "derniere_date": "2026-12-06",
       "note": "(alternative.me)",
       "nature": "historique",
       "age_jours": 0,
@@ -61,13 +61,13 @@
       "derniere_date": "2026-12-04",
       "note": "(Trésor américain, CBOE, Yahoo Finance)",
       "nature": "différée",
-      "age_jours": 1,
+      "age_jours": 2,
       "fraicheur": "à jour"
     },
     "onchain": {
       "ok": true,
-      "lignes": 3625,
-      "derniere_date": "2026-12-04",
+      "lignes": 3626,
+      "derniere_date": "2026-12-05",
       "note": "(Coin Metrics, non disponibles : cap_realisee_usd)",
       "nature": "différée",
       "age_jours": 1,
@@ -75,17 +75,17 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21750,
-      "derniere_date": "2026-12-05 16:00",
+      "lignes": 21751,
+      "derniere_date": "2026-12-05 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.14,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-05 22:00",
+      "derniere_date": "2026-12-05 23:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.01,
@@ -93,8 +93,8 @@
     },
     "financement_deribit": {
       "ok": true,
-      "lignes": 2775,
-      "derniere_date": "2026-12-04",
+      "lignes": 2776,
+      "derniere_date": "2026-12-05",
       "note": "(Deribit)",
       "nature": "historique",
       "age_jours": 1,
@@ -102,8 +102,8 @@
     },
     "options": {
       "ok": true,
-      "lignes": 22,
-      "derniere_date": "2026-12-05",
+      "lignes": 23,
+      "derniere_date": "2026-12-06",
       "note": "(Deribit)",
       "nature": "instantanée",
       "age_jours": 0,
@@ -111,8 +111,8 @@
     },
     "contrat_kraken": {
       "ok": true,
-      "lignes": 21,
-      "derniere_date": "2026-12-05",
+      "lignes": 22,
+      "derniere_date": "2026-12-06",
       "note": "(Kraken Futures, barème Europe, particuliers)",
       "nature": "instantanée",
       "age_jours": 0,
@@ -124,7 +124,7 @@
       "derniere_date": "2026-12-04",
       "note": "(Yahoo Finance)",
       "nature": "différée",
-      "age_jours": 1,
+      "age_jours": 2,
       "fraicheur": "à jour"
     }
   },
@@ -132,9 +132,9 @@
     "sources": [
       {
         "source": "prix",
-        "lignes": 3625,
+        "lignes": 3626,
         "debut": "2017-01-01",
-        "fin": "2026-12-04",
+        "fin": "2026-12-05",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21750,
+        "lignes": 21751,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-12-05 16:00",
+        "fin": "2026-12-05 20:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-22 00:00",
-        "fin": "2026-12-05 22:00",
+        "debut": "2026-09-22 01:00",
+        "fin": "2026-12-05 23:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-22 00:00",
-        "fin": "2026-12-05 22:00",
+        "debut": "2026-09-22 01:00",
+        "fin": "2026-12-05 23:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -206,9 +206,9 @@
       },
       {
         "source": "financement_kraken",
-        "lignes": 388,
+        "lignes": 389,
         "debut": "2025-11-12",
-        "fin": "2026-12-04",
+        "fin": "2026-12-05",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3383,
+        "lignes": 3384,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-05 23:00",
+        "fin": "2026-12-06 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -240,9 +240,9 @@
       },
       {
         "source": "financement_deribit",
-        "lignes": 2775,
+        "lignes": 2776,
         "debut": "2019-05-01",
-        "fin": "2026-12-04",
+        "fin": "2026-12-05",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -256,9 +256,9 @@
       },
       {
         "source": "dvol",
-        "lignes": 2082,
+        "lignes": 2083,
         "debut": "2021-03-24",
-        "fin": "2026-12-04",
+        "fin": "2026-12-05",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -273,9 +273,9 @@
       },
       {
         "source": "peur_avidite",
-        "lignes": 3226,
+        "lignes": 3227,
         "debut": "2018-02-01",
-        "fin": "2026-12-05",
+        "fin": "2026-12-06",
         "doublons": 0,
         "desordre": 0,
         "trous": 4,
@@ -323,9 +323,9 @@
       },
       {
         "source": "onchain",
-        "lignes": 3625,
+        "lignes": 3626,
         "debut": "2017-01-01",
-        "fin": "2026-12-04",
+        "fin": "2026-12-05",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-22 00:00",
-      "fin": "2026-12-05 22:00",
-      "moyen": 0.00013286866505748927,
+      "debut": "2026-09-22 01:00",
+      "fin": "2026-12-05 23:00",
+      "moyen": 0.00013288861539922898,
       "median_abs": 0.0001256295896501225,
       "p95_abs": 0.0004155516264327414,
       "max_abs": 0.00299708243226382
@@ -351,9 +351,9 @@
       {
         "fichier": "onchain.csv",
         "retard_suppose_j": 1,
-        "lignes": 21,
-        "confirmees": 21,
-        "delai_median_h": 2.7866666666666666,
+        "lignes": 22,
+        "confirmees": 22,
+        "delai_median_h": 2.4881944444444444,
         "delai_max_h": 9.143611111111111
       },
       {
@@ -367,33 +367,33 @@
       {
         "fichier": "peur_avidite.csv",
         "retard_suppose_j": 0,
-        "lignes": 21,
-        "confirmees": 21,
-        "delai_median_h": -21.810277777777777,
+        "lignes": 22,
+        "confirmees": 22,
+        "delai_median_h": -22.106944444444444,
         "delai_max_h": -17.316666666666666
       },
       {
         "fichier": "financement_kraken.csv",
         "retard_suppose_j": 0,
-        "lignes": 21,
+        "lignes": 22,
         "confirmees": 0,
-        "delai_median_h": 2.189722222222222,
+        "delai_median_h": 1.8930555555555555,
         "delai_max_h": 6.683333333333334
       },
       {
         "fichier": "financement_deribit.csv",
         "retard_suppose_j": 0,
-        "lignes": 20,
+        "lignes": 21,
         "confirmees": 0,
-        "delai_median_h": 2.4881944444444444,
+        "delai_median_h": 2.189722222222222,
         "delai_max_h": 6.683333333333334
       },
       {
         "fichier": "btc_jour.csv",
         "retard_suppose_j": 0,
-        "lignes": 21,
+        "lignes": 22,
         "confirmees": 0,
-        "delai_median_h": 2.189722222222222,
+        "delai_median_h": 1.8930555555555555,
         "delai_max_h": 6.683333333333334
       }
     ],
