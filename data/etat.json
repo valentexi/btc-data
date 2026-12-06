@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-06T03:54:00+00:00",
+  "execution_utc": "2026-12-06T04:02:59+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -75,20 +75,20 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21751,
-      "derniere_date": "2026-12-05 20:00",
+      "lignes": 21752,
+      "derniere_date": "2026-12-06 00:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.16,
+      "age_jours": 0.0,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-06 02:00",
+      "derniere_date": "2026-12-06 03:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.0,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21751,
+        "lignes": 21752,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-12-05 20:00",
+        "fin": "2026-12-06 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-22 04:00",
-        "fin": "2026-12-06 02:00",
+        "debut": "2026-09-22 05:00",
+        "fin": "2026-12-06 03:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-22 04:00",
-        "fin": "2026-12-06 02:00",
+        "debut": "2026-09-22 05:00",
+        "fin": "2026-12-06 03:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3387,
+        "lignes": 3388,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-06 03:00",
+        "fin": "2026-12-06 04:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,10 +340,10 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-22 04:00",
-      "fin": "2026-12-06 02:00",
-      "moyen": 0.00013276036586044873,
-      "median_abs": 0.000125217888395035,
+      "debut": "2026-09-22 05:00",
+      "fin": "2026-12-06 03:00",
+      "moyen": 0.00013263417331399314,
+      "median_abs": 0.00012522780125068245,
       "p95_abs": 0.0004155516264327414,
       "max_abs": 0.00299708243226382
     },
