@@ -723,3 +723,6 @@ collecte_utc,fichier,date,colonne,ancien,nouveau
 2026-12-07T00:57:50Z,financement_deribit.csv,2026-12-03,taux_8h_pct,-0.02483207174,-0.025911144749735434
 2026-12-07T00:57:50Z,financement_deribit.csv,2026-12-03,cumul_jour_pct,-0.07449621522,-0.07449454115548938
 2026-12-07T00:57:50Z,financement_deribit.csv,2026-12-03,releves,24.0,23.0
+2026-12-07T19:01:54Z,onchain.csv,2026-12-05,entrees_plateformes_btc,79739.06954,80005.68299547
+2026-12-07T19:01:54Z,onchain.csv,2026-12-05,sorties_plateformes_btc,81909.40076,81688.29065017
+2026-12-07T19:01:54Z,onchain.csv,2026-12-05,btc_sur_plateformes,2780245.375,2780799.46724887
