@@ -726,3 +726,7 @@ collecte_utc,fichier,date,colonne,ancien,nouveau
 2026-12-07T19:01:54Z,onchain.csv,2026-12-05,entrees_plateformes_btc,79739.06954,80005.68299547
 2026-12-07T19:01:54Z,onchain.csv,2026-12-05,sorties_plateformes_btc,81909.40076,81688.29065017
 2026-12-07T19:01:54Z,onchain.csv,2026-12-05,btc_sur_plateformes,2780245.375,2780799.46724887
+2026-12-07T19:58:42Z,macro.csv,2026-11-27,vix,23.81,23.76
+2026-12-07T19:58:42Z,macro.csv,2026-11-30,vix,21.96,21.85
+2026-12-07T19:58:42Z,macro.csv,2026-12-01,vix,19.26,19.08
+2026-12-07T19:58:42Z,macro.csv,2026-12-02,vix,18.38,18.21
