@@ -1,10 +1,10 @@
-# Mode papier (07/12/2026 23:47 UTC)
+# Mode papier (08/12/2026 00:44 UTC)
 
-Identifiant de reproduction : `65326e2694d7` (code 0d0f65b, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `56fae7f2f888` (code a89d759, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-07 22:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-07 23:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-07 22:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-07 23:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 20. Entrés : 5 (clos 5, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 15. Abandonnés (condition non remplie) : 0.
@@ -86,28 +86,28 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
-| SV20261207 | 2026-12-07 06:41 | 2026-12-14 06:41 | 42 126 € (45 500 $) et 47 218 € (51 000 $) | 38 % / 40 % / 22 % | en cours | 44 108 € (47 641 $) | neutre (provisoire) |  | oui |
-| SV20261206 | 2026-12-06 06:41 | 2026-12-13 06:41 | 37 959 € (41 000 $) et 43 514 € (47 000 $) | 37 % / 41 % / 22 % | en cours | 44 108 € (47 641 $) | haussier (provisoire) |  | oui |
-| SV20261205 | 2026-12-05 06:40 | 2026-12-12 06:40 | 37 497 € (40 500 $) et 44 903 € (48 500 $) | 33 % / 42 % / 25 % | en cours | 44 108 € (47 641 $) | neutre (provisoire) |  | oui |
-| SC037 | 2026-12-04 16:07 | 2026-12-11 16:07 | 44 440 € (48 000 $) et 50 921 € (55 000 $) | 30 % / 47 % / 23 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SV20261204 | 2026-12-04 06:41 | 2026-12-11 06:41 | 45 366 € (49 000 $) et 50 458 € (54 500 $) | 38 % / 40 % / 22 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SC036 | 2026-12-03 18:52 | 2026-12-10 18:52 | 44 440 € (48 000 $) et 51 384 € (55 500 $) | 30 % / 45 % / 25 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SV20261203 | 2026-12-03 06:44 | 2026-12-10 06:44 | 51 384 € (55 500 $) et 54 625 € (59 000 $) | 35 % / 43 % / 22 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SV20261202 | 2026-12-02 06:41 | 2026-12-09 06:41 | 53 699 € (58 000 $) et 56 939 € (61 500 $) | 36 % / 42 % / 22 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SV20261201 | 2026-12-01 06:43 | 2026-12-08 06:43 | 54 162 € (58 500 $) et 57 402 € (62 000 $) | 37 % / 40 % / 23 % | en cours | 44 108 € (47 641 $) | baissier (provisoire) |  | oui |
-| SV20261130 | 2026-11-30 06:45 | 2026-12-07 06:45 | 53 699 € (58 000 $) et 57 402 € (62 000 $) | 38 % / 37 % / 25 % | résolu | 43 673 € (47 171 $) | baissier | 38 % | oui |
-| SC034 | 2026-11-30 00:12 | 2026-12-07 00:12 | 52 310 € (56 500 $) et 58 791 € (63 500 $) | 33 % / 45 % / 22 % | résolu | 42 950 € (46 391 $) | baissier | 33 % | oui |
-| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 52 310 € (56 500 $) et 58 791 € (63 500 $) | 35 % / 43 % / 22 % | résolu | 47 460 € (51 261 $) | baissier | 35 % | oui |
-| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 847 € (56 000 $) et 59 717 € (64 500 $) | 32 % / 46 % / 22 % | résolu | 54 900 € (59 298 $) | neutre | 46 % | oui |
-| SC028 | 2026-11-25 17:23 | 2026-12-02 17:23 | 50 921 € (55 000 $) et 57 402 € (62 000 $) | 33 % / 47 % / 20 % | résolu | 55 216 € (59 638 $) | neutre | 47 % | oui |
-| SC026 | 2026-11-24 10:16 | 2026-12-01 10:16 | 51 847 € (56 000 $) et 59 254 € (64 000 $) | 30 % / 50 % / 20 % | résolu | 56 129 € (60 625 $) | neutre | 50 % | oui |
-| SC025 | 2026-11-23 15:20 | 2026-11-30 15:20 | 54 625 € (59 000 $) et 62 031 € (67 000 $) | 28 % / 50 % / 22 % | résolu | 54 898 € (59 295 $) | neutre | 50 % | oui |
-| SC023 | 2026-11-21 16:49 | 2026-11-28 16:49 | 52 310 € (56 500 $) et 58 791 € (63 500 $) | 30 % / 47 % / 23 % | résolu | 55 038 € (59 446 $) | neutre | 47 % | oui |
-| SC019 | 2026-11-19 15:08 | 2026-11-26 15:08 | 56 476 € (61 000 $) et 61 105 € (66 000 $) | 30 % / 45 % / 25 % | résolu | 56 139 € (60 636 $) | baissier | 30 % | oui |
-| SC018 | 2026-11-18 14:51 | 2026-11-25 14:51 | 56 476 € (61 000 $) et 61 105 € (66 000 $) | 33 % / 45 % / 22 % | résolu | 54 211 € (58 553 $) | baissier | 33 % | oui |
-| SC017 | 2026-11-17 14:28 | 2026-11-24 14:28 | 57 402 € (62 000 $) et 62 031 € (67 000 $) | 33 % / 42 % / 25 % | résolu | 55 871 € (60 347 $) | baissier | 33 % | oui |
-| SC016 | 2026-11-16 12:39 | 2026-11-23 12:39 | 57 402 € (62 000 $) et 61 568 € (66 500 $) | 42 % / 35 % / 23 % | résolu | 56 798 € (61 347 $) | baissier | 42 % | oui |
-| SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 402 € (62 000 $) et 62 818 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 56 290 € (60 799 $) | baissier | 45 % | oui |
+| SV20261207 | 2026-12-07 06:41 | 2026-12-14 06:41 | 41 878 € (45 500 $) et 46 940 € (51 000 $) | 38 % / 40 % / 22 % | en cours | 43 625 € (47 399 $) | neutre (provisoire) |  | oui |
+| SV20261206 | 2026-12-06 06:41 | 2026-12-13 06:41 | 37 736 € (41 000 $) et 43 258 € (47 000 $) | 37 % / 41 % / 22 % | en cours | 43 625 € (47 399 $) | haussier (provisoire) |  | oui |
+| SV20261205 | 2026-12-05 06:40 | 2026-12-12 06:40 | 37 276 € (40 500 $) et 44 639 € (48 500 $) | 33 % / 42 % / 25 % | en cours | 43 625 € (47 399 $) | neutre (provisoire) |  | oui |
+| SC037 | 2026-12-04 16:07 | 2026-12-11 16:07 | 44 179 € (48 000 $) et 50 621 € (55 000 $) | 30 % / 47 % / 23 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SV20261204 | 2026-12-04 06:41 | 2026-12-11 06:41 | 45 099 € (49 000 $) et 50 161 € (54 500 $) | 38 % / 40 % / 22 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SC036 | 2026-12-03 18:52 | 2026-12-10 18:52 | 44 179 € (48 000 $) et 51 081 € (55 500 $) | 30 % / 45 % / 25 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SV20261203 | 2026-12-03 06:44 | 2026-12-10 06:44 | 51 081 € (55 500 $) et 54 303 € (59 000 $) | 35 % / 43 % / 22 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SV20261202 | 2026-12-02 06:41 | 2026-12-09 06:41 | 53 382 € (58 000 $) et 56 604 € (61 500 $) | 36 % / 42 % / 22 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SV20261201 | 2026-12-01 06:43 | 2026-12-08 06:43 | 53 843 € (58 500 $) et 57 064 € (62 000 $) | 37 % / 40 % / 23 % | en cours | 43 625 € (47 399 $) | baissier (provisoire) |  | oui |
+| SV20261130 | 2026-11-30 06:45 | 2026-12-07 06:45 | 53 382 € (58 000 $) et 57 064 € (62 000 $) | 38 % / 37 % / 25 % | résolu | 43 416 € (47 171 $) | baissier | 38 % | oui |
+| SC034 | 2026-11-30 00:12 | 2026-12-07 00:12 | 52 002 € (56 500 $) et 58 445 € (63 500 $) | 33 % / 45 % / 22 % | résolu | 42 697 € (46 391 $) | baissier | 33 % | oui |
+| SC032 | 2026-11-26 22:05 | 2026-12-03 22:05 | 52 002 € (56 500 $) et 58 445 € (63 500 $) | 35 % / 43 % / 22 % | résolu | 47 180 € (51 261 $) | baissier | 35 % | oui |
+| SC030 | 2026-11-26 06:39 | 2026-12-03 06:39 | 51 542 € (56 000 $) et 59 365 € (64 500 $) | 32 % / 46 % / 22 % | résolu | 54 577 € (59 298 $) | neutre | 46 % | oui |
+| SC028 | 2026-11-25 17:23 | 2026-12-02 17:23 | 50 621 € (55 000 $) et 57 064 € (62 000 $) | 33 % / 47 % / 20 % | résolu | 54 890 € (59 638 $) | neutre | 47 % | oui |
+| SC026 | 2026-11-24 10:16 | 2026-12-01 10:16 | 51 542 € (56 000 $) et 58 905 € (64 000 $) | 30 % / 50 % / 20 % | résolu | 55 798 € (60 625 $) | neutre | 50 % | oui |
+| SC025 | 2026-11-23 15:20 | 2026-11-30 15:20 | 54 303 € (59 000 $) et 61 666 € (67 000 $) | 28 % / 50 % / 22 % | résolu | 54 575 € (59 295 $) | neutre | 50 % | oui |
+| SC023 | 2026-11-21 16:49 | 2026-11-28 16:49 | 52 002 € (56 500 $) et 58 445 € (63 500 $) | 30 % / 47 % / 23 % | résolu | 54 714 € (59 446 $) | neutre | 47 % | oui |
+| SC019 | 2026-11-19 15:08 | 2026-11-26 15:08 | 56 144 € (61 000 $) et 60 746 € (66 000 $) | 30 % / 45 % / 25 % | résolu | 55 808 € (60 636 $) | baissier | 30 % | oui |
+| SC018 | 2026-11-18 14:51 | 2026-11-25 14:51 | 56 144 € (61 000 $) et 60 746 € (66 000 $) | 33 % / 45 % / 22 % | résolu | 53 891 € (58 553 $) | baissier | 33 % | oui |
+| SC017 | 2026-11-17 14:28 | 2026-11-24 14:28 | 57 064 € (62 000 $) et 61 666 € (67 000 $) | 33 % / 42 % / 25 % | résolu | 55 542 € (60 347 $) | baissier | 33 % | oui |
+| SC016 | 2026-11-16 12:39 | 2026-11-23 12:39 | 57 064 € (62 000 $) et 61 206 € (66 500 $) | 42 % / 35 % / 23 % | résolu | 56 463 € (61 347 $) | baissier | 42 % | oui |
+| SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 064 € (62 000 $) et 62 448 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 55 959 € (60 799 $) | baissier | 45 % | oui |
 
 ## Intégrité du registre
 Aucune modification détectée sur les 48 lignes enregistrées (`papier/registre.csv`).
@@ -121,31 +121,31 @@ Aucune modification détectée sur les 48 lignes enregistrées (`papier/registre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | P021 | 2026-12-04T16:07 | 2026-12-04 16:08 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P020 | 2026-11-30T00:12 | 2026-11-30 00:13 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
-| P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | clos | 2026-11-27 04:00 à 56 792 € (61 341 $) | 2026-11-29 20:00 | objectif 1 puis durée | +0,91 R | 2,29 € | oui | D-S | contrat Kraken |
-| P018 | 2026-11-25T17:23 | 2026-11-25 17:24 | short | clos | 2026-11-25 18:00 à 55 180 € (59 600 $) | 2026-11-26 00:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
+| P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | clos | 2026-11-27 04:00 à 56 457 € (61 341 $) | 2026-11-29 20:00 | objectif 1 puis durée | +0,91 R | 2,29 € | oui | D-S | contrat Kraken |
+| P018 | 2026-11-25T17:23 | 2026-11-25 17:24 | short | clos | 2026-11-25 18:00 à 54 855 € (59 600 $) | 2026-11-26 00:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
 | P017 | 2026-11-24T10:16 | 2026-11-24 10:16 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P016 | 2026-11-23T15:20 | 2026-11-23 15:21 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
-| P015 | 2026-11-21T16:49 | 2026-11-21 17:27 | short | clos | 2026-11-22 12:00 à 56 454 € (60 976 $) | 2026-11-23 13:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
+| P015 | 2026-11-21T16:49 | 2026-11-21 17:27 | short | clos | 2026-11-22 12:00 à 56 121 € (60 976 $) | 2026-11-23 13:00 | stop | -1,00 R | -2,50 € | oui | D-S | contrat Kraken |
 | P014 | 2026-11-21T06:50 | 2026-11-21 06:51 | short | expiré sans entrée |  |  |  | n.d. |  | – | C-S | contrat Kraken |
 | P013 | 2026-11-21T06:50 | 2026-11-21 06:51 | short | annulé : entrée trop éloignée du prix prévu |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P011 | 2026-11-19T15:08 | 2026-11-19 15:09 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P010 | 2026-11-18T14:51 | 2026-11-18 18:49 | short | annulé avant entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P009 | 2026-11-18T14:51 | 2026-11-18 14:52 | short | annulé avant entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P008 | 2026-11-15T00:08 | 2026-11-15 00:50 | short | expiré sans entrée |  |  |  | n.d. |  | – | C-S | Coinbase |
-| P007 | 2026-11-15T00:08 | 2026-11-15 00:50 | short | clos | 2026-11-15 04:00 à 59 979 € (64 783 $) | 2026-11-17 12:00 | durée | -0,16 R | -0,40 € | oui | D-S | Coinbase |
+| P007 | 2026-11-15T00:08 | 2026-11-15 00:50 | short | clos | 2026-11-15 04:00 à 59 626 € (64 783 $) | 2026-11-17 12:00 | durée | -0,16 R | -0,40 € | oui | D-S | Coinbase |
 | P006 | 2026-11-14T19:20 | 2026-11-15 00:44 | short | expiré sans entrée |  |  |  | n.d. |  | – | – | Coinbase |
 | P005 | 2026-11-14T16:53 | 2026-11-15 00:44 | short | expiré sans entrée |  |  |  | n.d. |  | – | – | Coinbase |
 | P004 | 2026-11-14T16:53 | 2026-11-15 00:44 | short | expiré sans entrée |  |  |  | n.d. |  | – | – | Coinbase |
 | P003 | 2026-11-14T14:25 | 2026-11-15 00:44 | short | expiré sans entrée |  |  |  | n.d. |  | – | – | Coinbase |
 | P002 | 2026-11-13T18:00 | 2026-11-15 00:44 | long | expiré sans entrée |  |  |  | n.d. |  | – | – | Coinbase |
-| P001 | 2026-11-13T11:15 | 2026-11-15 00:44 | long | clos | 2026-11-13 15:00 à 63 420 € (68 500 $) | 2026-11-14 14:00 | stop | -1,00 R | -2,50 € | non (enregistré après l'entrée) | – | Coinbase |
+| P001 | 2026-11-13T11:15 | 2026-11-15 00:44 | long | clos | 2026-11-13 15:00 à 63 046 € (68 500 $) | 2026-11-14 14:00 | stop | -1,00 R | -2,50 € | non (enregistré après l'entrée) | – | Coinbase |
 
 ## Détail des plans des règles
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S4-2026-12-04 | 2026-12-05T00:00 | 2026-12-05 00:28 | short | clos | 2026-12-05 00:00 à 42 041 € (45 409 $) | 2026-12-05 10:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
-| S4-2026-12-03 | 2026-12-04T00:00 | 2026-12-04 00:42 | short | clos | 2026-12-04 00:00 à 48 859 € (52 773 $) | 2026-12-04 18:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
-| S4-2026-12-02 | 2026-12-03T00:00 | 2026-12-03 04:23 | short | clos | 2026-12-03 00:00 à 54 497 € (58 862 $) | 2026-12-03 09:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
-| S4-2026-11-15 | 2026-11-16T00:00 | 2026-11-16 06:16 | short | clos | 2026-11-16 00:00 à 60 470 € (65 314 $) | 2026-11-20 15:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
+| S4-2026-12-04 | 2026-12-05T00:00 | 2026-12-05 00:28 | short | clos | 2026-12-05 00:00 à 41 794 € (45 409 $) | 2026-12-05 10:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
+| S4-2026-12-03 | 2026-12-04T00:00 | 2026-12-04 00:42 | short | clos | 2026-12-04 00:00 à 48 572 € (52 773 $) | 2026-12-04 18:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
+| S4-2026-12-02 | 2026-12-03T00:00 | 2026-12-03 04:23 | short | clos | 2026-12-03 00:00 à 54 176 € (58 862 $) | 2026-12-03 09:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
+| S4-2026-11-15 | 2026-11-16T00:00 | 2026-11-16 06:16 | short | clos | 2026-11-16 00:00 à 60 114 € (65 314 $) | 2026-11-20 15:00 | objectif | +1,52 R | 3,81 € | S4 | contrat Kraken |
 
 Un plan « ouvert » affiche son résultat provisoire à la dernière clôture. Résultats hors financement quand celui de Kraken n'est pas encore publié pour la période.
