@@ -730,3 +730,6 @@ collecte_utc,fichier,date,colonne,ancien,nouveau
 2026-12-07T19:58:42Z,macro.csv,2026-11-30,vix,21.96,21.85
 2026-12-07T19:58:42Z,macro.csv,2026-12-01,vix,19.26,19.08
 2026-12-07T19:58:42Z,macro.csv,2026-12-02,vix,18.38,18.21
+2026-12-08T01:41:04Z,financement_deribit.csv,2026-12-04,taux_8h_pct,-0.01664746752,-0.017335482532600473
+2026-12-08T01:41:04Z,financement_deribit.csv,2026-12-04,cumul_jour_pct,-0.04994240256,-0.049839512281226364
+2026-12-08T01:41:04Z,financement_deribit.csv,2026-12-04,releves,24.0,23.0
