@@ -1,4 +1,4 @@
-# Dernier relevé BTC (08/12/2026 14:02 UTC)
+# Dernier relevé BTC (08/12/2026 14:59 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 224 € (68 693 $) | -31,0 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-08 à 14:02 UTC) : 0,0013 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0264 % (négatif : les shorts paient les longs) ; Deribit : -0,0005 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-08 à 14:59 UTC) : 0,0013 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0014 % (négatif : les shorts paient les longs) ; Deribit : -0,0012 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-07 : 0,0008 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0066 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 300 BTC (relevé du 2026-12-08)
+- Intérêt ouvert sur le contrat Kraken : 2 250 BTC (relevé du 2026-12-08)
 - Volatilité implicite (DVOL) : 78,7 le 2026-12-07
-- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 0,75 en volume sur 24 h (relevé du 2026-12-08)
-- Échéance d'options la plus chargée : 2026-12-25, 203 364 BTC en positions ouvertes, « max pain » à 59 825 € (65 000 $)
+- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 0,78 en volume sur 24 h (relevé du 2026-12-08)
+- Échéance d'options la plus chargée : 2026-12-25, 203 349 BTC en positions ouvertes, « max pain » à 59 825 € (65 000 $)
 - Fear & Greed : 7 le 2026-12-08, 12 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,92 le 2026-12-07
 
@@ -91,15 +91,15 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | Source | Nature | Lancement | Dernière donnée | Âge | Fraîcheur | Remarque |
 |---|---|---|---|---|---|---|
 | prix | historique | ok | 2026-12-07 | 1 j | à jour | (Coinbase) |
-| eurusd | différée | ok | 2026-12-07 | 1 j | à jour | (BCE) |
+| eurusd | différée | ok | 2026-12-08 | 0 j | à jour | (BCE) |
 | financement | historique | ok | 2026-12-07 | 1 j | à jour | (Kraken Futures) |
 | derives | instantanée | ok | 2026-12-08 | 0 j | à jour | (Kraken Futures, Deribit) |
 | dvol | historique | ok | 2026-12-07 | 1 j | à jour | (Deribit) |
 | peur_avidite | historique | ok | 2026-12-08 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-07 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-07 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-08 08:00 | 0.09 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-08 13:00 | 0.0 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-08 08:00 | 0.13 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-08 13:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-07 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-08 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-08 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers) |
@@ -119,7 +119,7 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 | financement_deribit | 2778 | 2019-05-01 → 2026-12-07 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2085 | 2021-03-24 → 2026-12-07 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3229 | 2018-02-01 → 2026-12-08 | 0 | 4 (0) | 0 |  |  | à vérifier |
-| eurusd | 2542 | 2017-01-02 → 2026-12-07 | 0 | 0 (0) | 0 |  |  | ok |
+| eurusd | 2543 | 2017-01-02 → 2026-12-08 | 0 | 0 (0) | 0 |  |  | ok |
 | macro | 2535 | 2017-01-03 → 2026-12-07 | 0 | 0 (0) | 0 |  |  | ok |
 | onchain | 3628 | 2017-01-01 → 2026-12-07 | 0 | 0 (0) | 0 |  |  | ok |
 

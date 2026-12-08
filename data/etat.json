@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-08T14:03:00+00:00",
+  "execution_utc": "2026-12-08T15:00:00+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -12,11 +12,11 @@
     },
     "eurusd": {
       "ok": true,
-      "lignes": 2542,
-      "derniere_date": "2026-12-07",
+      "lignes": 2543,
+      "derniere_date": "2026-12-08",
       "note": "(BCE)",
       "nature": "différée",
-      "age_jours": 1,
+      "age_jours": 0,
       "fraicheur": "à jour"
     },
     "financement": {
@@ -79,7 +79,7 @@
       "derniere_date": "2026-12-08 08:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.09,
+      "age_jours": 0.13,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
@@ -88,7 +88,7 @@
       "derniere_date": "2026-12-08 13:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.0,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -293,9 +293,9 @@
       },
       {
         "source": "eurusd",
-        "lignes": 2542,
+        "lignes": 2543,
         "debut": "2017-01-02",
-        "fin": "2026-12-07",
+        "fin": "2026-12-08",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
