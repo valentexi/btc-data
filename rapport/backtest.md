@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (08/12/2026 23:33 UTC)
+# Backtest BTC, version 2 (09/12/2026 00:30 UTC)
 
-Identifiant de reproduction : `f0dc34bff4bb` (code fe6d9a9, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `ac38b9b4447a` (code 8cf54f4, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,98).
@@ -10,11 +10,11 @@ Identifiant de reproduction : `f0dc34bff4bb` (code fe6d9a9, Python 3.12.16, pand
 - 3 nettement perdante(s) : L5 Long après une purge, sous la moyenne 200 jours ; B-S-mm200 Short sur rejet sous la moyenne 200 jours ; D-L Long sur retour au-dessus d'une résistance cassée.
 - Avec 26 tests, le hasard seul ferait ressortir environ 0,7 faux « positif ». Un résultat isolé ne prouve rien.
 - Sélection annuelle sur le passé (règle choisie chaque 1er janvier, puis suivie ; pseudo hors échantillon, voir sa section) : 80 trades, -0,11 R par trade, intervalle -0,29 R à +0,11 R.
-- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,04, intervalle -0,03 à 0,13).
+- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,05, intervalle -0,03 à 0,13).
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-08 (21 768 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-08 (21 769 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -82,7 +82,7 @@ Mêmes signaux et mêmes objectifs en R (1,2 R et 2,4 R) ; seul le stop change :
 | B-S-mm200 Short sur rejet sous la moyenne 200 jours | -0,27 R (35)<br>-0,38 R<br>médiane 1,11 ATR | -0,20 R (64)<br>-0,42 R | -0,12 R (53)<br>-0,28 R | -0,21 R (43)<br>-0,34 R | -0,19 R (37)<br>-0,29 R | -0,10 R (34)<br>-0,18 R | -0,20 R (31)<br>-0,27 R | -0,23 R (27)<br>-0,27 R | non |
 | B-L-mm200s Long sur rebond sur la moyenne 200 semaines | +0,17 R (29)<br>+0,08 R<br>médiane 1,33 ATR | -0,25 R (54)<br>-0,52 R | -0,17 R (45)<br>-0,36 R | -0,06 R (37)<br>-0,21 R | +0,04 R (32)<br>-0,08 R | +0,14 R (29)<br>+0,04 R | +0,08 R (24)<br>+0,00 R | +0,10 R (23)<br>+0,05 R | non |
 | B-S-mm200s Short sur rejet sous la moyenne 200 semaines | -0,48 R (24)<br>-0,60 R<br>médiane 1,48 ATR | -0,46 R (36)<br>-0,75 R | -0,51 R (34)<br>-0,72 R | -0,51 R (30)<br>-0,68 R | -0,23 R (23)<br>-0,36 R | -0,45 R (23)<br>-0,56 R | -0,45 R (19)<br>-0,53 R | -0,61 R (14)<br>-0,66 R | non |
-| C-S Short sur cassure d'un support en clôture journalière | -0,11 R (67)<br>-0,18 R<br>médiane 1,80 ATR | +0,08 R (95)<br>-0,11 R | +0,05 R (95)<br>-0,08 R | +0,01 R (95)<br>-0,09 R | +0,12 R (91)<br>+0,03 R | +0,07 R (89)<br>-0,01 R | +0,05 R (88)<br>-0,01 R | -0,04 R (83)<br>-0,07 R | non |
+| C-S Short sur cassure d'un support en clôture journalière | -0,11 R (67)<br>-0,18 R<br>médiane 1,80 ATR | +0,08 R (95)<br>-0,11 R | +0,05 R (95)<br>-0,08 R | +0,01 R (95)<br>-0,09 R | +0,12 R (91)<br>+0,03 R | +0,07 R (89)<br>-0,01 R | +0,05 R (88)<br>-0,01 R | -0,03 R (84)<br>-0,06 R | non |
 | D-S Short sur rebond raté (retour sous un support cassé) | -0,11 R (45)<br>-0,21 R<br>médiane 1,15 ATR | -0,07 R (55)<br>-0,27 R | -0,02 R (55)<br>-0,16 R | +0,10 R (55)<br>-0,01 R | +0,12 R (55)<br>+0,04 R | +0,07 R (55)<br>-0,01 R | -0,12 R (54)<br>-0,18 R | -0,06 R (54)<br>-0,10 R | non |
 | C-L Long sur cassure d'une résistance en clôture journalière | +0,10 R (131)<br>+0,02 R<br>médiane 1,89 ATR | -0,06 R (173)<br>-0,29 R | +0,12 R (171)<br>-0,04 R | +0,09 R (169)<br>-0,03 R | +0,13 R (166)<br>+0,02 R | +0,14 R (158)<br>+0,06 R | +0,16 R (151)<br>+0,10 R | +0,16 R (145)<br>+0,12 R | oui |
 | D-L Long sur retour au-dessus d'une résistance cassée | -0,21 R (97)<br>-0,30 R<br>médiane 1,44 ATR | -0,21 R (123)<br>-0,44 R | -0,29 R (122)<br>-0,47 R | -0,25 R (121)<br>-0,38 R | -0,20 R (121)<br>-0,31 R | -0,22 R (116)<br>-0,31 R | -0,16 R (112)<br>-0,22 R | -0,04 R (107)<br>-0,08 R | non |
@@ -140,9 +140,9 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
 | normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,79) | 145 | +0,16 R | p = 0,768 | p = 0,833 |
-| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,33) | 145 | +0,12 R | p = 0,986 | p = 0,975 |
+| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,33) | 145 | +0,12 R | p = 0,985 | p = 0,975 |
 | normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,79) | 145 | +0,16 R | p = 0,787 | p = 0,979 |
-| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,33) | 145 | +0,12 R | p = 0,994 | p = 1,000 |
+| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,33) | 145 | +0,12 R | p = 0,993 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
 
@@ -236,15 +236,15 @@ Capital 500 € (dépôt Kraken). Plafonds de perte par trade décidés le 30 no
 | Short | -0,06 R sur 385 | -0,31 R sur 101 |
 
 ## Le biais mécanique prédit-il la suite ?
-Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-11-30. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
+Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-12-01. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
 
 | Biais | Jours | Épisodes | Variation à 7 jours | Médiane | Hausse | À 14 jours | Écart à la moyenne | Intervalle à 95 % de l'écart |
 |---|---|---|---|---|---|---|---|---|
-| ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,9 % à +0,9 % |
-| −4 à −2 | 694 | 55 | -0,2 % | -0,2 % | 49 % | +0,3 % | -0,9 % | -2,2 % à +0,3 % |
+| ≤ −5 (baissier) | 101 | 20 | -2,3 % | -1,1 % | 35 % | -6,5 % | -3,1 % | -6,8 % à +0,8 % |
+| −4 à −2 | 695 | 55 | -0,2 % | -0,2 % | 49 % | +0,2 % | -1,0 % | -2,2 % à +0,3 % |
 | −1 à +1 (neutre) | 1200 | 74 | +1,2 % | +0,5 % | 53 % | +2,4 % | +0,4 % | -0,5 % à +1,2 % |
 | +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,6 % à +1,2 % |
-| ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,0 % |
+| ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,7 % à +2,1 % |
 
 Si l'intervalle de l'écart contient zéro, la classe ne se distingue pas d'un jour quelconque. Blocs de 30 jours pour le bootstrap.
 
@@ -290,10 +290,10 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 ## Suivi de tendance sans stop, sans levier
 | Stratégie | Période | Rendement annuel | Pire baisse | Temps en position | Détenir sur la même période |
 |---|---|---|---|---|---|
-| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-07 | +41,1 % | -70,7 % | 55 % | +38,3 % |
-| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-07 | +23,4 % | -65,5 % | 59 % | +33,1 % |
-| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-07 | -16,6 % | -92,1 % | 44 % | +38,3 % |
-| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-07 | -16,4 % | -87,3 % | 41 % | +33,1 % |
+| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-08 | +41,1 % | -70,7 % | 55 % | +38,2 % |
+| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-08 | +23,4 % | -65,5 % | 59 % | +33,1 % |
+| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-08 | -16,6 % | -92,1 % | 44 % | +38,2 % |
+| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-08 | -16,3 % | -87,3 % | 41 % | +33,1 % |
 
 ## Limites
 - Les définitions mécaniques approchent les configurations de la méthode ; elles ne reproduisent pas le jugement d'une analyse (choix des niveaux, lecture des flux, actualité).
@@ -307,9 +307,9 @@ Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce 
 
 | Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
 |---|---|---|---|---|
-| 2025-01-07 | 313335 | 0 | 2909 | 0 |
-| 2026-02-11 | 356121 | 0 | 3294 | 0 |
-| 2026-10-09 | 381801 | 0 | 3569 | 0 |
+| 2025-01-08 | 313442 | 0 | 2909 | 0 |
+| 2026-02-12 | 356228 | 0 | 3302 | 0 |
+| 2026-10-10 | 381908 | 0 | 3569 | 0 |
 
 - **Aucune fuite détectée** sur 37 séries.
 
