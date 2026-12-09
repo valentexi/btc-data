@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-09T00:30:38+00:00",
+  "execution_utc": "2026-12-09T01:27:34+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-08 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.02,
+      "age_jours": 0.06,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-08 23:00",
+      "derniere_date": "2026-12-09 00:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.02,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-25 01:00",
-        "fin": "2026-12-08 23:00",
+        "debut": "2026-09-25 02:00",
+        "fin": "2026-12-09 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-25 01:00",
-        "fin": "2026-12-08 23:00",
+        "debut": "2026-09-25 02:00",
+        "fin": "2026-12-09 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3456,
+        "lignes": 3457,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-09 00:00",
+        "fin": "2026-12-09 01:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,12 +340,12 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-25 01:00",
-      "fin": "2026-12-08 23:00",
-      "moyen": 0.00013389228675647022,
-      "median_abs": 0.00012855831918634486,
-      "p95_abs": 0.00042069445010735026,
-      "max_abs": 0.003525397876738001
+      "debut": "2026-09-25 02:00",
+      "fin": "2026-12-09 00:00",
+      "moyen": 0.00013197973313147394,
+      "median_abs": 0.00012837283864364224,
+      "p95_abs": 0.0004155516264327414,
+      "max_abs": 0.00299708243226382
     },
     "disponibilite": [
       {
@@ -399,8 +399,8 @@
     ],
     "revisions": {
       "btc_jour.csv": 216,
-      "financement_deribit.csv": 23,
-      "h1_recent.csv": 337,
+      "financement_deribit.csv": 26,
+      "h1_recent.csv": 339,
       "h4/btc_h4_2026-11.csv": 113,
       "macro.csv": 42,
       "onchain.csv": 3
