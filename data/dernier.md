@@ -1,4 +1,4 @@
-# Dernier relevé BTC (10/12/2026 06:48 UTC)
+# Dernier relevé BTC (10/12/2026 06:56 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,9 +16,9 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 288 € (68 858 $) | -26,7 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-10 à 06:47 UTC) : -0,0047 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0007 % (négatif : les shorts paient les longs) ; Deribit : -0,0094 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-10 à 06:55 UTC) : -0,0047 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0020 % (négatif : les shorts paient les longs) ; Deribit : -0,0096 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-09 : -0,0014 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : 0,0051 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 624 BTC (relevé du 2026-12-10)
+- Intérêt ouvert sur le contrat Kraken : 2 620 BTC (relevé du 2026-12-10)
 - Volatilité implicite (DVOL) : 69,5 le 2026-12-09
 - Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 0,77 en volume sur 24 h (relevé du 2026-12-10)
 - Échéance d'options la plus chargée : 2026-12-25, 204 202 BTC en positions ouvertes, « max pain » à 58 824 € (64 000 $)
@@ -99,7 +99,7 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | macro | différée | ok | 2026-12-09 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-09 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
 | h4 | historique | ok | 2026-12-10 00:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-10 05:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h1_kraken | historique | ok | 2026-12-10 05:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-09 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-10 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-10 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers) |
