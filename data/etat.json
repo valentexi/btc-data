@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-10T07:53:16+00:00",
+  "execution_utc": "2026-12-10T08:50:19+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -75,20 +75,20 @@
     },
     "h4": {
       "ok": true,
-      "lignes": 21776,
-      "derniere_date": "2026-12-10 00:00",
+      "lignes": 21777,
+      "derniere_date": "2026-12-10 04:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.16,
+      "age_jours": 0.03,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-10 06:00",
+      "derniere_date": "2026-12-10 07:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.03,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -113,7 +113,7 @@
       "ok": true,
       "lignes": 26,
       "derniere_date": "2026-12-10",
-      "note": "(Kraken Futures, barème Europe, particuliers)",
+      "note": "(Kraken Futures, barème Europe, particuliers ; frais non lus)",
       "nature": "instantanée",
       "age_jours": 0,
       "fraicheur": "à jour"
@@ -149,9 +149,9 @@
       },
       {
         "source": "h4",
-        "lignes": 21776,
+        "lignes": 21777,
         "debut": "2017-01-01 00:00",
-        "fin": "2026-12-10 00:00",
+        "fin": "2026-12-10 04:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 5,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-26 08:00",
-        "fin": "2026-12-10 06:00",
+        "debut": "2026-09-26 09:00",
+        "fin": "2026-12-10 07:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-26 08:00",
-        "fin": "2026-12-10 06:00",
+        "debut": "2026-09-26 09:00",
+        "fin": "2026-12-10 07:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3487,
+        "lignes": 3488,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-10 07:00",
+        "fin": "2026-12-10 08:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-26 08:00",
-      "fin": "2026-12-10 06:00",
-      "moyen": 0.00013025265177088436,
+      "debut": "2026-09-26 09:00",
+      "fin": "2026-12-10 07:00",
+      "moyen": 0.00013021950350969167,
       "median_abs": 0.0001320202361578815,
       "p95_abs": 0.0004264923651984942,
       "max_abs": 0.00299708243226382
