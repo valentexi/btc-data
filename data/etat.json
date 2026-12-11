@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-11T00:03:08+00:00",
+  "execution_utc": "2026-12-11T01:00:10+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -66,11 +66,11 @@
     },
     "onchain": {
       "ok": true,
-      "lignes": 3630,
-      "derniere_date": "2026-12-09",
+      "lignes": 3631,
+      "derniere_date": "2026-12-10",
       "note": "(Coin Metrics, non disponibles : cap_realisee_usd)",
       "nature": "différée",
-      "age_jours": 2,
+      "age_jours": 1,
       "fraicheur": "à jour"
     },
     "h4": {
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-10 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.0,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1799,
-      "derniere_date": "2026-12-10 23:00",
+      "lignes": 1800,
+      "derniere_date": "2026-12-11 00:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.0,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1799,
+        "lignes": 1800,
         "debut": "2026-09-27 01:00",
-        "fin": "2026-12-10 23:00",
+        "fin": "2026-12-11 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1799,
+        "lignes": 1800,
         "debut": "2026-09-27 01:00",
-        "fin": "2026-12-10 23:00",
+        "fin": "2026-12-11 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -323,9 +323,9 @@
       },
       {
         "source": "onchain",
-        "lignes": 3630,
+        "lignes": 3631,
         "debut": "2017-01-01",
-        "fin": "2026-12-09",
+        "fin": "2026-12-10",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -339,21 +339,21 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1799,
+      "heures": 1800,
       "debut": "2026-09-27 01:00",
-      "fin": "2026-12-10 23:00",
-      "moyen": 0.00013031431277945625,
-      "median_abs": 0.00013281683431309865,
-      "p95_abs": 0.0004264923651984942,
+      "fin": "2026-12-11 00:00",
+      "moyen": 0.00013019460017188567,
+      "median_abs": 0.00013277077739781706,
+      "p95_abs": 0.0004264876098676651,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [
       {
         "fichier": "onchain.csv",
         "retard_suppose_j": 1,
-        "lignes": 26,
-        "confirmees": 26,
-        "delai_median_h": 1.419722222222222,
+        "lignes": 27,
+        "confirmees": 27,
+        "delai_median_h": 1.2430555555555556,
         "delai_max_h": 9.143611111111111
       },
       {
@@ -399,7 +399,7 @@
     ],
     "revisions": {
       "btc_jour.csv": 216,
-      "financement_deribit.csv": 29,
+      "financement_deribit.csv": 32,
       "h1_recent.csv": 339,
       "h4/btc_h4_2026-11.csv": 113,
       "macro.csv": 42,
