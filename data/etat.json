@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-12T00:46:23+00:00",
+  "execution_utc": "2026-12-12T01:43:17+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-11 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.07,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-11 23:00",
+      "derniere_date": "2026-12-12 00:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.03,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-09-28 01:00",
-        "fin": "2026-12-11 23:00",
+        "debut": "2026-09-28 02:00",
+        "fin": "2026-12-12 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-09-28 01:00",
-        "fin": "2026-12-11 23:00",
+        "debut": "2026-09-28 02:00",
+        "fin": "2026-12-12 00:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3528,
+        "lignes": 3529,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-12 00:00",
+        "fin": "2026-12-12 01:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,10 +340,10 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-09-28 01:00",
-      "fin": "2026-12-11 23:00",
-      "moyen": 0.00012897555357873662,
-      "median_abs": 0.0001342085799183046,
+      "debut": "2026-09-28 02:00",
+      "fin": "2026-12-12 00:00",
+      "moyen": 0.00012887309554796548,
+      "median_abs": 0.00013425311289760877,
       "p95_abs": 0.0004264923651984942,
       "max_abs": 0.00299708243226382
     },
@@ -399,7 +399,7 @@
     ],
     "revisions": {
       "btc_jour.csv": 240,
-      "financement_deribit.csv": 32,
+      "financement_deribit.csv": 35,
       "h1_recent.csv": 343,
       "h4/btc_h4_2026-11.csv": 113,
       "h4/btc_h4_2026-12.csv": 2,
