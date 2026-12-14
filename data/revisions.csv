@@ -780,3 +780,6 @@ collecte_utc,fichier,date,colonne,ancien,nouveau
 2026-12-13T01:29:24Z,financement_deribit.csv,2026-12-09,taux_8h_pct,-0.00134098732,-0.0013706411216146482
 2026-12-13T01:29:24Z,financement_deribit.csv,2026-12-09,cumul_jour_pct,-0.004022961961,-0.003940593224642114
 2026-12-13T01:29:24Z,financement_deribit.csv,2026-12-09,releves,24.0,23.0
+2026-12-14T01:15:39Z,financement_deribit.csv,2026-12-10,taux_8h_pct,-0.0096419019,-0.01002477962385731
+2026-12-14T01:15:39Z,financement_deribit.csv,2026-12-10,cumul_jour_pct,-0.0289257057,-0.028821241418589768
+2026-12-14T01:15:39Z,financement_deribit.csv,2026-12-10,releves,24.0,23.0
