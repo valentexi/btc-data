@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (14/12/2026 20:16 UTC)
+# Backtest BTC, version 2 (14/12/2026 21:13 UTC)
 
-Identifiant de reproduction : `5940bb9b2dc6` (code 696faca, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `311faa83e355` (code fa88ed7, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,95).
@@ -176,7 +176,7 @@ Statuts, du plus sévère au plus favorable : abandonnée (intervalle du backtes
 | B-S-mm200s Short sur rejet sous la moyenne 200 semaines | échantillon insuffisant |  |  | exploratoire |
 | C-S Short sur cassure d'un support en clôture journalière | pas d'avantage démontré |  |  | exploratoire |
 | C-S+ Short sur cassure d'un support en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |
-| D-S Short sur rebond raté (retour sous un support cassé) | pas d'avantage démontré |  | 4 clos, -0,31 R, 1 ouvert(s) | en papier |
+| D-S Short sur rebond raté (retour sous un support cassé) | pas d'avantage démontré |  | 5 clos, -0,11 R, 0 ouvert(s) | en papier |
 | D-S+ Short sur rebond raté (retour sous un support cassé), dans le sens de la moyenne 200 jours | échantillon insuffisant |  |  | exploratoire |
 | C-L Long sur cassure d'une résistance en clôture journalière | pas d'avantage démontré | oui | aucun clos, 0 ouvert(s) | en papier |
 | C-L+ Long sur cassure d'une résistance en clôture journalière, dans le sens de la moyenne 200 jours | pas d'avantage démontré |  |  | exploratoire |

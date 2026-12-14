@@ -1,21 +1,21 @@
-# Mode papier (14/12/2026 20:16 UTC)
+# Mode papier (14/12/2026 21:13 UTC)
 
-Identifiant de reproduction : `c3a6e67888af` (code 696faca, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `5b8937eab580` (code fa88ed7, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-14 19:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-14 20:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-14 19:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-14 20:00 UTC.
 
 ## Plans de Claude
-- Enregistrés : 21. Entrés : 6 (clos 5, ouverts 1). En attente : 0. Expirés ou annulés sans entrée : 15. Abandonnés (condition non remplie) : 0.
-- **Comptés au critère** (enregistrés avant leur entrée, jamais modifiés) : 4 clos, 25 % gagnants, -0,31 R par trade, -1,25 R au total (-3,12 €). Ouverts et comptés : 1.
+- Enregistrés : 21. Entrés : 6 (clos 6, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 15. Abandonnés (condition non remplie) : 0.
+- **Comptés au critère** (enregistrés avant leur entrée, jamais modifiés) : 5 clos, 40 % gagnants, -0,11 R par trade, -0,54 R au total (3,87 €), intervalle à 95 % -0,31 R à +0,71 R. Ouverts et comptés : 0.
 - Hors critère : P001 (enregistré après l'entrée).
-- Tous les plans entrés, pour mémoire : 5 clos, 20 % gagnants, -0,45 R par trade, -2,25 R au total (-5,62 €), intervalle à 95 % -0,45 R à -0,45 R.
+- Tous les plans entrés, pour mémoire : 6 clos, 33 % gagnants, -0,26 R par trade, -1,54 R au total (1,37 €), intervalle à 95 % -0,45 R à +0,71 R.
 
 ## Critère de passage en réel
 Bilans à dates fixes : à 30, 60, 100 plans comptés clos, puis tous les 50. Un bilan est favorable si l'intervalle à 95 % (tirage par épisodes) est entièrement au-dessus de 0 R, donc meilleur que « ne rien faire », avec au moins 10 épisodes de marché distincts. Entre deux bilans, aucune conclusion.
 
-- Prochain bilan à 30 plans comptés clos (4 pour l'instant).
+- Prochain bilan à 30 plans comptés clos (5 pour l'instant).
 - **Verdict : CRITÈRE NON ATTEINT, rester en mode papier.**
 
 ## Règles mécaniques inscrites d'office (sans jugement)
@@ -26,16 +26,16 @@ CL (depuis la clôture du 28 nov. 2026, version 1) : configuration C-L du backte
 - S4 : 4 clos, 100 % gagnants, +1,52 R par trade, +6,10 R au total (15,24 €) ; ouverts 0.
 - L7 : aucun plan clos ; ouverts 0.
 - CL : aucun plan clos ; ouverts 0.
-- Comparaison, plans clos : Claude (comptés) -0,31 R sur 4 ; règles +1,52 R sur 4. Pour mémoire, long systématique à chaque plan de Claude -0,57 R, short systématique +0,56 R.
+- Comparaison, plans clos : Claude (comptés) -0,11 R sur 5 ; règles +1,52 R sur 4. Pour mémoire, long systématique à chaque plan de Claude -0,57 R, short systématique +0,56 R.
 
 ## Largeur des stops face à la volatilité
 Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant l'entrée) : à 1, le stop est aussi large qu'une bougie de 4 h moyenne, et un mouvement ordinaire peut l'atteindre. MFE : meilleure avance pendant le trade ; MAE : pire recul, en R (1 R = distance au stop). Diagnostic seulement : rien ici ne change les résultats ni le critère. Repère : stop d'au moins 1,0 ATR.
 
-- Plans entrés : 10, dont 4 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,16 R sur 4, stop large +0,90 R sur 5. Trop peu de plans pour conclure : à relire au premier bilan.
+- Plans entrés : 10, dont 4 avec un stop sous 1,0 ATR. Plans clos : stop étroit -0,16 R sur 4, stop large +0,87 R sur 6. Trop peu de plans pour conclure : à relire au premier bilan.
 
 | Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P022 | Claude | short | ouvert | en cours | +0,54 R | 3,44 % | 1,74 % | 1,98 | 0,81 R | 0,58 R |
+| P022 | Claude | short | clos | durée | +0,71 R | 3,44 % | 1,74 % | 1,98 | 0,81 R | 0,58 R |
 | S4-2026-12-04 | règle | short | clos | objectif | +1,52 R | 4,00 % | 6,39 % | 0,63 ⚠ | 1,93 R | 0,26 R |
 | S4-2026-12-03 | règle | short | clos | objectif | +1,52 R | 4,00 % | 3,73 % | 1,07 | 1,87 R | 0,37 R |
 | S4-2026-12-02 | règle | short | clos | objectif | +1,52 R | 4,00 % | 1,80 % | 2,22 | 2,95 R | 0,30 R |
@@ -51,14 +51,14 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 
 | Groupe | Plans clos | R moyen | Total | Ouverts |
 |---|---|---|---|---|
-| Claude, tous les plans comptés | 4 | -0,31 R | -1,25 R | 1 |
-| Claude · D-S : short sur rebond raté | 4 | -0,31 R | -1,25 R | 1 |
+| Claude, tous les plans comptés | 5 | -0,11 R | -0,54 R | 0 |
+| Claude · D-S : short sur rebond raté | 5 | -0,11 R | -0,54 R | 0 |
 | Claude · entrées en semaine | 2 | -0,04 R | -0,09 R | 0 |
-| Claude · entrées le week-end | 2 | -0,58 R | -1,16 R | 1 |
-| Claude · régime baissier agité à la création | 4 | -0,31 R | -1,25 R | 1 |
+| Claude · entrées le week-end | 3 | -0,15 R | -0,46 R | 0 |
+| Claude · régime baissier agité à la création | 5 | -0,11 R | -0,54 R | 0 |
 | Claude · créés avant la méthode 3.2 (29 nov. 2026) | 4 | -0,31 R | -1,25 R | 0 |
-| Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) | 0 | n.d. | n.d. | 1 |
-| Claude · méthode 3.4 | 0 | n.d. | n.d. | 1 |
+| Claude · méthode 3.2 et suivantes (stop d'au moins 1 ATR) | 1 | +0,71 R | +0,71 R | 0 |
+| Claude · méthode 3.4 | 1 | +0,71 R | +0,71 R | 0 |
 | Règle S4 | 4 | +1,52 R | +6,10 R | 0 |
 | Règle S4 · entrées en semaine | 3 | +1,52 R | +4,57 R | 0 |
 | Règle S4 · entrées le week-end | 1 | +1,52 R | +1,52 R | 0 |
@@ -128,7 +128,7 @@ Aucune modification détectée sur les 56 lignes enregistrées (`papier/registre
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P022 | 2026-12-11T06:41 | 2026-12-11 06:42 | short | ouvert | 2026-12-12 20:00 à 44 136 € (47 755 $) |  | en cours | +0,54 R | 5,34 € | oui | D-S | contrat Kraken |
+| P022 | 2026-12-11T06:41 | 2026-12-11 06:42 | short | clos | 2026-12-12 20:00 à 44 136 € (47 755 $) | 2026-12-14 20:00 | durée | +0,71 R | 6,99 € | oui | D-S | contrat Kraken |
 | P021 | 2026-12-04T16:07 | 2026-12-04 16:08 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P020 | 2026-11-30T00:12 | 2026-11-30 00:13 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P019 | 2026-11-26T06:39 | 2026-11-26 06:44 | short | clos | 2026-11-27 04:00 à 56 692 € (61 341 $) | 2026-11-29 20:00 | objectif 1 puis durée | +0,91 R | 2,29 € | oui | D-S | contrat Kraken |
