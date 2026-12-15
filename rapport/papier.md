@@ -1,10 +1,10 @@
-# Mode papier (15/12/2026 05:47 UTC)
+# Mode papier (15/12/2026 06:42 UTC)
 
-Identifiant de reproduction : `2efdd67c2df8` (code b0d8576, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `60b7e4e533c8` (code 9a5524a, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-15 04:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-15 05:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-15 04:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-15 05:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 21. Entrés : 6 (clos 6, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 15. Abandonnés (condition non remplie) : 0.
@@ -68,7 +68,7 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 29. Résolues : 22 (comptées : 22). En cours : 7.
+- Enregistrées : 30. Résolues : 22 (comptées : 22). En cours : 8.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 38 % (au hasard : 33 %).
 - Score de Brier moyen : 0,60 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
 - L'issue jugée la plus probable s'est réalisée dans 45 % des cas.
@@ -88,6 +88,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
+| SV20261215 | 2026-12-15 06:41 | 2026-12-22 06:41 | 39 055 € (42 000 $) et 43 240 € (46 500 $) | 38 % / 42 % / 20 % | en cours | 41 977 € (45 142 $) | neutre (provisoire) |  | oui |
 | SV20261214 | 2026-12-14 06:41 | 2026-12-21 06:41 | 42 310 € (45 500 $) et 46 029 € (49 500 $) | 37 % / 42 % / 21 % | en cours | 41 977 € (45 142 $) | baissier (provisoire) |  | oui |
 | SV20261213 | 2026-12-13 06:42 | 2026-12-20 06:42 | 42 775 € (46 000 $) et 47 424 € (51 000 $) | 36 % / 43 % / 21 % | en cours | 41 977 € (45 142 $) | baissier (provisoire) |  | oui |
 | SV20261212 | 2026-12-12 06:42 | 2026-12-19 06:42 | 42 310 € (45 500 $) et 46 494 € (50 000 $) | 38 % / 42 % / 20 % | en cours | 41 977 € (45 142 $) | baissier (provisoire) |  | oui |
@@ -119,7 +120,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 | SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 653 € (62 000 $) et 63 093 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 56 536 € (60 799 $) | baissier | 45 % | oui |
 
 ## Intégrité du registre
-Aucune modification détectée sur les 56 lignes enregistrées (`papier/registre.csv`).
+Aucune modification détectée sur les 57 lignes enregistrées (`papier/registre.csv`).
 
 ## Annulations
 - P009 : demandée pour 2026-11-18T14:51, effective le 2026-11-18 18:49 UTC (Gain/risque au dernier objectif 1,49 frais compris (sous 1,5) : remplacé par P010 (objectif 2 à 61 800 $)).
