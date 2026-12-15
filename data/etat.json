@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-15T08:38:20+00:00",
+  "execution_utc": "2026-12-15T09:35:46+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -32,19 +32,19 @@
       "ok": true,
       "lignes": 32,
       "derniere_date": "2026-12-15",
-      "note": "(Kraken Futures, Deribit)",
+      "note": "(Kraken Futures)",
       "nature": "instantanée",
       "age_jours": 0,
       "fraicheur": "à jour"
     },
     "dvol": {
-      "ok": true,
+      "ok": false,
       "lignes": 2092,
       "derniere_date": "2026-12-14",
-      "note": "(Deribit)",
+      "note": "échec : HTTP 503 sur https://www.deribit.com/api/v2/public/get_volatility_index_data",
       "nature": "historique",
       "age_jours": 1,
-      "fraicheur": "à jour"
+      "fraicheur": "à jour (lancement en échec, donnée précédente)"
     },
     "peur_avidite": {
       "ok": true,
@@ -79,35 +79,35 @@
       "derniere_date": "2026-12-15 04:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.07,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-15 07:00",
+      "derniere_date": "2026-12-15 08:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.02,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
-      "ok": true,
+      "ok": false,
       "lignes": 2785,
       "derniere_date": "2026-12-14",
-      "note": "(Deribit)",
+      "note": "échec : aucun relevé ; interrompu au 2026-12-11 : HTTP 503 sur https://www.deribit.com/api/v2/public/get_funding_rate_history",
       "nature": "historique",
       "age_jours": 1,
-      "fraicheur": "à jour"
+      "fraicheur": "à jour (lancement en échec, donnée précédente)"
     },
     "options": {
-      "ok": true,
+      "ok": false,
       "lignes": 32,
       "derniere_date": "2026-12-15",
-      "note": "(Deribit)",
+      "note": "échec : HTTP 503 sur https://www.deribit.com/api/v2/public/get_book_summary_by_currency",
       "nature": "instantanée",
       "age_jours": 0,
-      "fraicheur": "à jour"
+      "fraicheur": "à jour (lancement en échec, donnée précédente)"
     },
     "contrat_kraken": {
       "ok": true,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-01 09:00",
-        "fin": "2026-12-15 07:00",
+        "debut": "2026-10-01 10:00",
+        "fin": "2026-12-15 08:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-01 09:00",
-        "fin": "2026-12-15 07:00",
+        "debut": "2026-10-01 10:00",
+        "fin": "2026-12-15 08:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3608,
+        "lignes": 3609,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-15 08:00",
+        "fin": "2026-12-15 09:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-01 09:00",
-      "fin": "2026-12-15 07:00",
-      "moyen": 0.00012230661248082458,
+      "debut": "2026-10-01 10:00",
+      "fin": "2026-12-15 08:00",
+      "moyen": 0.00012234475675375605,
       "median_abs": 0.00013712820977485052,
       "p95_abs": 0.0004264923651984942,
       "max_abs": 0.00299708243226382

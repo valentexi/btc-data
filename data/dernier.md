@@ -1,4 +1,4 @@
-# Dernier relevé BTC (15/12/2026 08:38 UTC)
+# Dernier relevé BTC (15/12/2026 09:35 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,9 +16,9 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 988 € (68 812 $) | -33,6 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-15 à 08:38 UTC) : 0,0059 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0078 % (négatif : les shorts paient les longs) ; Deribit : -0,0258 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-15 à 09:35 UTC) : -0,0022 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : 0,0090 % (positif : les longs paient les shorts) ; Deribit : -0,0258 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-14 : -0,0029 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : -0,0021 % (négatif : les shorts paient les longs)
-- Intérêt ouvert sur le contrat Kraken : 2 903 BTC (relevé du 2026-12-15)
+- Intérêt ouvert sur le contrat Kraken : 2 932 BTC (relevé du 2026-12-15)
 - Volatilité implicite (DVOL) : 68,3 le 2026-12-14
 - Options Deribit, rapport puts/calls : 0,82 en positions ouvertes, 1,92 en volume sur 24 h (relevé du 2026-12-15)
 - Échéance d'options la plus chargée : 2026-12-25, 210 955 BTC en positions ouvertes, « max pain » à 57 653 € (62 000 $)
@@ -41,7 +41,7 @@ Supports majeurs (définition de la méthode), clôture du 2026-12-14 à 42 498
 | Plus bas des 90 jours précédents | 37 928 € (40 788 $) | +12,0 % | repris le 2026-12-05 |
 
 - **Long de retournement : exclu** (aucun support majeur qui tient à moins de 3 % sous le prix).
-- **Condition éliminatoire du short (support, financement, peur) : inactive** (posé sur un support majeur : non ; financement en direct négatif : non ; peur extrême (≤ 20) : oui).
+- **Condition éliminatoire du short (support, financement, peur) : inactive** (posé sur un support majeur : non ; financement en direct négatif : oui ; peur extrême (≤ 20) : oui).
 
 ## Macro (dernières clôtures connues)
 - Taux américain à 10 ans : 4,86 % (2026-12-14)
@@ -85,22 +85,22 @@ Supports majeurs (définition de la méthode), clôture du 2026-12-14 à 42 498
 Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un ETF Nasdaq à levier x2 pèse environ deux fois le bêta du Nasdaq-100. La « part expliquée » dit quelle fraction des mouvements de l'actif vient du BTC : le reste n'est pas couvert par un short BTC.
 
 ## État et fraîcheur des sources
-**Relevé complet : toutes les sources sont à jour.**
+**Attention : 3 source(s) en échec ou en retard.** Une donnée absente ou périmée est « indisponible » : elle ne compte jamais en faveur d'un trade.
 
 | Source | Nature | Lancement | Dernière donnée | Âge | Fraîcheur | Remarque |
 |---|---|---|---|---|---|---|
 | prix | historique | ok | 2026-12-14 | 1 j | à jour | (Coinbase) |
 | eurusd | différée | ok | 2026-12-14 | 1 j | à jour | (BCE) |
 | financement | historique | ok | 2026-12-14 | 1 j | à jour | (Kraken Futures) |
-| derives | instantanée | ok | 2026-12-15 | 0 j | à jour | (Kraken Futures, Deribit) |
-| dvol | historique | ok | 2026-12-14 | 1 j | à jour | (Deribit) |
+| derives | instantanée | ok | 2026-12-15 | 0 j | à jour | (Kraken Futures) |
+| dvol | historique | **échec** | 2026-12-14 | 1 j | à jour (lancement en échec, donnée précédente) | échec : HTTP 503 sur https://www.deribit.com/api/v2/public/get_volatility_index_data |
 | peur_avidite | historique | ok | 2026-12-15 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-14 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-14 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-15 04:00 | 0.03 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-15 07:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
-| financement_deribit | historique | ok | 2026-12-14 | 1 j | à jour | (Deribit) |
-| options | instantanée | ok | 2026-12-15 | 0 j | à jour | (Deribit) |
+| h4 | historique | ok | 2026-12-15 04:00 | 0.07 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-15 08:00 | 0.02 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| financement_deribit | historique | **échec** | 2026-12-14 | 1 j | à jour (lancement en échec, donnée précédente) | échec : aucun relevé ; interrompu au 2026-12-11 : HTTP 503 sur https://www.deribit.com/api/v2/public/get_funding_rate_history |
+| options | instantanée | **échec** | 2026-12-15 | 0 j | à jour (lancement en échec, donnée précédente) | échec : HTTP 503 sur https://www.deribit.com/api/v2/public/get_book_summary_by_currency |
 | contrat_kraken | instantanée | ok | 2026-12-15 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
 | actifs | différée | ok | 2026-12-14 | 1 j | à jour | (Yahoo Finance) |
 
@@ -111,10 +111,10 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3635 | 2017-01-01 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21807 | 2017-01-01 → 2026-12-15 04:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-01 → 2026-12-15 07:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-01 → 2026-12-15 07:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-01 → 2026-12-15 08:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-01 → 2026-12-15 08:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 398 | 2025-11-12 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 3608 | 2026-07-18 → 2026-12-15 08:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 3609 | 2026-07-18 → 2026-12-15 09:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2785 | 2019-05-01 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2092 | 2021-03-24 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3236 | 2018-02-01 → 2026-12-15 | 0 | 4 (0) | 0 |  |  | à vérifier |
