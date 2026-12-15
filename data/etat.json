@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-15T16:43:33+00:00",
+  "execution_utc": "2026-12-15T17:11:49+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-12-15 12:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.05,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-15 15:00",
+      "derniere_date": "2026-12-15 16:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-01 17:00",
-        "fin": "2026-12-15 15:00",
+        "debut": "2026-10-01 18:00",
+        "fin": "2026-12-15 16:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-01 17:00",
-        "fin": "2026-12-15 15:00",
+        "debut": "2026-10-01 18:00",
+        "fin": "2026-12-15 16:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3616,
+        "lignes": 3617,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-15 16:00",
+        "fin": "2026-12-15 17:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,10 +340,10 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-01 17:00",
-      "fin": "2026-12-15 15:00",
-      "moyen": 0.00012177668938167404,
-      "median_abs": 0.00013712820977485052,
+      "debut": "2026-10-01 18:00",
+      "fin": "2026-12-15 16:00",
+      "moyen": 0.00012191058692336851,
+      "median_abs": 0.0001372012145290924,
       "p95_abs": 0.0004264923651984942,
       "max_abs": 0.00299708243226382
     },
