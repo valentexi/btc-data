@@ -1,4 +1,4 @@
-# Dernier relevé BTC (15/12/2026 00:04 UTC)
+# Dernier relevé BTC (15/12/2026 01:02 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 988 € (68 812 $) | -33,6 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-15 à 00:04 UTC) : -0,0012 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0005 % (négatif : les shorts paient les longs) ; Deribit : -0,0067 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-15 à 01:01 UTC) : -0,0029 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0315 % (négatif : les shorts paient les longs) ; Deribit : -0,0070 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-14 : -0,0029 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : -0,0021 % (négatif : les shorts paient les longs)
-- Intérêt ouvert sur le contrat Kraken : 2 909 BTC (relevé du 2026-12-15)
+- Intérêt ouvert sur le contrat Kraken : 2 877 BTC (relevé du 2026-12-15)
 - Volatilité implicite (DVOL) : 68,3 le 2026-12-14
-- Options Deribit, rapport puts/calls : 0,82 en positions ouvertes, 1,64 en volume sur 24 h (relevé du 2026-12-15)
-- Échéance d'options la plus chargée : 2026-12-25, 210 780 BTC en positions ouvertes, « max pain » à 57 653 € (62 000 $)
+- Options Deribit, rapport puts/calls : 0,82 en positions ouvertes, 1,65 en volume sur 24 h (relevé du 2026-12-15)
+- Échéance d'options la plus chargée : 2026-12-25, 210 944 BTC en positions ouvertes, « max pain » à 57 653 € (62 000 $)
 - Fear & Greed : 5 le 2026-12-15, 7 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,94 le 2026-12-13
 
@@ -96,9 +96,9 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | dvol | historique | ok | 2026-12-14 | 1 j | à jour | (Deribit) |
 | peur_avidite | historique | ok | 2026-12-15 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-14 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
-| onchain | différée | ok | 2026-12-13 | 2 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-14 20:00 | 0.0 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-14 23:00 | 0.0 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| onchain | différée | ok | 2026-12-14 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
+| h4 | historique | ok | 2026-12-14 20:00 | 0.04 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-15 00:00 | 0.0 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-14 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-15 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-15 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -111,22 +111,22 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3635 | 2017-01-01 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21805 | 2017-01-01 → 2026-12-14 20:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-01 → 2026-12-14 23:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-01 → 2026-12-14 23:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-01 → 2026-12-15 00:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-01 → 2026-12-15 00:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 398 | 2025-11-12 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 3600 | 2026-07-18 → 2026-12-15 00:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 3601 | 2026-07-18 → 2026-12-15 01:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2785 | 2019-05-01 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2092 | 2021-03-24 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3236 | 2018-02-01 → 2026-12-15 | 0 | 4 (0) | 0 |  |  | à vérifier |
 | eurusd | 2547 | 2017-01-02 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 | macro | 2540 | 2017-01-03 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
-| onchain | 3634 | 2017-01-01 → 2026-12-13 | 0 | 0 (0) | 0 |  |  | ok |
+| onchain | 3635 | 2017-01-01 → 2026-12-14 | 0 | 0 (0) | 0 |  |  | ok |
 
 Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clôture, plus le retard supposé par le backtest). Heure de première collecte = borne haute de la publication : « confirmée » si la ligne a été vue avant l'heure de décision.
 
 | Fichier | Retard supposé | Lignes mesurées | Confirmées | Délai médian après la fin du jour | Délai max |
 |---|---|---|---|---|---|
-| onchain.csv | 1 j | 30 | 30 | 1,1 h | 9,1 h |
+| onchain.csv | 1 j | 31 | 31 | 1,0 h | 9,1 h |
 | macro.csv | 1 j | 23 | 23 | 0,8 h | 14,4 h |
 | peur_avidite.csv | 0 j | 31 | 31 | -23,2 h | -17,3 h |
 | financement_kraken.csv | 0 j | 31 | 0 | 0,8 h | 6,7 h |
@@ -135,9 +135,9 @@ Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clô
 
 Retard 0 non confirmé : prix de clôture et financement se forment jusqu'à la clôture même (le prix de clôture est la base de la décision ; le financement est fixé heure par heure). Le robot ne passant jamais à 0 h pile, cette méthode ne peut pas les confirmer : c'est une limite de la mesure, pas une fuite démontrée.
 
-Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 41, h1_recent.csv 343, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 2, macro.csv 42, onchain.csv 3.
+Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 44, h1_recent.csv 343, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 2, macro.csv 42, onchain.csv 3.
 
-Écart du contrat perpétuel Kraken au comptant Coinbase (1799 clôtures horaires communes, 2026-10-01 → 2026-12-14) : en moyenne 0,01 %, écart absolu médian 0,01 %, 95 % des heures sous 0,04 %, au plus 0,30 %. Le backtest rejoue Coinbase, le papier Kraken : un écart du même ordre que le glissement (0,10 %) ne change pas les conclusions ; un écart nettement plus grand les rendrait moins transposables.
+Écart du contrat perpétuel Kraken au comptant Coinbase (1799 clôtures horaires communes, 2026-10-01 → 2026-12-15) : en moyenne 0,01 %, écart absolu médian 0,01 %, 95 % des heures sous 0,04 %, au plus 0,30 %. Le backtest rejoue Coinbase, le papier Kraken : un écart du même ordre que le glissement (0,10 %) ne change pas les conclusions ; un écart nettement plus grand les rendrait moins transposables.
 
 Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fiable). À relever par recherche web ; à défaut, la famille concernée est notée sur ce qui reste, sans jamais dépasser 0 dans le sens du trade envisagé.
 
