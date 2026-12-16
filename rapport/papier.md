@@ -1,6 +1,6 @@
-# Mode papier (16/12/2026 06:40 UTC)
+# Mode papier (16/12/2026 06:46 UTC)
 
-Identifiant de reproduction : `4df8a1609f4f` (code bdada21, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `8b86aac70acb` (code 60964c3, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-16 05:00 UTC.
 
@@ -68,7 +68,7 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 30. Résolues : 23 (comptées : 23). En cours : 7.
+- Enregistrées : 31. Résolues : 23 (comptées : 23). En cours : 8.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 38 % (au hasard : 33 %).
 - Score de Brier moyen : 0,59 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
 - L'issue jugée la plus probable s'est réalisée dans 48 % des cas.
@@ -88,6 +88,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
+| SV20261216 | 2026-12-16 06:45 | 2026-12-23 06:45 | 39 132 € (42 000 $) et 43 790 € (47 000 $) | 40 % / 41 % / 19 % | en cours | 41 712 € (44 769 $) | neutre (provisoire) |  | oui |
 | SV20261215 | 2026-12-15 06:41 | 2026-12-22 06:41 | 39 132 € (42 000 $) et 43 324 € (46 500 $) | 38 % / 42 % / 20 % | en cours | 41 712 € (44 769 $) | neutre (provisoire) |  | oui |
 | SV20261214 | 2026-12-14 06:41 | 2026-12-21 06:41 | 42 393 € (45 500 $) et 46 119 € (49 500 $) | 37 % / 42 % / 21 % | en cours | 41 712 € (44 769 $) | baissier (provisoire) |  | oui |
 | SV20261213 | 2026-12-13 06:42 | 2026-12-20 06:42 | 42 858 € (46 000 $) et 47 517 € (51 000 $) | 36 % / 43 % / 21 % | en cours | 41 712 € (44 769 $) | baissier (provisoire) |  | oui |
@@ -120,7 +121,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 | SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 766 € (62 000 $) et 63 216 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 56 647 € (60 799 $) | baissier | 45 % | oui |
 
 ## Intégrité du registre
-Aucune modification détectée sur les 57 lignes enregistrées (`papier/registre.csv`).
+Aucune modification détectée sur les 58 lignes enregistrées (`papier/registre.csv`).
 
 ## Annulations
 - P009 : demandée pour 2026-11-18T14:51, effective le 2026-11-18 18:49 UTC (Gain/risque au dernier objectif 1,49 frais compris (sous 1,5) : remplacé par P010 (objectif 2 à 61 800 $)).
