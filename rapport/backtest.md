@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (16/12/2026 15:54 UTC)
+# Backtest BTC, version 2 (16/12/2026 16:51 UTC)
 
-Identifiant de reproduction : `cba76457275a` (code b8789f9, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `87fddb97d346` (code 2c51417, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,96).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `cba76457275a` (code b8789f9, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-16 (21 814 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-16 (21 815 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -275,7 +275,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 
 | Stop | 3 jours | 7 jours | 14 jours |
 |---|---|---|---|
-| 3 % | -0,11 R (300) | -0,13 R (272) | -0,14 R (270) |
+| 3 % | -0,11 R (301) | -0,13 R (273) | -0,14 R (271) |
 | 4 % | -0,09 R (267) | -0,12 R (220) | -0,11 R (213) |
 | 6 % | -0,05 R (229) | -0,05 R (165) | -0,04 R (148) |
 
@@ -285,7 +285,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 |---|---|---|---|
 | 3 % | -0,07 R (100) | -0,07 R (93) | -0,09 R (93) |
 | 4 % | -0,02 R (86) | -0,11 R (76) | -0,10 R (76) |
-| 6 % | -0,00 R (79) | +0,02 R (61) | +0,03 R (61) |
+| 6 % | -0,00 R (79) | +0,04 R (62) | +0,05 R (62) |
 
 ## Suivi de tendance sans stop, sans levier
 | Stratégie | Période | Rendement annuel | Pire baisse | Temps en position | Détenir sur la même période |
