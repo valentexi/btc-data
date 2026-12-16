@@ -1,4 +1,4 @@
-# Dernier relevé BTC (16/12/2026 06:46 UTC)
+# Dernier relevé BTC (16/12/2026 06:47 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,11 +16,11 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 63 987 € (68 677 $) | -35,6 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-16 à 06:46 UTC) : -0,0005 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0063 % (négatif : les shorts paient les longs) ; Deribit : -0,0237 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-16 à 06:47 UTC) : -0,0005 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0067 % (négatif : les shorts paient les longs) ; Deribit : -0,0237 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-15 : -0,0016 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : -0,0029 % (négatif : les shorts paient les longs)
-- Intérêt ouvert sur le contrat Kraken : 3 007 BTC (relevé du 2026-12-16)
+- Intérêt ouvert sur le contrat Kraken : 3 015 BTC (relevé du 2026-12-16)
 - Volatilité implicite (DVOL) : 73,7 le 2026-12-15
-- Options Deribit, rapport puts/calls : 0,82 en positions ouvertes, 1,24 en volume sur 24 h (relevé du 2026-12-16)
+- Options Deribit, rapport puts/calls : 0,82 en positions ouvertes, 1,25 en volume sur 24 h (relevé du 2026-12-16)
 - Échéance d'options la plus chargée : 2026-12-25, 209 996 BTC en positions ouvertes, « max pain » à 57 766 € (62 000 $)
 - Fear & Greed : 6 le 2026-12-16, 5 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,87 le 2026-12-15
