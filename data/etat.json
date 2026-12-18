@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-18T06:44:50+00:00",
+  "execution_utc": "2026-12-18T06:54:18+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -48,11 +48,11 @@
     },
     "peur_avidite": {
       "ok": true,
-      "lignes": 3238,
-      "derniere_date": "2026-12-17",
+      "lignes": 3239,
+      "derniere_date": "2026-12-18",
       "note": "(alternative.me)",
       "nature": "historique",
-      "age_jours": 1,
+      "age_jours": 0,
       "fraicheur": "à jour"
     },
     "macro": {
@@ -79,7 +79,7 @@
       "derniere_date": "2026-12-18 00:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.11,
+      "age_jours": 0.12,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
@@ -88,7 +88,7 @@
       "derniere_date": "2026-12-18 05:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -273,9 +273,9 @@
       },
       {
         "source": "peur_avidite",
-        "lignes": 3238,
+        "lignes": 3239,
         "debut": "2018-02-01",
-        "fin": "2026-12-17",
+        "fin": "2026-12-18",
         "doublons": 0,
         "desordre": 0,
         "trous": 4,
@@ -367,10 +367,10 @@
       {
         "fichier": "peur_avidite.csv",
         "retard_suppose_j": 0,
-        "lignes": 33,
-        "confirmees": 33,
-        "delai_median_h": -23.219166666666666,
-        "delai_max_h": -17.316666666666666
+        "lignes": 34,
+        "confirmees": 34,
+        "delai_median_h": -23.215833333333332,
+        "delai_max_h": -17.09888888888889
       },
       {
         "fichier": "financement_kraken.csv",

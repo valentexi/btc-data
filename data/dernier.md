@@ -1,4 +1,4 @@
-# Dernier relevé BTC (18/12/2026 06:44 UTC)
+# Dernier relevé BTC (18/12/2026 06:54 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,13 +16,13 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 083 € (68 639 $) | -34,8 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-18 à 06:44 UTC) : 0,0028 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0012 % (positif : les longs paient les shorts) ; Deribit : 0,0003 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-18 à 06:54 UTC) : 0,0028 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0007 % (négatif : les shorts paient les longs) ; Deribit : 0,0003 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-17 : 0,0007 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : -0,0023 % (négatif : les shorts paient les longs)
-- Intérêt ouvert sur le contrat Kraken : 3 065 BTC (relevé du 2026-12-18)
+- Intérêt ouvert sur le contrat Kraken : 3 062 BTC (relevé du 2026-12-18)
 - Volatilité implicite (DVOL) : 68,1 le 2026-12-17
-- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 0,79 en volume sur 24 h (relevé du 2026-12-18)
+- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 0,80 en volume sur 24 h (relevé du 2026-12-18)
 - Échéance d'options la plus chargée : 2026-12-25, 209 660 BTC en positions ouvertes, « max pain » à 57 884 € (62 000 $)
-- Fear & Greed : 8 le 2026-12-17, 5 sept jours plus tôt
+- Fear & Greed : 10 le 2026-12-18, 5 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,90 le 2026-12-17
 
 ## Lecture mécanique (règles fixes de la méthode, sans jugement)
@@ -94,11 +94,11 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | financement | historique | ok | 2026-12-17 | 1 j | à jour | (Kraken Futures) |
 | derives | instantanée | ok | 2026-12-18 | 0 j | à jour | (Kraken Futures, Deribit) |
 | dvol | historique | ok | 2026-12-17 | 1 j | à jour | (Deribit) |
-| peur_avidite | historique | ok | 2026-12-17 | 1 j | à jour | (alternative.me) |
+| peur_avidite | historique | ok | 2026-12-18 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-17 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-17 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-18 00:00 | 0.11 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-18 05:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-18 00:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-18 05:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-17 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-18 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-18 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -117,7 +117,7 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 | financement_kraken_h | 3678 | 2026-07-18 → 2026-12-18 06:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2788 | 2019-05-01 → 2026-12-17 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2095 | 2021-03-24 → 2026-12-17 | 0 | 0 (0) | 0 |  |  | ok |
-| peur_avidite | 3238 | 2018-02-01 → 2026-12-17 | 0 | 4 (0) | 0 |  |  | à vérifier |
+| peur_avidite | 3239 | 2018-02-01 → 2026-12-18 | 0 | 4 (0) | 0 |  |  | à vérifier |
 | eurusd | 2550 | 2017-01-02 → 2026-12-17 | 0 | 0 (0) | 0 |  |  | ok |
 | macro | 2543 | 2017-01-03 → 2026-12-17 | 0 | 0 (0) | 0 |  |  | ok |
 | onchain | 3638 | 2017-01-01 → 2026-12-17 | 0 | 0 (0) | 0 |  |  | ok |
@@ -128,7 +128,7 @@ Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clô
 |---|---|---|---|---|---|
 | onchain.csv | 1 j | 34 | 34 | 1,0 h | 9,1 h |
 | macro.csv | 1 j | 26 | 26 | 0,8 h | 14,4 h |
-| peur_avidite.csv | 0 j | 33 | 33 | -23,2 h | -17,3 h |
+| peur_avidite.csv | 0 j | 34 | 34 | -23,2 h | -17,1 h |
 | financement_kraken.csv | 0 j | 34 | 0 | 0,8 h | 6,7 h |
 | financement_deribit.csv | 0 j | 33 | 0 | 0,8 h | 6,7 h |
 | btc_jour.csv | 0 j | 34 | 0 | 0,8 h | 6,7 h |
