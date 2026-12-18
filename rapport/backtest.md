@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (18/12/2026 19:16 UTC)
+# Backtest BTC, version 2 (18/12/2026 20:13 UTC)
 
-Identifiant de reproduction : `d3beeda9704a` (code ce0c388, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `6755e044ea5e` (code 8a0e7c9, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,96).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `d3beeda9704a` (code ce0c388, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-18 (21 827 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-18 (21 828 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -37,11 +37,11 @@ Stop 4 %, objectif 6,5 %, 7 jours au plus, sortie unique.
 | L5 Long après une purge, sous la moyenne 200 jours | 137 | 40 | 31 % | -0,22 R | -0,38 R à -0,03 R | +0,01 R | -0,21 R sur 92 (contre -0,22 R sans) | -0,16 R | -0,29 R | -0,27 R | négatif |
 | L6 Long quand le financement est négatif (3 jours) | 276 | 65 | 42 % | +0,02 R | -0,12 R à +0,16 R | +0,01 R | +0,02 R sur 276 (contre +0,02 R sans) | +0,06 R | -0,02 R | -0,03 R | pas d'avantage démontré |
 | L7 Long quand le biais mécanique est ≥ +5 | 80 | 34 | 56 % | +0,20 R | -0,05 R à +0,42 R | +0,01 R | +0,15 R sur 76 (contre +0,17 R sans) | +0,48 R | +0,10 R | +0,15 R | pas d'avantage démontré |
-| S0 Référence : short chaque lundi | 520 | 104 | 42 % | -0,04 R | -0,14 R à +0,05 R | -0,06 R | -0,03 R sur 397 (contre -0,04 R sans) | -0,08 R | -0,01 R | -0,09 R | pas d'avantage démontré |
-| S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | 76 | 35 | 37 % | -0,11 R | -0,30 R à +0,10 R | -0,06 R | -0,25 R sur 50 (contre -0,25 R sans) | -0,07 R | -0,20 R | -0,16 R | pas d'avantage démontré |
-| S2 Short en avidité extrême (Fear & Greed ≥ 80) | 87 | 16 | 33 % | -0,14 R | -0,37 R à +0,20 R | -0,06 R | -0,11 R sur 86 (contre -0,14 R sans) | -0,17 R | -0,02 R | -0,19 R | pas d'avantage démontré |
-| S3 Short chaque lundi sous la moyenne 200 jours | 220 | 52 | 43 % | -0,04 R | -0,17 R à +0,09 R | -0,06 R | -0,05 R sur 164 (contre -0,05 R sans) | +0,01 R | -0,07 R | -0,09 R | pas d'avantage démontré |
-| S4 Short quand le biais mécanique est ≤ −5 | 47 | 20 | 51 % | +0,16 R | -0,26 R à +0,49 R | -0,06 R | +0,17 R sur 41 (contre +0,17 R sans) | -0,08 R | +0,23 R | +0,12 R | pas d'avantage démontré |
+| S0 Référence : short chaque lundi | 520 | 104 | 42 % | -0,04 R | -0,14 R à +0,05 R | -0,07 R | -0,03 R sur 397 (contre -0,04 R sans) | -0,08 R | -0,01 R | -0,09 R | pas d'avantage démontré |
+| S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | 76 | 35 | 37 % | -0,11 R | -0,30 R à +0,10 R | -0,07 R | -0,25 R sur 50 (contre -0,25 R sans) | -0,07 R | -0,20 R | -0,16 R | pas d'avantage démontré |
+| S2 Short en avidité extrême (Fear & Greed ≥ 80) | 87 | 16 | 33 % | -0,14 R | -0,37 R à +0,20 R | -0,07 R | -0,11 R sur 86 (contre -0,14 R sans) | -0,17 R | -0,02 R | -0,19 R | pas d'avantage démontré |
+| S3 Short chaque lundi sous la moyenne 200 jours | 220 | 52 | 43 % | -0,04 R | -0,17 R à +0,09 R | -0,07 R | -0,05 R sur 164 (contre -0,05 R sans) | +0,01 R | -0,07 R | -0,09 R | pas d'avantage démontré |
+| S4 Short quand le biais mécanique est ≤ −5 | 47 | 20 | 51 % | +0,16 R | -0,26 R à +0,49 R | -0,07 R | +0,17 R sur 41 (contre +0,17 R sans) | -0,08 R | +0,23 R | +0,12 R | pas d'avantage démontré |
 
 ## Configurations de la méthode, en bougies de 4 heures
 Entrée à l'ouverture de la bougie qui suit le signal. Stop derrière l'extrême des 3 dernières bougies (entre 1,5 % et 6 % ; au-delà, pas de trade). Moitié de la position sortie à 1,2 R, stop ramené à l'entrée, reste à 2,4 R, 5 jours au plus.
