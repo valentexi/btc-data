@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-19T04:46:55+00:00",
+  "execution_utc": "2026-12-19T05:50:19+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-19 00:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.08,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-19 03:00",
+      "derniere_date": "2026-12-19 04:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.03,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-05 05:00",
-        "fin": "2026-12-19 03:00",
+        "debut": "2026-10-05 06:00",
+        "fin": "2026-12-19 04:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-05 05:00",
-        "fin": "2026-12-19 03:00",
+        "debut": "2026-10-05 06:00",
+        "fin": "2026-12-19 04:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3700,
+        "lignes": 3701,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-19 04:00",
+        "fin": "2026-12-19 05:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,10 +340,10 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-05 05:00",
-      "fin": "2026-12-19 03:00",
-      "moyen": 0.00012471255708556802,
-      "median_abs": 0.00014039691845368907,
+      "debut": "2026-10-05 06:00",
+      "fin": "2026-12-19 04:00",
+      "moyen": 0.00012479487169508692,
+      "median_abs": 0.00014044062065310392,
       "p95_abs": 0.00042658714353986936,
       "max_abs": 0.00299708243226382
     },
