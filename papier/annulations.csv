@@ -1,3 +1,4 @@
 id,annule_utc,motif
 P009,2026-11-18T14:51,"Gain/risque au dernier objectif 1,49 frais compris (sous 1,5) : remplacé par P010 (objectif 2 à 61 800 $)"
 P010,2026-11-19T15:08,"Condition éliminatoire du short ACTIVE au relevé du 19 nov. 13:57 UTC (financement Kraken négatif, prix à 1,7 % du plus bas des 90 jours, peur extrême) : remplacé par P011, mêmes niveaux, sous condition de financement positif ou nul"
+P023,2026-12-19T06:43,"Veille du 19 déc. : série de six séances de sorties des ETF arrêtée le 18 déc. (+12,55 M$, SoSoValue via Bloomingbit), condition éliminatoire du short ; et prix monté au-dessus du stop (46 900 $) avant toute entrée (plus haut Kraken 47 175 $ hors mèche de 54 800 $ à 1 h UTC ; prix de marque 47 069 $ à 5 h 50 UTC) : thèse du rebond raté invalidée"
