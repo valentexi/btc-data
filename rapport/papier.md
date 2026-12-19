@@ -1,6 +1,6 @@
-# Mode papier (19/12/2026 06:40 UTC)
+# Mode papier (19/12/2026 06:44 UTC)
 
-Identifiant de reproduction : `499e5dded40e` (code 16c89d1, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `5f4410a6c611` (code 071d57c, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-19 05:00 UTC.
 
@@ -71,7 +71,7 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 33. Résolues : 26 (comptées : 26). En cours : 7.
+- Enregistrées : 34. Résolues : 26 (comptées : 26). En cours : 8.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 38 % (au hasard : 33 %).
 - Score de Brier moyen : 0,59 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
 - L'issue jugée la plus probable s'est réalisée dans 46 % des cas.
@@ -91,6 +91,7 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
+| SV20261219 | 2026-12-19 06:43 | 2026-12-26 06:43 | 42 040 € (45 000 $) et 45 777 € (49 000 $) | 38 % / 42 % / 20 % | en cours | 43 810 € (46 894 $) | neutre (provisoire) |  | oui |
 | SV20261218 | 2026-12-18 06:42 | 2026-12-25 06:42 | 39 238 € (42 000 $) et 44 376 € (47 500 $) | 38 % / 43 % / 19 % | en cours | 43 810 € (46 894 $) | neutre (provisoire) |  | oui |
 | SV20261217 | 2026-12-17 06:41 | 2026-12-24 06:41 | 39 705 € (42 500 $) et 44 376 € (47 500 $) | 38 % / 42 % / 20 % | en cours | 43 810 € (46 894 $) | neutre (provisoire) |  | oui |
 | SV20261216 | 2026-12-16 06:45 | 2026-12-23 06:45 | 39 238 € (42 000 $) et 43 909 € (47 000 $) | 40 % / 41 % / 19 % | en cours | 43 810 € (46 894 $) | neutre (provisoire) |  | oui |
@@ -126,11 +127,12 @@ Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées
 | SC015 | 2026-11-15 16:00 | 2026-11-22 16:00 | 57 922 € (62 000 $) et 63 388 € (67 850 $) | 45 % / 35 % / 20 % | résolu | 56 801 € (60 799 $) | baissier | 45 % | oui |
 
 ## Intégrité du registre
-Aucune modification détectée sur les 61 lignes enregistrées (`papier/registre.csv`).
+Aucune modification détectée sur les 63 lignes enregistrées (`papier/registre.csv`).
 
 ## Annulations
 - P009 : demandée pour 2026-11-18T14:51, effective le 2026-11-18 18:49 UTC (Gain/risque au dernier objectif 1,49 frais compris (sous 1,5) : remplacé par P010 (objectif 2 à 61 800 $)).
 - P010 : demandée pour 2026-11-19T15:08, effective le 2026-11-19 15:09 UTC (Condition éliminatoire du short ACTIVE au relevé du 19 nov. 13:57 UTC (financement Kraken négatif, prix à 1,7 % du plus bas des 90 jours, peur extrême) : remplacé par P011, mêmes niveaux, sous condition de financement positif ou nul).
+- P023 : demandée pour 2026-12-19T06:43, effective le 2026-12-19 06:44 UTC (Veille du 19 déc. : série de six séances de sorties des ETF arrêtée le 18 déc. (+12,55 M$, SoSoValue via Bloomingbit), condition éliminatoire du short ; et prix monté au-dessus du stop (46 900 $) avant toute entrée (plus haut Kraken 47 175 $ hors mèche de 54 800 $ à 1 h UTC ; prix de marque 47 069 $ à 5 h 50 UTC) : thèse du rebond raté invalidée).
 
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |

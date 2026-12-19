@@ -1,5 +1,5 @@
 {
- "code": "16c89d15e02201904ecb9a5ffff0df3f9531fa39",
+ "code": "071d57c3d6ecaf3343ded89111b4b2d2b2051bfb",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "2b1fd9f02a140c0fb9978ad2c9e08f43f65cf785f23dd36a0b5a9283e6569b0a",
@@ -129,21 +129,21 @@
   "data/h4/btc_h4_2026-12.csv": "284acf828d1bf5a9f878cc6cf4ad60c073eb538f64035ed38c59b8627ae9defa",
   "data/peur_avidite.csv": "bdb66b2a85bf629ff2df05f8a8f47245f801eb1e472062a9fd5e5c08ebe8dac3",
   "papier/alertes.csv": "7d9e1b4c2ccf1bf0cdd3c506b137ff7381829353d39f63ddba63c9384632e1ed",
-  "papier/annulations.csv": "f9b73c8944ab70c34ee4f7888186cdb95efb2174059f3012128fb935f46c9a23",
+  "papier/annulations.csv": "16f4af99ae93efda5446c3f47a81bb87ea3b6edf2aa226a5f571c3e997283e9d",
   "papier/configurations.csv": "5f6049528f69c42c6c0e73798002facc7951a797f374ab2cce65fba023196040",
   "papier/plans.csv": "e88e132eb856887440d84b7664308986d923e1a6db9c5081c71568506652dc9f",
   "papier/plans_regles.csv": "a52043ad7c67578520ba32c2cc402cc56d5f8437a59813c3164ccf85f78c475f",
-  "papier/registre.csv": "18362d8cdbcf4cbc213506a2b4a20f7c151c4bcbb738d09f418641690db14a65",
+  "papier/registre.csv": "10f366f9760aeafacd3efbd51cb615be076ab8074292b152d973b7f15785605a",
   "papier/resultats.csv": "b4697aa6aec093d4586006bde30ba95786aae470c95ce881561999b0f66f1599",
-  "papier/scenarios.csv": "96d93a21769fbb7054086a3e8f641e546bc4cdfd283cf912919bf1eb62559819"
+  "papier/scenarios.csv": "c188092018494a210a940fc7e934fade51f8e4e329f634ffb7c29a16261fe2dd"
  },
- "empreinte_resultat": "dea8509e2cea6619f7fd677b395e55de6c98813bf607c7d5e07546e4ee2b50a3",
+ "empreinte_resultat": "9285ee0293d1cfe7a37a7626ece1dfedc7997a11b0ba32f579289496e9bbcd25",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "499e5dded40e",
+ "identifiant": "5f4410a6c611",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-19T06:40:52.699818+00:00",
+  "maintenant_utc": "2026-12-19T06:44:37.227075+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
