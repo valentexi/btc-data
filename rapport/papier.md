@@ -1,13 +1,13 @@
-# Mode papier (19/12/2026 06:45 UTC)
+# Mode papier (19/12/2026 07:38 UTC)
 
-Identifiant de reproduction : `95fd1f77f58d` (code 071d57c, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `2613ea63091b` (code 1c2da94, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-19 05:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-19 06:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-19 05:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-19 06:00 UTC.
 
 ## Plans de Claude
-- Enregistrés : 22. Entrés : 6 (clos 6, ouverts 0). En attente : 1. Expirés ou annulés sans entrée : 15. Abandonnés (condition non remplie) : 0.
+- Enregistrés : 22. Entrés : 6 (clos 6, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 16. Abandonnés (condition non remplie) : 0.
 - **Comptés au critère** (enregistrés avant leur entrée, jamais modifiés) : 5 clos, 40 % gagnants, -0,11 R par trade, -0,54 R au total (3,87 €), intervalle à 95 % -0,31 R à +0,71 R. Ouverts et comptés : 0.
 - Hors critère : P001 (enregistré après l'entrée).
 - Tous les plans entrés, pour mémoire : 6 clos, 33 % gagnants, -0,26 R par trade, -1,54 R au total (1,37 €), intervalle à 95 % -0,45 R à +0,71 R.
@@ -45,9 +45,6 @@ Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant
 | S4-2026-11-15 | règle | short | clos | objectif | +1,52 R | 4,00 % | 2,44 % | 1,64 | 2,31 R | 0,13 R |
 | P007 | Claude | short | clos | durée | -0,16 R | 2,50 % | 2,64 % | 0,95 ⚠ | 0,65 R | 0,81 R |
 | P001 | Claude | long | clos | stop | -1,00 R | 3,94 % | 1,65 % | 2,38 | 0,21 R | 1,02 R |
-
-Plans en attente (entrée prévue, ATR actuel) :
-- P023 (short) : stop 3,30 %, ATR 4 h 3,46 %, soit 0,95 ATR : **plus étroit que le repère de 1,0 ATR**.
 
 ## Par configuration et par jour d'entrée
 Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premier bilan (30 plans) : avec quelques plans par ligne, ces moyennes ne veulent rien dire.
@@ -137,7 +134,7 @@ Aucune modification détectée sur les 63 lignes enregistrées (`papier/registre
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P023 | 2026-12-18T06:42 | 2026-12-18 06:43 | short | en attente du déclencheur |  |  |  | n.d. |  | – | D-S | contrat Kraken |
+| P023 | 2026-12-18T06:42 | 2026-12-18 06:43 | short | annulé avant entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P022 | 2026-12-11T06:41 | 2026-12-11 06:42 | short | clos | 2026-12-12 20:00 à 44 614 € (47 755 $) | 2026-12-14 20:00 | durée | +0,71 R | 6,99 € | oui | D-S | contrat Kraken |
 | P021 | 2026-12-04T16:07 | 2026-12-04 16:08 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P020 | 2026-11-30T00:12 | 2026-11-30 00:13 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
