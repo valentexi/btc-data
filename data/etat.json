@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-19T16:11:33+00:00",
+  "execution_utc": "2026-12-19T17:08:34+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -77,15 +77,15 @@
       "ok": true,
       "lignes": 21833,
       "derniere_date": "2026-12-19 12:00",
-      "note": "(Coinbase, heures agrégées)",
+      "note": "(secours Kraken ; interrompu au 2026-12-17 : HTTP 503 sur https://api.exchange.coinbase.com/products/BTC-USD/candles)",
       "nature": "historique",
-      "age_jours": 0.01,
+      "age_jours": 0.05,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-19 15:00",
+      "derniere_date": "2026-12-19 16:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.01,
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-05 17:00",
-        "fin": "2026-12-19 15:00",
+        "debut": "2026-10-05 18:00",
+        "fin": "2026-12-19 16:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3712,
+        "lignes": 3713,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-19 16:00",
+        "fin": "2026-12-19 17:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1799,
-      "debut": "2026-10-05 17:00",
+      "heures": 1798,
+      "debut": "2026-10-05 18:00",
       "fin": "2026-12-19 15:00",
-      "moyen": 0.0001248716339831953,
-      "median_abs": 0.00014044062065310392,
-      "p95_abs": 0.00042658714353986936,
+      "moyen": 0.000124857685780579,
+      "median_abs": 0.0001404187695533965,
+      "p95_abs": 0.000426591734733095,
       "max_abs": 0.00299708243226382
     },
     "disponibilite": [

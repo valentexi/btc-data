@@ -1,5 +1,5 @@
 {
- "code": "2565bc1ddc3a4d9551275d51cff0906e41cdd390",
+ "code": "bf5d96d386074678744136c17c41113b7597b26c",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "2b1fd9f02a140c0fb9978ad2c9e08f43f65cf785f23dd36a0b5a9283e6569b0a",
@@ -120,9 +120,9 @@
   "data/h4/btc_h4_2026-05.csv": "35327706e7ebe8f744160e26113c7d6b645c3a5bc45266802d4bd9fcffb6d7b5",
   "data/h4/btc_h4_2026-06.csv": "772463b826d9b6c5ae6cb0563c49026bbaa4ac2a90e850e66bfb4249dc904182",
   "data/h4/btc_h4_2026-07.csv": "6727927ec102e9ee9c407f47161373e0d0a1dff1f41ac00ccfe24411af3fafa8",
-  "data/h4/btc_h4_2026-08.csv": "5ece7c78e3c66051d9c1073e7d713110041d34f1713e865f2fa59886bfab2602",
-  "data/h4/btc_h4_2026-09.csv": "1cba2a43232d6a7d9bbe482af8a977168fc6719d4f3c99609ad304f534ba5a0b",
-  "data/h4/btc_h4_2026-10.csv": "1e7ffd7020880f5ffd1a564405d455f4d53ebd9b194af122a0014709445a3bc3",
+  "data/h4/btc_h4_2026-08.csv": "026f00725cee210d70d61b00cbcf81dffa3bcb824177bed2768e913df972ec04",
+  "data/h4/btc_h4_2026-09.csv": "a8e030bcc51dbb611667bd80a113c5b879dd85e55febedf145d5cf895a2851b8",
+  "data/h4/btc_h4_2026-10.csv": "19b638967de16f83b718bb01899d4498e6566555e88ded03235ab50ffb3ff5ab",
   "data/h4/btc_h4_2026-11.csv": "70176d92592b05116874ca60f8b252b3367d7152a59932c2702b21572714efa8",
   "data/h4/btc_h4_2026-12.csv": "c39fe08dcb061e31faaa685cf9368732f00796e7af6a4650f2dec007436985ca",
   "data/macro.csv": "17232ac70c8face56a906c9c75a83c71b4b71295a2e9d561171217a6d9622fb3",
@@ -130,13 +130,13 @@
   "data/peur_avidite.csv": "bdb66b2a85bf629ff2df05f8a8f47245f801eb1e472062a9fd5e5c08ebe8dac3",
   "papier/resultats.csv": "05a127aa71b16bd49ef839ed60f654ed11949f518fcf31a2be5517134f84988e"
  },
- "empreinte_resultat": "5341f2d6c1646788c031e72774d84cdda17c60de7357728abc8c55f4ccfe0446",
+ "empreinte_resultat": "f2eed6e473c26eb9f7f4b9c0e32543aa7bd887949e327e872a8c6388190a3b72",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "4847774e7193",
+ "identifiant": "8273d7821fff",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
