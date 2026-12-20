@@ -1,4 +1,4 @@
-# Dernier relevé BTC (20/12/2026 21:29 UTC)
+# Dernier relevé BTC (20/12/2026 21:40 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 050 € (68 559 $) | -31,4 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-20 à 21:29 UTC) : 0,0089 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0094 % (positif : les longs paient les shorts) ; Deribit : 0,0014 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-20 à 21:40 UTC) : 0,0089 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0087 % (positif : les longs paient les shorts) ; Deribit : 0,0014 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-19 : 0,0152 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0011 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 588 BTC (relevé du 2026-12-20)
+- Intérêt ouvert sur le contrat Kraken : 2 591 BTC (relevé du 2026-12-20)
 - Volatilité implicite (DVOL) : 66,9 le 2026-12-19
 - Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 0,60 en volume sur 24 h (relevé du 2026-12-20)
-- Échéance d'options la plus chargée : 2026-12-25, 210 014 BTC en positions ouvertes, « max pain » à 57 922 € (62 000 $)
+- Échéance d'options la plus chargée : 2026-12-25, 210 015 BTC en positions ouvertes, « max pain » à 57 922 € (62 000 $)
 - Fear & Greed : 13 le 2026-12-20, 7 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,95 le 2026-12-19
 
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-20 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-18 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-19 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-20 16:00 | 0.06 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-20 20:00 | 0.02 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-20 16:00 | 0.07 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-20 20:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-19 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-20 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-20 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
