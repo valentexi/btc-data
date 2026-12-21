@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (21/12/2026 13:50 UTC)
+# Backtest BTC, version 2 (21/12/2026 14:47 UTC)
 
-Identifiant de reproduction : `358b984e1764` (code 62e0e0e, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `7ab00605b5da` (code 15a720a, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,99).
@@ -10,7 +10,7 @@ Identifiant de reproduction : `358b984e1764` (code 62e0e0e, Python 3.12.16, pand
 - 3 nettement perdante(s) : L5 Long après une purge, sous la moyenne 200 jours ; B-S-mm200 Short sur rejet sous la moyenne 200 jours ; D-L Long sur retour au-dessus d'une résistance cassée.
 - Avec 26 tests, le hasard seul ferait ressortir environ 0,7 faux « positif ». Un résultat isolé ne prouve rien.
 - Sélection annuelle sur le passé (règle choisie chaque 1er janvier, puis suivie ; pseudo hors échantillon, voir sa section) : 80 trades, -0,11 R par trade, intervalle -0,29 R à +0,11 R.
-- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,06, intervalle -0,02 à 0,13).
+- Biais mécanique (cinq familles sur sept) et variation du prix à 7 jours : aucun lien mesurable (corrélation de rang 0,05, intervalle -0,02 à 0,13).
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
