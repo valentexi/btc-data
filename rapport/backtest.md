@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (21/12/2026 11:56 UTC)
+# Backtest BTC, version 2 (21/12/2026 12:23 UTC)
 
-Identifiant de reproduction : `86a1007d7f4e` (code a2b025b, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `50dad397fdc9` (code 3c21c93, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,99).
@@ -14,12 +14,12 @@ Identifiant de reproduction : `86a1007d7f4e` (code a2b025b, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-21 (21 843 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-21 (21 844 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
 - Avec financement réel : résultat sur les seuls trades dont le financement est connu (Kraken depuis un an, Deribit depuis 2019), comparé au même échantillon sans financement. Aucun financement n'est supposé quand il manque.
-- Moitiés : avant et après le 2021-12-26. Coûts dégradés : frais doublés, glissement triplé.
+- Moitiés : avant et après le 2021-12-27. Coûts dégradés : frais doublés, glissement triplé.
 - Hypothèses d'exécution (`simulation.HYPOTHESES`, modifiables par variable d'environnement) : glissement des ordres au marché sans stop (entrée à l'ouverture, sortie en fin de durée) 0,00 % (optimiste : spread non collecté) ; ordre limite : exécuté dès que le prix touche le niveau (optimiste) ; rempli en cours de bougie : objectifs de cette bougie ignorés, stop compté (le prix a forcément franchi le niveau avant un stop situé au-delà) ; rempli à l'ouverture (ouverture déjà meilleure que le niveau) : bougie entière, comme une entrée au marché ; stop et objectif dans la même bougie : stop compté.
 - Données externes : chaque décision n'utilise que ce qui était publié à la clôture (0 h UTC). On-chain (Coin Metrics) et macro : valeur de la veille, leur publication arrivant après minuit (mesuré sur l'historique du dépôt). Fear & Greed, financement et prix : valeur du jour. Depuis cette correction (28 nov. 2026), S4 et L7 ne profitent plus d'une information que l'on n'aurait pas eue.
 - Verdicts : « candidat » exige un intervalle entièrement positif, deux moitiés positives, mieux que la référence et un résultat encore positif avec des coûts dégradés.
@@ -30,8 +30,8 @@ Stop 4 %, objectif 6,5 %, 7 jours au plus, sortie unique.
 | Règle | Trades | Épisodes | Gagnants | R moyen | Intervalle à 95 % | Référence | Avec financement réel | 1re moitié | 2e moitié | Coûts dégradés | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L0 Référence : long chaque lundi | 519 | 104 | 41 % | +0,01 R | -0,08 R à +0,11 R | +0,01 R | -0,05 R sur 397 (contre -0,03 R sans) | +0,03 R | -0,02 R | -0,04 R | pas d'avantage démontré |
-| L1 Long en peur extrême (Fear & Greed ≤ 20) | 241 | 43 | 35 % | -0,14 R | -0,30 R à +0,02 R | +0,01 R | -0,16 R sur 190 (contre -0,16 R sans) | -0,06 R | -0,22 R | -0,19 R | pas d'avantage démontré |
-| L2 Long en peur extrême, sous la moyenne 200 jours | 222 | 40 | 36 % | -0,11 R | -0,28 R à +0,07 R | +0,01 R | -0,13 R sur 172 (contre -0,13 R sans) | +0,01 R | -0,22 R | -0,17 R | pas d'avantage démontré |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | 242 | 43 | 35 % | -0,14 R | -0,30 R à +0,02 R | +0,01 R | -0,16 R sur 190 (contre -0,16 R sans) | -0,06 R | -0,22 R | -0,20 R | pas d'avantage démontré |
+| L2 Long en peur extrême, sous la moyenne 200 jours | 223 | 40 | 36 % | -0,12 R | -0,29 R à +0,07 R | +0,01 R | -0,13 R sur 172 (contre -0,13 R sans) | +0,01 R | -0,22 R | -0,17 R | pas d'avantage démontré |
 | L3 Long en peur extrême, au-dessus de la moyenne 200 jours | 19 | 7 | 21 % | -0,47 R | -0,86 R à -0,19 R | +0,01 R | -0,44 R sur 18 (contre -0,44 R sans) | -0,53 R | -0,16 R | -0,53 R | échantillon insuffisant |
 | L4 Long après une purge (−10 % en 7 jours) | 238 | 66 | 34 % | -0,17 R | -0,30 R à +0,00 R | +0,01 R | -0,15 R sur 142 (contre -0,15 R sans) | -0,16 R | -0,19 R | -0,22 R | pas d'avantage démontré |
 | L5 Long après une purge, sous la moyenne 200 jours | 138 | 40 | 32 % | -0,20 R | -0,38 R à -0,02 R | +0,01 R | -0,19 R sur 93 (contre -0,20 R sans) | -0,16 R | -0,26 R | -0,26 R | négatif |
@@ -100,8 +100,8 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 | *Référence long (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | +0,00 R (1182) | -0,00 R (1107) | -0,04 R (732) |
 | *Référence short (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | -0,10 R (1182) | -0,02 R (1107) | -0,06 R (732) |
 | L0 Référence : long chaque lundi | -0,07 R (186) | +0,20 R (84) | -0,05 R (173) | -0,05 R (47) |
-| L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,15 R (170) |
-| L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,14 R (169) |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,15 R (171) |
+| L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,15 R (170) |
 | L3 Long en peur extrême, au-dessus de la moyenne 200 jours | +1,52 R (1) | -0,55 R (17) | aucun trade | -1,00 R (1) |
 | L4 Long après une purge (−10 % en 7 jours) | +0,68 R (3) | -0,17 R (88) | -0,06 R (24) | -0,25 R (106) |
 | L5 Long après une purge, sous la moyenne 200 jours | +1,52 R (1) | -0,47 R (9) | -0,06 R (24) | -0,23 R (104) |
@@ -139,7 +139,7 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
-| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,71) | 151 | +0,16 R | p = 0,757 | p = 0,863 |
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,71) | 151 | +0,16 R | p = 0,756 | p = 0,862 |
 | dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,27) | 145 | +0,12 R | p = 0,977 | p = 0,976 |
 | normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,71) | 151 | +0,16 R | p = 0,780 | p = 0,988 |
 | dégradés, avec filtres de régime | L6 Long quand le financement est négatif (3 jours) · haussier calme (1,38) | 26 | +0,28 R | p = 0,983 | p = 0,999 |
@@ -276,7 +276,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 | Stop | 3 jours | 7 jours | 14 jours |
 |---|---|---|---|
 | 3 % | -0,10 R (304) | -0,12 R (276) | -0,13 R (274) |
-| 4 % | -0,09 R (269) | -0,11 R (222) | -0,11 R (215) |
+| 4 % | -0,09 R (270) | -0,12 R (223) | -0,11 R (216) |
 | 6 % | -0,05 R (230) | -0,05 R (165) | -0,04 R (148) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
