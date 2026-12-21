@@ -1,9 +1,9 @@
 {
- "code": "2f114b3d6a9cd84a68c12b19e5bd5c05969bc943",
+ "code": "ad45f4dac79de7f573f549f8d36f2951a2c49b4d",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "348abeedab03cc52f741a03f7f6b6e1c963226e084c2cbd4304e76b56500f7e2",
-  "data/financement_deribit.csv": "a643b937824080a18592223ec1a8170e9faf320ae69d086f5b46bf55ce0ed8b0",
+  "data/financement_deribit.csv": "c3ab823cf5d9a25b7b15d74395faffaeadebc5eba9fa15da156af31655b6501f",
   "data/financement_kraken.csv": "09c9d31a356d29391d877d057a4ef4600452c47a6d41460a74e465c94d1676dd",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
@@ -130,13 +130,13 @@
   "data/peur_avidite.csv": "df2afddb926a46eeb1706a7d67dec0fe3f7129662c2c0671d0efb6870bfeaae3",
   "papier/resultats.csv": "05a127aa71b16bd49ef839ed60f654ed11949f518fcf31a2be5517134f84988e"
  },
- "empreinte_resultat": "7800583a290cf651b74b330424474589cbc48564c0784a1e0dc685f4de3d0599",
+ "empreinte_resultat": "542fcdeecc1ce36031fa2653e0ef219887b689af19800deb07dfc06a7c895f50",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "8d9b87a062fd",
+ "identifiant": "ff93dd4f1d58",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
