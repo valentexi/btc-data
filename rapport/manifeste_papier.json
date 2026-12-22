@@ -1,12 +1,12 @@
 {
- "code": "35a5e39ab50b1e684f2c6b109049a9d99b1e6885",
+ "code": "9f628c6f812902e4aa4f2a8c5801a204154e641e",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "348abeedab03cc52f741a03f7f6b6e1c963226e084c2cbd4304e76b56500f7e2",
-  "data/financement_kraken.csv": "09c9d31a356d29391d877d057a4ef4600452c47a6d41460a74e465c94d1676dd",
-  "data/financement_kraken_h.csv": "2b319933d5ca4322d12683d6cbcb49fdafe81699adff768ebe0507225222f2ed",
-  "data/h1_kraken.csv": "cfdf7ac5dfc0006e9a97a13c51619a1d42b4f619fbb705a48f754d2863c326cc",
-  "data/h1_recent.csv": "c96b1f7350a6e826ee9210cfad23ca6b08fb81c070aea011b09ad09187ac5f23",
+  "data/btc_jour.csv": "98f43eee07bcfa11eefc538f93db5a356680e916335bf73039feb808113a194e",
+  "data/financement_kraken.csv": "74f925eb540513822569022a2375fca344e7adfd951acf1902808946254b3430",
+  "data/financement_kraken_h.csv": "94507177f77c46f47689d8e7a9a3417cc5c13c2720b4cf670d5462818780f118",
+  "data/h1_kraken.csv": "f560d49c43f352ccf092076b4b9910ca1e886481adf666ef0c65478e37802ff6",
+  "data/h1_recent.csv": "51320636160aa4825f21aee8275382cdd032133e1cb06b127d2b4bb5f7961212",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -126,8 +126,8 @@
   "data/h4/btc_h4_2026-09.csv": "a8e030bcc51dbb611667bd80a113c5b879dd85e55febedf145d5cf895a2851b8",
   "data/h4/btc_h4_2026-10.csv": "19b638967de16f83b718bb01899d4498e6566555e88ded03235ab50ffb3ff5ab",
   "data/h4/btc_h4_2026-11.csv": "70176d92592b05116874ca60f8b252b3367d7152a59932c2702b21572714efa8",
-  "data/h4/btc_h4_2026-12.csv": "b9526c88ce639f1eb11443f084cff94833bd508c786bcce451d73f2791fb216c",
-  "data/peur_avidite.csv": "df2afddb926a46eeb1706a7d67dec0fe3f7129662c2c0671d0efb6870bfeaae3",
+  "data/h4/btc_h4_2026-12.csv": "4667f232c56a2ce8262552de4ead2c228b4f24adf9a9083318ea1d26a2806cab",
+  "data/peur_avidite.csv": "5db8700c634f62eda75091824220fa8942e712f2ea3c9b5026d89f8b6f485467",
   "papier/alertes.csv": "7d9e1b4c2ccf1bf0cdd3c506b137ff7381829353d39f63ddba63c9384632e1ed",
   "papier/annulations.csv": "16f4af99ae93efda5446c3f47a81bb87ea3b6edf2aa226a5f571c3e997283e9d",
   "papier/configurations.csv": "5f6049528f69c42c6c0e73798002facc7951a797f374ab2cce65fba023196040",
@@ -137,13 +137,13 @@
   "papier/resultats.csv": "05a127aa71b16bd49ef839ed60f654ed11949f518fcf31a2be5517134f84988e",
   "papier/scenarios.csv": "4d40202d81e5e427bd9349c4d60573aefb6983658d6cb56c55994c52e7c1e2ce"
  },
- "empreinte_resultat": "f0bc3426857d02201e1e6f71bb61533e4c8192665e151d42fc5751fcb90ec74f",
+ "empreinte_resultat": "9ee51dc30a977df22b37e7c15141f259d165196b1c8961e2910fe08ce054adf5",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "6e7f3b92c377",
+ "identifiant": "ee96fc3c6752",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-21T23:21:25.535214+00:00",
+  "maintenant_utc": "2026-12-22T00:18:22.283797+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
