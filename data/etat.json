@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-22T00:18:21+00:00",
+  "execution_utc": "2026-12-22T00:26:25+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,7 +79,7 @@
       "derniere_date": "2026-12-21 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.01,
+      "age_jours": 0.02,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
@@ -88,7 +88,7 @@
       "derniere_date": "2026-12-21 23:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.01,
+      "age_jours": 0.02,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -399,7 +399,7 @@
     ],
     "revisions": {
       "btc_jour.csv": 240,
-      "financement_deribit.csv": 60,
+      "financement_deribit.csv": 63,
       "h1_recent.csv": 346,
       "h4/btc_h4_2026-11.csv": 113,
       "h4/btc_h4_2026-12.csv": 3,
