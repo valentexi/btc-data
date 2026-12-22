@@ -1,12 +1,12 @@
 {
- "code": "015ef13f9dc828d468915b503cbad34e5717ec01",
+ "code": "d72a19833548c9dc96ace49781273d2bef47bc1a",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "98f43eee07bcfa11eefc538f93db5a356680e916335bf73039feb808113a194e",
   "data/financement_kraken.csv": "74f925eb540513822569022a2375fca344e7adfd951acf1902808946254b3430",
-  "data/financement_kraken_h.csv": "5176c84328b6c93de0ac21f7901abfbb0ef2f66bbc5092a4cdc63e106254ced3",
-  "data/h1_kraken.csv": "e051a771923faa299e544ee7fc2214cbff396b2497a5197a7f7b401076b75c36",
-  "data/h1_recent.csv": "00b860592af269eb38a2503b5d70d82273e85b97eae55272a27a8928c9f5bdb4",
+  "data/financement_kraken_h.csv": "dcd216f8e4edb262dceee7cdbf00defe9bdb3838371420c55505e88a7029e51f",
+  "data/h1_kraken.csv": "36134674de6564bce74110001b05aed81dc2671f3db513603d5efaf718629f4b",
+  "data/h1_recent.csv": "5f6c02a169070e1c9e29f903c4b99644fb79d4b396dbf426cde403b1f3e1f7ad",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -134,16 +134,16 @@
   "papier/plans.csv": "0faddef34ec78117bac79fa62be8aec4132e3a7cd5fe01703396461926681f21",
   "papier/plans_regles.csv": "a52043ad7c67578520ba32c2cc402cc56d5f8437a59813c3164ccf85f78c475f",
   "papier/registre.csv": "78435dd85f363acec4604407e6047f03d38f3df00f1e607cc6ba4c04821a9f73",
-  "papier/resultats.csv": "a9efcfbc320e125fe67de46ba180888957010eb5b4934c1faaca395e6b32661e",
+  "papier/resultats.csv": "bc3f63760b3fefd6e6179acf9ba4cf0bcc9fdb6936fe7cc70ca5a695b9308007",
   "papier/scenarios.csv": "b40c4e59a3d61b5e266a4da244d682330f9150d374819f33ac70e63f8e7ccdd0"
  },
- "empreinte_resultat": "73d7d7c321083a7ec4ccda6ae426faa690691ab24b425f412560ffc25fa95c84",
+ "empreinte_resultat": "f775ee2b0e8956dc4eccd4c44bf1e8a527b4acb49385c3f647ac90343bce95b0",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "f53167ecd89c",
+ "identifiant": "31d06a2b790a",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-22T12:40:17.042978+00:00",
+  "maintenant_utc": "2026-12-22T13:37:16.853985+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
