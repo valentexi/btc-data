@@ -1,10 +1,10 @@
-# Mode papier (22/12/2026 17:25 UTC)
+# Mode papier (22/12/2026 18:22 UTC)
 
-Identifiant de reproduction : `46691b1d6ec6` (code d8dba39, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `9dc50b350a9d` (code d181123, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-22 16:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-22 17:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-22 16:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-22 17:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 23. Entrés : 7 (clos 6, ouverts 1). En attente : 0. Expirés ou annulés sans entrée : 16. Abandonnés (condition non remplie) : 0.
@@ -35,7 +35,7 @@ Stop initial rapporté à l'ATR des bougies de 4 heures (14 bougies closes avant
 
 | Plan | Groupe | Sens | État | Motif | Résultat | Stop | ATR 4 h | Stop / ATR | MFE | MAE |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P024 | Claude | short | ouvert | en cours | -0,09 R | 3,04 % | 2,00 % | 1,52 | 0,15 R | 0,29 R |
+| P024 | Claude | short | ouvert | en cours | +0,12 R | 3,04 % | 2,00 % | 1,52 | 0,24 R | 0,29 R |
 | P022 | Claude | short | clos | durée | +0,71 R | 3,44 % | 1,74 % | 1,98 | 0,81 R | 0,58 R |
 | S4-2026-12-04 | règle | short | clos | objectif | +1,52 R | 4,00 % | 6,39 % | 0,63 ⚠ | 1,93 R | 0,26 R |
 | S4-2026-12-03 | règle | short | clos | objectif | +1,52 R | 4,00 % | 3,73 % | 1,07 | 1,87 R | 0,37 R |
@@ -138,7 +138,7 @@ Aucune modification détectée sur les 67 lignes enregistrées (`papier/registre
 ## Détail des plans de Claude
 | Plan | Créé (UTC) | Enregistré (UTC) | Sens | État | Entrée | Sortie | Motif | Résultat | En euros | Compté | Configuration | Bougies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P024 | 2026-12-22T06:41 | 2026-12-22 06:42 | short | ouvert | 2026-12-22 12:00 à 42 239 € (45 225 $) |  | en cours | -0,09 R | -0,43 € | oui | D-S | contrat Kraken |
+| P024 | 2026-12-22T06:41 | 2026-12-22 06:42 | short | ouvert | 2026-12-22 12:00 à 42 239 € (45 225 $) |  | en cours | +0,12 R | 0,61 € | oui | D-S | contrat Kraken |
 | P023 | 2026-12-18T06:42 | 2026-12-18 06:43 | short | annulé avant entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
 | P022 | 2026-12-11T06:41 | 2026-12-11 06:42 | short | clos | 2026-12-12 20:00 à 44 602 € (47 755 $) | 2026-12-14 20:00 | durée | +0,71 R | 6,99 € | oui | D-S | contrat Kraken |
 | P021 | 2026-12-04T16:07 | 2026-12-04 16:08 | short | expiré sans entrée |  |  |  | n.d. |  | – | D-S | contrat Kraken |
