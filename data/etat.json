@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-22T21:25:20+00:00",
+  "execution_utc": "2026-12-22T22:10:58+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2026-12-22 16:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.06,
+      "age_jours": 0.09,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2026-12-22 20:00",
+      "derniere_date": "2026-12-22 21:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.02,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-08 22:00",
-        "fin": "2026-12-22 20:00",
+        "debut": "2026-10-08 23:00",
+        "fin": "2026-12-22 21:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-08 22:00",
-        "fin": "2026-12-22 20:00",
+        "debut": "2026-10-08 23:00",
+        "fin": "2026-12-22 21:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3789,
+        "lignes": 3790,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-22 21:00",
+        "fin": "2026-12-22 22:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-08 22:00",
-      "fin": "2026-12-22 20:00",
-      "moyen": 0.00011809836518326349,
+      "debut": "2026-10-08 23:00",
+      "fin": "2026-12-22 21:00",
+      "moyen": 0.00011808610031012225,
       "median_abs": 0.00013798299711553774,
       "p95_abs": 0.0004277479824524642,
       "max_abs": 0.0074001287956168005
