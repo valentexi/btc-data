@@ -1,4 +1,4 @@
-# Dernier relevé BTC (23/12/2026 21:56 UTC)
+# Dernier relevé BTC (23/12/2026 21:57 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,7 +16,7 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 354 € (68 794 $) | -30,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-23 à 21:56 UTC) : 0,0095 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0064 % (positif : les longs paient les shorts) ; Deribit : 0,0028 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-23 à 21:57 UTC) : 0,0095 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0058 % (positif : les longs paient les shorts) ; Deribit : 0,0028 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-22 : 0,0137 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0067 % (positif : les longs paient les shorts)
 - Intérêt ouvert sur le contrat Kraken : 2 315 BTC (relevé du 2026-12-23)
 - Volatilité implicite (DVOL) : 66,8 le 2026-12-22
