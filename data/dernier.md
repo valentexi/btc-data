@@ -1,4 +1,4 @@
-# Dernier relevé BTC (23/12/2026 17:12 UTC)
+# Dernier relevé BTC (23/12/2026 17:13 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
