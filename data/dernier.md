@@ -1,4 +1,4 @@
-# Dernier relevé BTC (24/12/2026 22:41 UTC)
+# Dernier relevé BTC (24/12/2026 22:47 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 684 € (69 070 $) | -31,9 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-24 à 22:40 UTC) : 0,0027 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0026 % (positif : les longs paient les shorts) ; Deribit : 0,0010 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-24 à 22:47 UTC) : 0,0027 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0009 % (négatif : les shorts paient les longs) ; Deribit : 0,0010 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-23 : 0,0060 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0078 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 299 BTC (relevé du 2026-12-24)
+- Intérêt ouvert sur le contrat Kraken : 2 282 BTC (relevé du 2026-12-24)
 - Volatilité implicite (DVOL) : 63,9 le 2026-12-23
 - Options Deribit, rapport puts/calls : 0,69 en positions ouvertes, 0,56 en volume sur 24 h (relevé du 2026-12-24)
-- Échéance d'options la plus chargée : 2026-12-25, 194 764 BTC en positions ouvertes, « max pain » à 56 190 € (60 000 $)
+- Échéance d'options la plus chargée : 2026-12-25, 194 767 BTC en positions ouvertes, « max pain » à 56 190 € (60 000 $)
 - Fear & Greed : 13 le 2026-12-24, 8 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,95 le 2026-12-23
 
@@ -85,7 +85,7 @@ Supports majeurs (définition de la méthode), clôture du 2026-12-23 à 44 018
 Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un ETF Nasdaq à levier x2 pèse environ deux fois le bêta du Nasdaq-100. La « part expliquée » dit quelle fraction des mouvements de l'actif vient du BTC : le reste n'est pas couvert par un short BTC.
 
 ## État et fraîcheur des sources
-**Attention : 1 source(s) en échec ou en retard.** Une donnée absente ou périmée est « indisponible » : elle ne compte jamais en faveur d'un trade.
+**Relevé complet : toutes les sources sont à jour.**
 
 | Source | Nature | Lancement | Dernière donnée | Âge | Fraîcheur | Remarque |
 |---|---|---|---|---|---|---|
@@ -93,11 +93,11 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | eurusd | différée | ok | 2026-12-24 | 0 j | à jour | (BCE) |
 | financement | historique | ok | 2026-12-23 | 1 j | à jour | (Kraken Futures) |
 | derives | instantanée | ok | 2026-12-24 | 0 j | à jour | (Kraken Futures, Deribit) |
-| dvol | historique | **échec** | 2026-12-23 | 1 j | à jour (lancement en échec, donnée précédente) | échec : HTTP 400 sur https://www.deribit.com/api/v2/public/get_volatility_index_data |
+| dvol | historique | ok | 2026-12-23 | 1 j | à jour | (Deribit) |
 | peur_avidite | historique | ok | 2026-12-24 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-23 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-23 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-24 16:00 | 0.11 j | à jour | (Coinbase, heures agrégées) |
+| h4 | historique | ok | 2026-12-24 16:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
 | h1_kraken | historique | ok | 2026-12-24 21:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-23 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-24 | 0 j | à jour | (Deribit) |

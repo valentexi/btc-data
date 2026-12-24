@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-24T22:41:01+00:00",
+  "execution_utc": "2026-12-24T22:47:19+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -38,13 +38,13 @@
       "fraicheur": "à jour"
     },
     "dvol": {
-      "ok": false,
+      "ok": true,
       "lignes": 2101,
       "derniere_date": "2026-12-23",
-      "note": "échec : HTTP 400 sur https://www.deribit.com/api/v2/public/get_volatility_index_data",
+      "note": "(Deribit)",
       "nature": "historique",
       "age_jours": 1,
-      "fraicheur": "à jour (lancement en échec, donnée précédente)"
+      "fraicheur": "à jour"
     },
     "peur_avidite": {
       "ok": true,
@@ -79,7 +79,7 @@
       "derniere_date": "2026-12-24 16:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.11,
+      "age_jours": 0.12,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
