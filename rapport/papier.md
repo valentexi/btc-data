@@ -1,10 +1,10 @@
-# Mode papier (24/12/2026 07:28 UTC)
+# Mode papier (24/12/2026 08:25 UTC)
 
-Identifiant de reproduction : `9779cf952114` (code 1da862e, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `ec45e3bcb0cd` (code 9f23b0e, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-24 06:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-24 07:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-24 06:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2026-12-24 07:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 23. Entrés : 7 (clos 7, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 16. Abandonnés (condition non remplie) : 0.
@@ -69,34 +69,34 @@ Plans clos seulement ; pour Claude, plans comptés au critère. À lire au premi
 ## Scénarios à 7 jours : justesse des probabilités
 Chaque analyse donne trois probabilités (baissier, neutre, haussier) séparées par deux seuils de prix. À l'échéance, le robot regarde où le prix a fini. Une prévision ne compte que si elle a été enregistrée dans les 6 heures suivant l'analyse.
 
-- Enregistrées : 39. Résolues : 31 (comptées : 31). En cours : 8.
+- Enregistrées : 39. Résolues : 32 (comptées : 32). En cours : 7.
 - Probabilité moyenne donnée à l'issue qui s'est réalisée : 39 % (au hasard : 33 %).
 - Score de Brier moyen : 0,58 (0 = parfait ; 0,67 = trois issues à 33 % ; au-dessus de 0,67 : pire que de ne rien savoir).
-- L'issue jugée la plus probable s'est réalisée dans 55 % des cas.
+- L'issue jugée la plus probable s'est réalisée dans 56 % des cas.
 
 | Issue | Probabilité moyenne annoncée | Fréquence observée |
 |---|---|---|
-| baissier | 35 % | 52 % |
-| neutre | 43 % | 45 % |
+| baissier | 35 % | 50 % |
+| neutre | 43 % | 47 % |
 | haussier | 22 % | 3 % |
 
 | Série | Résolues comptées | Indépendantes | Probabilité donnée à l'issue | Brier |
 |---|---|---|---|---|
 | analyses à la demande | 14 | 3 | 39 % | 0,57 |
-| veille quotidienne | 17 | 3 | 38 % | 0,59 |
+| veille quotidienne | 18 | 3 | 39 % | 0,58 |
 
 - Prévisions indépendantes (qui ne se recouvrent pas) parmi les comptées résolues : 5. **Aucune conclusion avant 20 prévisions comptées résolues.**
 
 | Prévision | Créée (UTC) | Échéance (UTC) | Seuils | Baissier / neutre / haussier | État | Prix | Issue | Probabilité donnée | Comptée |
 |---|---|---|---|---|---|---|---|---|---|
-| SV20261224 | 2026-12-24 06:41 | 2026-12-31 06:41 | 42 611 € (45 500 $) et 46 825 € (50 000 $) | 35 % / 45 % / 20 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261223 | 2026-12-23 06:41 | 2026-12-30 06:41 | 42 143 € (45 000 $) et 45 889 € (49 000 $) | 36 % / 44 % / 20 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261222 | 2026-12-22 06:41 | 2026-12-29 06:41 | 39 801 € (42 500 $) et 44 016 € (47 000 $) | 40 % / 43 % / 17 % | en cours | 44 117 € (47 108 $) | haussier (provisoire) |  | oui |
-| SV20261221 | 2026-12-21 06:41 | 2026-12-28 06:41 | 40 270 € (43 000 $) et 45 420 € (48 500 $) | 38 % / 43 % / 19 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261220 | 2026-12-20 06:42 | 2026-12-27 06:42 | 41 674 € (44 500 $) et 45 889 € (49 000 $) | 38 % / 43 % / 19 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261219 | 2026-12-19 06:43 | 2026-12-26 06:43 | 42 143 € (45 000 $) et 45 889 € (49 000 $) | 38 % / 42 % / 20 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261218 | 2026-12-18 06:42 | 2026-12-25 06:42 | 39 333 € (42 000 $) et 44 484 € (47 500 $) | 38 % / 43 % / 19 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
-| SV20261217 | 2026-12-17 06:41 | 2026-12-24 06:41 | 39 801 € (42 500 $) et 44 484 € (47 500 $) | 38 % / 42 % / 20 % | en cours | 44 117 € (47 108 $) | neutre (provisoire) |  | oui |
+| SV20261224 | 2026-12-24 06:41 | 2026-12-31 06:41 | 42 611 € (45 500 $) et 46 825 € (50 000 $) | 35 % / 45 % / 20 % | en cours | 44 729 € (47 762 $) | neutre (provisoire) |  | oui |
+| SV20261223 | 2026-12-23 06:41 | 2026-12-30 06:41 | 42 143 € (45 000 $) et 45 889 € (49 000 $) | 36 % / 44 % / 20 % | en cours | 44 729 € (47 762 $) | neutre (provisoire) |  | oui |
+| SV20261222 | 2026-12-22 06:41 | 2026-12-29 06:41 | 39 801 € (42 500 $) et 44 016 € (47 000 $) | 40 % / 43 % / 17 % | en cours | 44 729 € (47 762 $) | haussier (provisoire) |  | oui |
+| SV20261221 | 2026-12-21 06:41 | 2026-12-28 06:41 | 40 270 € (43 000 $) et 45 420 € (48 500 $) | 38 % / 43 % / 19 % | en cours | 44 729 € (47 762 $) | neutre (provisoire) |  | oui |
+| SV20261220 | 2026-12-20 06:42 | 2026-12-27 06:42 | 41 674 € (44 500 $) et 45 889 € (49 000 $) | 38 % / 43 % / 19 % | en cours | 44 729 € (47 762 $) | neutre (provisoire) |  | oui |
+| SV20261219 | 2026-12-19 06:43 | 2026-12-26 06:43 | 42 143 € (45 000 $) et 45 889 € (49 000 $) | 38 % / 42 % / 20 % | en cours | 44 729 € (47 762 $) | neutre (provisoire) |  | oui |
+| SV20261218 | 2026-12-18 06:42 | 2026-12-25 06:42 | 39 333 € (42 000 $) et 44 484 € (47 500 $) | 38 % / 43 % / 19 % | en cours | 44 729 € (47 762 $) | haussier (provisoire) |  | oui |
+| SV20261217 | 2026-12-17 06:41 | 2026-12-24 06:41 | 39 801 € (42 500 $) et 44 484 € (47 500 $) | 38 % / 42 % / 20 % | résolu | 44 117 € (47 108 $) | neutre | 42 % | oui |
 | SV20261216 | 2026-12-16 06:45 | 2026-12-23 06:45 | 39 333 € (42 000 $) et 44 016 € (47 000 $) | 40 % / 41 % / 19 % | résolu | 44 006 € (46 989 $) | neutre | 41 % | oui |
 | SV20261215 | 2026-12-15 06:41 | 2026-12-22 06:41 | 39 333 € (42 000 $) et 43 547 € (46 500 $) | 38 % / 42 % / 20 % | résolu | 42 896 € (45 804 $) | neutre | 42 % | oui |
 | SV20261214 | 2026-12-14 06:41 | 2026-12-21 06:41 | 42 611 € (45 500 $) et 46 357 € (49 500 $) | 37 % / 42 % / 21 % | résolu | 42 651 € (45 543 $) | neutre | 42 % | oui |
