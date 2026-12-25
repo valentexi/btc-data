@@ -1,4 +1,4 @@
-# Dernier relevé BTC (25/12/2026 18:39 UTC)
+# Dernier relevé BTC (25/12/2026 19:36 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 296 € (68 765 $) | -28,5 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-25 à 18:39 UTC) : 0,0038 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0038 % (positif : les longs paient les shorts) ; Deribit : 0,0037 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-25 à 19:36 UTC) : 0,0042 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0005 % (négatif : les shorts paient les longs) ; Deribit : 0,0043 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-24 : 0,0036 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0082 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 408 BTC (relevé du 2026-12-25)
+- Intérêt ouvert sur le contrat Kraken : 2 398 BTC (relevé du 2026-12-25)
 - Volatilité implicite (DVOL) : 63,0 le 2026-12-24
-- Options Deribit, rapport puts/calls : 0,77 en positions ouvertes, 1,15 en volume sur 24 h (relevé du 2026-12-25)
-- Échéance d'options la plus chargée : 2027-01-29, 83 429 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,77 en positions ouvertes, 1,14 en volume sur 24 h (relevé du 2026-12-25)
+- Échéance d'options la plus chargée : 2027-01-29, 83 442 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
 - Fear & Greed : 15 le 2026-12-25, 10 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,00 le 2026-12-24
 
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-25 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-24 | 1 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-24 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-25 12:00 | 0.11 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-25 17:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-25 12:00 | 0.15 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-25 18:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-24 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-25 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-25 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -111,10 +111,10 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3645 | 2017-01-01 → 2026-12-24 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21869 | 2017-01-01 → 2026-12-25 12:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-11 → 2026-12-25 17:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-11 → 2026-12-25 17:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-11 → 2026-12-25 18:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-11 → 2026-12-25 18:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 408 | 2025-11-12 → 2026-12-24 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 3858 | 2026-07-18 → 2026-12-25 18:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 3859 | 2026-07-18 → 2026-12-25 19:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2795 | 2019-05-01 → 2026-12-24 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2102 | 2021-03-24 → 2026-12-24 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3246 | 2018-02-01 → 2026-12-25 | 0 | 4 (0) | 0 |  |  | à vérifier |
