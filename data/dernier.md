@@ -1,4 +1,4 @@
-# Dernier relevé BTC (26/12/2026 02:56 UTC)
+# Dernier relevé BTC (26/12/2026 03:13 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,11 +16,11 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 263 € (68 730 $) | -27,4 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-26 à 02:55 UTC) : -0,0045 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0008 % (négatif : les shorts paient les longs) ; Deribit : 0,0075 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-26 à 03:12 UTC) : -0,0006 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0121 % (négatif : les shorts paient les longs) ; Deribit : 0,0073 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-25 : 0,0008 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0080 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 376 BTC (relevé du 2026-12-26)
+- Intérêt ouvert sur le contrat Kraken : 2 361 BTC (relevé du 2026-12-26)
 - Volatilité implicite (DVOL) : 59,1 le 2026-12-25
-- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,07 en volume sur 24 h (relevé du 2026-12-26)
+- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,08 en volume sur 24 h (relevé du 2026-12-26)
 - Échéance d'options la plus chargée : 2027-01-29, 84 207 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
 - Fear & Greed : 15 le 2026-12-26, 12 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,01 le 2026-12-25
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-26 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-24 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-25 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-25 20:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-26 01:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-25 20:00 | 0.13 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-26 02:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-25 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-26 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-26 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -111,10 +111,10 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3646 | 2017-01-01 → 2026-12-25 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21871 | 2017-01-01 → 2026-12-25 20:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-12 → 2026-12-26 01:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-12 → 2026-12-26 01:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-12 → 2026-12-26 02:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-12 → 2026-12-26 02:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 409 | 2025-11-12 → 2026-12-25 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 3866 | 2026-07-18 → 2026-12-26 02:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 3867 | 2026-07-18 → 2026-12-26 03:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2796 | 2019-05-01 → 2026-12-25 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2103 | 2021-03-24 → 2026-12-25 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3247 | 2018-02-01 → 2026-12-26 | 0 | 4 (0) | 0 |  |  | à vérifier |
