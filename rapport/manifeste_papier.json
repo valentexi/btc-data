@@ -137,13 +137,13 @@
   "papier/resultats.csv": "4f271107d4aeb4e4aa4c7df817d211e595e3fc190878ac95871aee4f9d861869",
   "papier/scenarios.csv": "ba4a357b6d599c21c4d938d1dc7a9d07b93c8a5d9451f0ea6553e7c906a46788"
  },
- "empreinte_resultat": "619b5e30720b8aa4b1388ef66530f688a49a94355c72c6fb8696644f11bdc61f",
+ "empreinte_resultat": "37c7d962a0a638205156bd8197567f88ca2918e3410f7ee743c59dc7069418fd",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "43e2f0ffe31c",
+ "identifiant": "ea01336b509d",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-27T06:42:21.835451+00:00",
+  "maintenant_utc": "2026-12-27T06:43:14.920698+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
