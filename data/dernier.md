@@ -1,4 +1,4 @@
-# Dernier relevé BTC (27/12/2026 00:08 UTC)
+# Dernier relevé BTC (27/12/2026 00:38 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,11 +16,11 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 226 € (68 690 $) | -28,2 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-27 à 00:07 UTC) : 0,0029 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0014 % (positif : les longs paient les shorts) ; Deribit : 0,0051 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-27 à 00:38 UTC) : 0,0029 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : -0,0010 % (négatif : les shorts paient les longs) ; Deribit : 0,0052 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-26 : -0,0024 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : 0,0055 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 370 BTC (relevé du 2026-12-27)
+- Intérêt ouvert sur le contrat Kraken : 2 368 BTC (relevé du 2026-12-27)
 - Volatilité implicite (DVOL) : 61,2 le 2026-12-26
-- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 1,03 en volume sur 24 h (relevé du 2026-12-27)
+- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 1,01 en volume sur 24 h (relevé du 2026-12-27)
 - Échéance d'options la plus chargée : 2027-01-29, 84 294 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
 - Fear & Greed : 16 le 2026-12-27, 13 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,01 le 2026-12-25
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-27 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-24 | 3 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-26 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-26 20:00 | 0.01 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-26 23:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-26 20:00 | 0.03 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-26 23:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-26 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-27 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-27 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -135,7 +135,7 @@ Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clô
 
 Retard 0 non confirmé : prix de clôture et financement se forment jusqu'à la clôture même (le prix de clôture est la base de la décision ; le financement est fixé heure par heure). Le robot ne passant jamais à 0 h pile, cette méthode ne peut pas les confirmer : c'est une limite de la mesure, pas une fuite démontrée.
 
-Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 74, h1_recent.csv 346, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 3, macro.csv 42, onchain.csv 42.
+Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 77, h1_recent.csv 346, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 3, macro.csv 42, onchain.csv 42.
 
 Écart du contrat perpétuel Kraken au comptant Coinbase (1799 clôtures horaires communes, 2026-10-13 → 2026-12-26) : en moyenne 0,01 %, écart absolu médian 0,01 %, 95 % des heures sous 0,04 %, au plus 0,74 %. Le backtest rejoue Coinbase, le papier Kraken : un écart du même ordre que le glissement (0,10 %) ne change pas les conclusions ; un écart nettement plus grand les rendrait moins transposables.
 
