@@ -1,4 +1,4 @@
-# Dernier relevé BTC (27/12/2026 02:02 UTC)
+# Dernier relevé BTC (27/12/2026 02:59 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,14 +16,14 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 64 226 € (68 690 $) | -28,2 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2026-12-27 à 02:02 UTC) : -0,0030 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0033 % (négatif : les shorts paient les longs) ; Deribit : 0,0047 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2026-12-27 à 02:59 UTC) : -0,0030 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0018 % (négatif : les shorts paient les longs) ; Deribit : 0,0045 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2026-12-26 : -0,0024 % par 8 h (négatif : les shorts paient les longs) ; moyenne sur 7 jours : 0,0055 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 377 BTC (relevé du 2026-12-27)
+- Intérêt ouvert sur le contrat Kraken : 2 373 BTC (relevé du 2026-12-27)
 - Volatilité implicite (DVOL) : 61,2 le 2026-12-26
-- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 1,02 en volume sur 24 h (relevé du 2026-12-27)
-- Échéance d'options la plus chargée : 2027-01-29, 84 294 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,79 en positions ouvertes, 1,07 en volume sur 24 h (relevé du 2026-12-27)
+- Échéance d'options la plus chargée : 2027-01-29, 84 286 BTC en positions ouvertes, « max pain » à 48 621 € (52 000 $)
 - Fear & Greed : 16 le 2026-12-27, 13 sept jours plus tôt
-- MVRV (prix divisé par le prix de revient moyen du réseau) : 1,01 le 2026-12-25
+- MVRV (prix divisé par le prix de revient moyen du réseau) : 1,00 le 2026-12-26
 
 ## Lecture mécanique (règles fixes de la méthode, sans jugement)
 - **Biais mécanique à la clôture du 2026-12-26 : +0 sur 10** (structure du prix -2 · positionnement +1 · blockchain +1 · macro -2 · actifs risqués +2). Cinq familles sur sept, seuils fixes ; sans avantage démontré au backtest.
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2026-12-27 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-24 | 3 j | à jour | (Trésor américain, CBOE, Yahoo Finance) |
 | onchain | différée | ok | 2026-12-26 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2026-12-26 20:00 | 0.09 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2026-12-27 01:00 | 0.0 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2026-12-26 20:00 | 0.12 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2026-12-27 01:00 | 0.04 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2026-12-26 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2026-12-27 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2026-12-27 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
