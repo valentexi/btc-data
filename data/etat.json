@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2026-12-27T21:03:33+00:00",
+  "execution_utc": "2026-12-27T22:00:34+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,13 +79,13 @@
       "derniere_date": "2026-12-27 16:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.08,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1799,
-      "derniere_date": "2026-12-27 20:00",
+      "lignes": 1800,
+      "derniere_date": "2026-12-27 21:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.0,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1799,
+        "lignes": 1800,
         "debut": "2026-10-13 22:00",
-        "fin": "2026-12-27 20:00",
+        "fin": "2026-12-27 21:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -189,9 +189,9 @@
       },
       {
         "source": "h1_coinbase",
-        "lignes": 1799,
+        "lignes": 1800,
         "debut": "2026-10-13 22:00",
-        "fin": "2026-12-27 20:00",
+        "fin": "2026-12-27 21:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 3909,
+        "lignes": 3910,
         "debut": "2026-07-18 00:00",
-        "fin": "2026-12-27 21:00",
+        "fin": "2026-12-27 22:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -339,12 +339,12 @@
       }
     ],
     "ecart_spot_perp": {
-      "heures": 1799,
+      "heures": 1800,
       "debut": "2026-10-13 22:00",
-      "fin": "2026-12-27 20:00",
-      "moyen": 0.00011156905489091222,
-      "median_abs": 0.00013683226428362616,
-      "p95_abs": 0.0004297213936937049,
+      "fin": "2026-12-27 21:00",
+      "moyen": 0.00011140307673822785,
+      "median_abs": 0.0001369395662409456,
+      "p95_abs": 0.00042967608060741065,
       "max_abs": 0.0074001287956168005
     },
     "disponibilite": [
