@@ -1,6 +1,6 @@
-# Mode papier (27/12/2026 07:05 UTC)
+# Mode papier (27/12/2026 07:44 UTC)
 
-Identifiant de reproduction : `7db9dac6170b` (code 528e21b, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `92facb028179` (code 6f8ae6a, Python 3.12.16, pandas 3.1.1, 134 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
 Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2026-12-27 06:00 UTC.
 
