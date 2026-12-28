@@ -1,10 +1,10 @@
 {
- "code": "36cfffb738c9622e861bc55f1b7fb5d8665bff97",
+ "code": "bc50f15294659a1b96eda029a82d471ad005b4fb",
  "code_modifie": [],
  "donnees": {
-  "data/btc_jour.csv": "7b9e5fa0c0f412cc2bed537bfa5c3e7c4a32b4c62be4db1a879f70003a7b3b6c",
-  "data/financement_deribit.csv": "855d5f43845bdd12baba442e60d3056855270b6c691eb3e8fbacda9ab332bc36",
-  "data/financement_kraken.csv": "90f294e01c82965bd20ae27d3b7a14d5d4d302d4de548e76ec9425f2d9ba75df",
+  "data/btc_jour.csv": "31a6be603014d6a9d533cf045e7835e2fd0a6d3edc94efd463853b4f6162c17c",
+  "data/financement_deribit.csv": "1984f497753d3fcc9324bb682c4c4b2ab858e9939f1eac9e9ace5efa0c8194b2",
+  "data/financement_kraken.csv": "678477e93494d86c32301857f596e1cf9b0689df92b7aada7418eacac0ff51bc",
   "data/h4/btc_h4_2017-01.csv": "bfdf2d78ed47111c2a6be2df1f01ea00e65f6718ce11b744c9491d8a202602c0",
   "data/h4/btc_h4_2017-02.csv": "05e8d5f3b0b275768fbd8bf7e1a1f423db6da3afd8e03b53842f8bde9cfd906b",
   "data/h4/btc_h4_2017-03.csv": "0239269bf9fce8c98b0012b9e4b53a13df1e269472902c7f101d683c71229e0b",
@@ -124,19 +124,19 @@
   "data/h4/btc_h4_2026-09.csv": "a8e030bcc51dbb611667bd80a113c5b879dd85e55febedf145d5cf895a2851b8",
   "data/h4/btc_h4_2026-10.csv": "19b638967de16f83b718bb01899d4498e6566555e88ded03235ab50ffb3ff5ab",
   "data/h4/btc_h4_2026-11.csv": "70176d92592b05116874ca60f8b252b3367d7152a59932c2702b21572714efa8",
-  "data/h4/btc_h4_2026-12.csv": "82811f180b020b043dc6cc35dcf4f33de934a41b74ba736b4a468396d89b3e3f",
+  "data/h4/btc_h4_2026-12.csv": "c9ac37887dbd2e4a361c5e0837b0622d2f81876c6622caef8fadc15c586f56db",
   "data/macro.csv": "0e84f836370572afc865059742af6285a9314d86de4be2b81dd0c451a1502376",
-  "data/onchain.csv": "04e49c0bb0fd19c97e14b64fd6f9968257955556ded44f179fc67eaf681b09d4",
-  "data/peur_avidite.csv": "249109f3533d40160bca64ce4753f22a24edb41737af5a0cdcc4ed56e0300290",
+  "data/onchain.csv": "06bbe26224455796035d0e6a7be89dcb810a38026181b4f3465094137c44d1ab",
+  "data/peur_avidite.csv": "c354e49fa93947983367af3b1760bb313e3502fa5d4d579de3dafe97625ca477",
   "papier/resultats.csv": "4f271107d4aeb4e4aa4c7df817d211e595e3fc190878ac95871aee4f9d861869"
  },
- "empreinte_resultat": "80018e62615674a1149b9f7bf59840b2e96ffb9fe46d68da4b313bb2c6d04d71",
+ "empreinte_resultat": "b6f76401212a8b7f8e568310e56f220ec69290c1cbb19efb418c3bc0a5a3a6d6",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "942bc06bcaa4",
+ "identifiant": "aaa4b034bf04",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
