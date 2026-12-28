@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (28/12/2026 07:31 UTC)
+# Backtest BTC, version 2 (28/12/2026 08:28 UTC)
 
-Identifiant de reproduction : `f94f299c1244` (code fba425f, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `3fd9453933b2` (code 7347339, Python 3.12.16, pandas 3.1.1, 127 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,95).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `f94f299c1244` (code fba425f, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2026-12-28 (21 884 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2026-12-28 (21 885 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -275,8 +275,8 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 
 | Stop | 3 jours | 7 jours | 14 jours |
 |---|---|---|---|
-| 3 % | -0,10 R (308) | -0,11 R (279) | -0,12 R (277) |
-| 4 % | -0,08 R (272) | -0,11 R (224) | -0,11 R (217) |
+| 3 % | -0,10 R (309) | -0,12 R (280) | -0,13 R (278) |
+| 4 % | -0,09 R (273) | -0,11 R (224) | -0,11 R (217) |
 | 6 % | -0,04 R (233) | -0,04 R (166) | -0,03 R (149) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
