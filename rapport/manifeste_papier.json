@@ -1,5 +1,5 @@
 {
- "code": "2e24dfe722140e6032bc74d03db0fcc1b4660b50",
+ "code": "328d327e805e474a5507a30e4def5b960fd47e3d",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "83a7a3d55ee99bbbea47a8b6156bd204541506c0fc4e31f3dfad7d006a0eee6d",
@@ -137,13 +137,13 @@
   "papier/resultats.csv": "4f271107d4aeb4e4aa4c7df817d211e595e3fc190878ac95871aee4f9d861869",
   "papier/scenarios.csv": "029e273f0915837084d8c4549f2816034f7d2df4b440c673fd7e2074ad302dc4"
  },
- "empreinte_resultat": "57fea88be63b48766cdaf8d80be03f06fd65a6107925efbc3c9d0174b8da71b5",
+ "empreinte_resultat": "258f7c46d08972d617a772b5a4b034f8c6fb61d2f147f9cb62ae74fd2bbb79cf",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "7a4dfa446e8a",
+ "identifiant": "0018e696bc75",
  "parametres": {
   "execution": {
    "entree": "ouverture de la bougie qui suit le signal",
@@ -157,7 +157,7 @@
    "ouverture_au_dela_du_stop": "sortie à l'ouverture",
    "stop_et_objectif_meme_bougie": "stop compté"
   },
-  "maintenant_utc": "2026-12-29T01:02:10.613790+00:00",
+  "maintenant_utc": "2026-12-29T01:35:51.805029+00:00",
   "papier": {
    "ATR_N": 14,
    "DEBUT_CONTROLE_SHORT": "2026-11-20T13:00",
