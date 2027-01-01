@@ -1,10 +1,10 @@
-# Mode papier (01/01/2027 18:59 UTC)
+# Mode papier (01/01/2027 19:56 UTC)
 
-Identifiant de reproduction : `e2e85a9866fb` (code bbdaf1a, Python 3.12.16, pandas 3.1.1, 135 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
+Identifiant de reproduction : `28a289aaf95b` (code d13a12d, Python 3.12.16, pandas 3.1.1, 135 fichiers de données, graine 0) ; détail dans `rapport/manifeste_papier.json`.
 
-Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2027-01-01 17:00 UTC.
+Suivi automatique, sans argent réel. Déclencheurs, stops et objectifs suivis heure par heure ; clôtures jugées sur les bougies de 4 heures ; entrée théorique à l'ouverture de la bougie qui suit le déclencheur. Résultats nets de frais et de glissement. Dernière bougie connue : 2027-01-01 18:00 UTC.
 
-Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2027-01-01 17:00 UTC.
+Bougies utilisées : les plans créés depuis le 2026-11-15 à 19:00 UTC sont rejoués sur le **contrat perpétuel Kraken PF_XBTUSD** (le prix auquel un ordre serait exécuté) ; les plans antérieurs restent sur le prix au comptant de Coinbase, comme à leur enregistrement. Dernière bougie du contrat Kraken : 2027-01-01 18:00 UTC.
 
 ## Plans de Claude
 - Enregistrés : 23. Entrés : 7 (clos 7, ouverts 0). En attente : 0. Expirés ou annulés sans entrée : 16. Abandonnés (condition non remplie) : 0.
