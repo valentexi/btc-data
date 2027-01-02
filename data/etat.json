@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2027-01-02T06:44:30+00:00",
+  "execution_utc": "2027-01-02T07:20:50+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2027-01-02 00:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.11,
+      "age_jours": 0.14,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2027-01-02 05:00",
+      "derniere_date": "2027-01-02 06:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.03,
+      "age_jours": 0.01,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -120,11 +120,11 @@
     },
     "actifs": {
       "ok": true,
-      "lignes": 944,
-      "derniere_date": "2026-12-31",
+      "lignes": 945,
+      "derniere_date": "2027-01-01",
       "note": "(Yahoo Finance)",
       "nature": "différée",
-      "age_jours": 2,
+      "age_jours": 1,
       "fraicheur": "à jour"
     }
   },
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-19 07:00",
-        "fin": "2027-01-02 05:00",
+        "debut": "2026-10-19 08:00",
+        "fin": "2027-01-02 06:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-19 07:00",
-        "fin": "2027-01-02 05:00",
+        "debut": "2026-10-19 08:00",
+        "fin": "2027-01-02 06:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 4038,
+        "lignes": 4039,
         "debut": "2026-07-18 00:00",
-        "fin": "2027-01-02 06:00",
+        "fin": "2027-01-02 07:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-19 07:00",
-      "fin": "2027-01-02 05:00",
-      "moyen": 0.00010470232649548135,
+      "debut": "2026-10-19 08:00",
+      "fin": "2027-01-02 06:00",
+      "moyen": 0.00010466340942907068,
       "median_abs": 0.00013238786839075978,
       "p95_abs": 0.0004297213936937049,
       "max_abs": 0.0074001287956168005

@@ -1,4 +1,4 @@
-# Dernier relevé BTC (02/01/2027 06:44 UTC)
+# Dernier relevé BTC (02/01/2027 07:20 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 65 049 € (68 854 $) | -31,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2027-01-02 à 06:44 UTC) : -0,0047 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : 0,0039 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2027-01-02 à 07:20 UTC) : 0,0055 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0146 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2027-01-01 : 0,0004 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0020 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 338 BTC (relevé du 2027-01-02)
+- Intérêt ouvert sur le contrat Kraken : 2 349 BTC (relevé du 2027-01-02)
 - Volatilité implicite (DVOL) : 61,5 le 2027-01-01
-- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,83 en volume sur 24 h (relevé du 2027-01-02)
-- Échéance d'options la plus chargée : 2027-01-29, 87 702 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,87 en volume sur 24 h (relevé du 2027-01-02)
+- Échéance d'options la plus chargée : 2027-01-29, 87 792 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
 - Fear & Greed : 12 le 2027-01-02, 15 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,96 le 2027-01-01
 
@@ -41,7 +41,7 @@ Supports majeurs (définition de la méthode), clôture du 2027-01-01 à 44 705
 | Plus bas des 90 jours précédents | 38 534 € (40 788 $) | +16,0 % | tient |
 
 - **Long de retournement : exclu** (aucun support majeur qui tient à moins de 3 % sous le prix).
-- **Condition éliminatoire du short (support, financement, peur) : inactive** (posé sur un support majeur : non ; financement en direct négatif : oui ; peur extrême (≤ 20) : oui).
+- **Condition éliminatoire du short (support, financement, peur) : inactive** (posé sur un support majeur : non ; financement en direct négatif : non ; peur extrême (≤ 20) : oui).
 
 ## Macro (dernières clôtures connues)
 - Taux américain à 10 ans : 5,20 % (2026-12-31)
@@ -74,7 +74,7 @@ Supports majeurs (définition de la méthode), clôture du 2027-01-01 à 44 705
 | Strategy (MSTR) | 1,19 | 0,76 | 58 % | 1,45 | 1,14 |
 | IREN | 0,88 | 0,37 | 14 % | 0,92 | 0,94 |
 | CleanSpark (CLSK) | 0,82 | 0,40 | 16 % | 1,03 | 1,05 |
-| Solana (SOL) | 0,91 | 0,85 | 73 % | 1,11 | 1,05 |
+| Solana (SOL) | 0,90 | 0,85 | 72 % | 1,11 | 1,04 |
 | Microsoft | 0,27 | 0,45 | 20 % | 0,24 | 0,41 |
 | Meta | 0,27 | 0,35 | 12 % | 0,20 | 0,17 |
 | Amazon | 0,27 | 0,42 | 18 % | 0,18 | 0,29 |
@@ -97,12 +97,12 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2027-01-02 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-31 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans) |
 | onchain | différée | ok | 2027-01-01 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2027-01-02 00:00 | 0.11 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2027-01-02 05:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2027-01-02 00:00 | 0.14 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2027-01-02 06:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2027-01-01 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2027-01-02 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2027-01-02 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
-| actifs | différée | ok | 2026-12-31 | 2 j | à jour | (Yahoo Finance) |
+| actifs | différée | ok | 2027-01-01 | 1 j | à jour | (Yahoo Finance) |
 
 ## Qualité des données
 Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inhabituels).
@@ -111,10 +111,10 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3653 | 2017-01-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21914 | 2017-01-01 → 2027-01-02 00:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-19 → 2027-01-02 05:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-19 → 2027-01-02 05:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-19 → 2027-01-02 06:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-19 → 2027-01-02 06:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 416 | 2025-11-12 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 4038 | 2026-07-18 → 2027-01-02 06:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 4039 | 2026-07-18 → 2027-01-02 07:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2803 | 2019-05-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2110 | 2021-03-24 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3254 | 2018-02-01 → 2027-01-02 | 0 | 4 (0) | 0 |  |  | à vérifier |
