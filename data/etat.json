@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2027-01-02T14:00:05+00:00",
+  "execution_utc": "2027-01-02T14:57:19+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2027-01-02 08:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.08,
+      "age_jours": 0.12,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1800,
+      "lignes": 1799,
       "derniere_date": "2027-01-02 13:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.0,
+      "age_jours": 0.04,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -172,8 +172,8 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1800,
-        "debut": "2026-10-19 14:00",
+        "lignes": 1799,
+        "debut": "2026-10-19 15:00",
         "fin": "2027-01-02 13:00",
         "doublons": 0,
         "desordre": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-19 14:00",
-        "fin": "2027-01-02 12:00",
+        "debut": "2026-10-19 15:00",
+        "fin": "2027-01-02 13:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 4045,
+        "lignes": 4046,
         "debut": "2026-07-18 00:00",
-        "fin": "2027-01-02 13:00",
+        "fin": "2027-01-02 14:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-19 14:00",
-      "fin": "2027-01-02 12:00",
-      "moyen": 0.00010400086079263267,
+      "debut": "2026-10-19 15:00",
+      "fin": "2027-01-02 13:00",
+      "moyen": 0.00010390106259828737,
       "median_abs": 0.00013290658290499024,
       "p95_abs": 0.0004297213936937049,
       "max_abs": 0.0074001287956168005
