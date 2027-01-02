@@ -1,4 +1,4 @@
-# Dernier relevé BTC (02/01/2027 11:09 UTC)
+# Dernier relevé BTC (02/01/2027 11:48 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 65 049 € (68 854 $) | -31,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2027-01-02 à 11:08 UTC) : -0,0033 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0008 % (négatif : les shorts paient les longs) ; Deribit : 0,0001 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2027-01-02 à 11:48 UTC) : -0,0033 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0036 % (négatif : les shorts paient les longs) ; Deribit : 0,0001 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2027-01-01 : 0,0004 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0020 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 388 BTC (relevé du 2027-01-02)
+- Intérêt ouvert sur le contrat Kraken : 2 395 BTC (relevé du 2027-01-02)
 - Volatilité implicite (DVOL) : 61,5 le 2027-01-01
-- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 2,08 en volume sur 24 h (relevé du 2027-01-02)
-- Échéance d'options la plus chargée : 2027-01-29, 87 788 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 2,05 en volume sur 24 h (relevé du 2027-01-02)
+- Échéance d'options la plus chargée : 2027-01-29, 87 759 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
 - Fear & Greed : 12 le 2027-01-02, 15 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,96 le 2027-01-01
 
@@ -85,7 +85,7 @@ Supports majeurs (définition de la méthode), clôture du 2027-01-01 à 44 705
 Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un ETF Nasdaq à levier x2 pèse environ deux fois le bêta du Nasdaq-100. La « part expliquée » dit quelle fraction des mouvements de l'actif vient du BTC : le reste n'est pas couvert par un short BTC.
 
 ## État et fraîcheur des sources
-**Relevé complet : toutes les sources sont à jour.**
+**Attention : 1 source(s) en échec ou en retard.** Une donnée absente ou périmée est « indisponible » : elle ne compte jamais en faveur d'un trade.
 
 | Source | Nature | Lancement | Dernière donnée | Âge | Fraîcheur | Remarque |
 |---|---|---|---|---|---|---|
@@ -93,12 +93,12 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | eurusd | différée | ok | 2026-12-31 | 2 j | à jour | (BCE) |
 | financement | historique | ok | 2027-01-01 | 1 j | à jour | (Kraken Futures) |
 | derives | instantanée | ok | 2027-01-02 | 0 j | à jour | (Kraken Futures, Deribit) |
-| dvol | historique | ok | 2027-01-01 | 1 j | à jour | (Deribit) |
+| dvol | historique | **échec** | 2027-01-01 | 1 j | à jour (lancement en échec, donnée précédente) | échec : HTTP 400 sur https://www.deribit.com/api/v2/public/get_volatility_index_data |
 | peur_avidite | historique | ok | 2027-01-02 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-31 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans) |
 | onchain | différée | ok | 2027-01-01 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2027-01-02 04:00 | 0.13 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2027-01-02 10:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2027-01-02 04:00 | 0.16 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2027-01-02 10:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2027-01-01 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2027-01-02 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2027-01-02 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
