@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2027-01-02T13:03:08+00:00",
+  "execution_utc": "2027-01-02T14:00:05+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,13 +79,13 @@
       "derniere_date": "2027-01-02 08:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.08,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
-      "lignes": 1799,
-      "derniere_date": "2027-01-02 12:00",
+      "lignes": 1800,
+      "derniere_date": "2027-01-02 13:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
       "age_jours": 0.0,
@@ -172,9 +172,9 @@
       },
       {
         "source": "h1_kraken",
-        "lignes": 1799,
+        "lignes": 1800,
         "debut": "2026-10-19 14:00",
-        "fin": "2027-01-02 12:00",
+        "fin": "2027-01-02 13:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
