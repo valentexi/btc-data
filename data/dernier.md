@@ -1,4 +1,4 @@
-# Dernier relevé BTC (02/01/2027 00:41 UTC)
+# Dernier relevé BTC (02/01/2027 01:38 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 65 049 € (68 854 $) | -31,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2027-01-02 à 00:41 UTC) : -0,0105 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0159 % (négatif : les shorts paient les longs) ; Deribit : 0,0021 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2027-01-02 à 01:38 UTC) : -0,0138 % par 8 h, **négatif : les shorts paient les longs** ; prévision pour l'heure suivante : -0,0135 % (négatif : les shorts paient les longs) ; Deribit : 0,0018 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2027-01-01 : 0,0004 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0020 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 335 BTC (relevé du 2027-01-02)
+- Intérêt ouvert sur le contrat Kraken : 2 302 BTC (relevé du 2027-01-02)
 - Volatilité implicite (DVOL) : 61,5 le 2027-01-01
-- Options Deribit, rapport puts/calls : 0,77 en positions ouvertes, 1,69 en volume sur 24 h (relevé du 2027-01-02)
-- Échéance d'options la plus chargée : 2027-01-29, 87 629 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,77 en positions ouvertes, 1,79 en volume sur 24 h (relevé du 2027-01-02)
+- Échéance d'options la plus chargée : 2027-01-29, 87 661 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
 - Fear & Greed : 12 le 2027-01-02, 15 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 1,00 le 2026-12-31
 
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2027-01-02 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-31 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans) |
 | onchain | différée | ok | 2027-01-01 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2027-01-01 20:00 | 0.03 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2027-01-01 23:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2027-01-01 20:00 | 0.07 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2027-01-02 00:00 | 0.03 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2027-01-01 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2027-01-02 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2027-01-02 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -111,10 +111,10 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 |---|---|---|---|---|---|---|---|---|
 | prix | 3653 | 2017-01-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | h4 | 21913 | 2017-01-01 → 2027-01-01 20:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-19 → 2027-01-01 23:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-19 → 2027-01-01 23:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_kraken | 1799 | 2026-10-19 → 2027-01-02 00:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-19 → 2027-01-02 00:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 416 | 2025-11-12 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 4032 | 2026-07-18 → 2027-01-02 00:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 4033 | 2026-07-18 → 2027-01-02 01:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2803 | 2019-05-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2110 | 2021-03-24 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3254 | 2018-02-01 → 2027-01-02 | 0 | 4 (0) | 0 |  |  | à vérifier |
@@ -135,9 +135,9 @@ Disponibilité au moment du signal (décision à 0 h UTC le lendemain de la clô
 
 Retard 0 non confirmé : prix de clôture et financement se forment jusqu'à la clôture même (le prix de clôture est la base de la décision ; le financement est fixé heure par heure). Le robot ne passant jamais à 0 h pile, cette méthode ne peut pas les confirmer : c'est une limite de la mesure, pas une fuite démontrée.
 
-Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 92, h1_recent.csv 346, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 3, macro.csv 63, onchain.csv 42.
+Valeurs passées révisées par une source depuis le 29 nov. 2026 (détail : `data/revisions.csv`) : btc_jour.csv 240, financement_deribit.csv 95, h1_recent.csv 346, h4/btc_h4_2026-11.csv 113, h4/btc_h4_2026-12.csv 3, macro.csv 63, onchain.csv 42.
 
-Écart du contrat perpétuel Kraken au comptant Coinbase (1799 clôtures horaires communes, 2026-10-19 → 2027-01-01) : en moyenne 0,01 %, écart absolu médian 0,01 %, 95 % des heures sous 0,04 %, au plus 0,74 %. Le backtest rejoue Coinbase, le papier Kraken : un écart du même ordre que le glissement (0,10 %) ne change pas les conclusions ; un écart nettement plus grand les rendrait moins transposables.
+Écart du contrat perpétuel Kraken au comptant Coinbase (1799 clôtures horaires communes, 2026-10-19 → 2027-01-02) : en moyenne 0,01 %, écart absolu médian 0,01 %, 95 % des heures sous 0,04 %, au plus 0,74 %. Le backtest rejoue Coinbase, le papier Kraken : un écart du même ordre que le glissement (0,10 %) ne change pas les conclusions ; un écart nettement plus grand les rendrait moins transposables.
 
 Non collecté : flux des ETF Bitcoin et liquidations (aucune source gratuite fiable). À relever par recherche web ; à défaut, la famille concernée est notée sur ce qui reste, sans jamais dépasser 0 dans le sens du trade envisagé.
 
