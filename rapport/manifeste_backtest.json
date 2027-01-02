@@ -1,5 +1,5 @@
 {
- "code": "5b8b4074257e75266cb18a987e7d4362a98f4682",
+ "code": "caf7c489396d870826530d91dd5326a088962bca",
  "code_modifie": [],
  "donnees": {
   "data/btc_jour.csv": "0515e9fe4d70a2c1fed71b6a990356c8589968210f68afa9c3fc9c4036d2f7e1",
@@ -131,13 +131,13 @@
   "data/peur_avidite.csv": "160b6baf08682eaf41b4280eeff523aa4af2bda3add659796bd97a1d5dbe445f",
   "papier/resultats.csv": "4f271107d4aeb4e4aa4c7df817d211e595e3fc190878ac95871aee4f9d861869"
  },
- "empreinte_resultat": "b5e9b2e2c3dc09a4d305fd79f278ce134048d42a7ca8989df48046412fff2b89",
+ "empreinte_resultat": "2d7591f3b54ac3db5f39f0de5b50f352dbb263cb6955dc8dc543a91542e44122",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
   "python": "3.12.16"
  },
- "identifiant": "434b9377f0e2",
+ "identifiant": "5a559e7f13f1",
  "parametres": {
   "backtest": {
    "ATR_N": 14,
