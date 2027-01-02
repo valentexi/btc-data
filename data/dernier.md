@@ -1,4 +1,4 @@
-# Dernier relevé BTC (02/01/2027 07:20 UTC)
+# Dernier relevé BTC (02/01/2027 08:17 UTC)
 
 Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC (1 h à Paris en hiver).
 
@@ -16,12 +16,12 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 | 200 semaines | 65 049 € (68 854 $) | -31,3 % |
 
 ## Dérivés et sentiment
-- **Financement Kraken en direct** (relevé le 2027-01-02 à 07:20 UTC) : 0,0055 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0146 % (positif : les longs paient les shorts) ; Deribit : -0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
+- **Financement Kraken en direct** (relevé le 2027-01-02 à 08:17 UTC) : 0,0091 % par 8 h, **positif : les longs paient les shorts** ; prévision pour l'heure suivante : 0,0051 % (positif : les longs paient les shorts) ; Deribit : 0,0000 %. C'est ce chiffre qui compte pour les conditions éliminatoires.
 - Financement Kraken, moyenne de la journée du 2027-01-01 : 0,0004 % par 8 h (positif : les longs paient les shorts) ; moyenne sur 7 jours : 0,0020 % (positif : les longs paient les shorts)
-- Intérêt ouvert sur le contrat Kraken : 2 349 BTC (relevé du 2027-01-02)
+- Intérêt ouvert sur le contrat Kraken : 2 358 BTC (relevé du 2027-01-02)
 - Volatilité implicite (DVOL) : 61,5 le 2027-01-01
-- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,87 en volume sur 24 h (relevé du 2027-01-02)
-- Échéance d'options la plus chargée : 2027-01-29, 87 792 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
+- Options Deribit, rapport puts/calls : 0,78 en positions ouvertes, 1,91 en volume sur 24 h (relevé du 2027-01-02)
+- Échéance d'options la plus chargée : 2027-01-29, 87 815 BTC en positions ouvertes, « max pain » à 49 126 € (52 000 $)
 - Fear & Greed : 12 le 2027-01-02, 15 sept jours plus tôt
 - MVRV (prix divisé par le prix de revient moyen du réseau) : 0,96 le 2027-01-01
 
@@ -30,7 +30,7 @@ Produit automatiquement par `collecte.py`. Clôtures quotidiennes à minuit UTC 
 - Sept derniers jours : 12-26 +0, 12-27 +2, 12-28 +2, 12-29 +0, 12-30 +0, 12-31 -1, 01-01 +0
 - Règles mécaniques suivies en papier : aucune active (S4 : biais ≤ −5 ; L7 : biais ≥ +5). Quand une règle est active, son plan est inscrit d'office dans `papier/plans_regles.csv` (signaux suivis depuis la clôture du 2026-11-15, une position à la fois par règle).
 - Règle CL (long sur cassure en clôture du plus haut des 20 jours, suivie en papier depuis le 2026-11-28) : pas de signal à cette clôture.
-- **Régime de marché (bougie de 4 h du 2027-01-02 00:00 UTC) : baissier agité** (tendance : clôture de la veille face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».
+- **Régime de marché (bougie de 4 h du 2027-01-02 04:00 UTC) : baissier agité** (tendance : clôture de la veille face à la moyenne 200 jours ; volatilité : ATR de 4 h face à sa médiane des 180 jours). Ce qu'ont donné les règles dans chaque régime : `rapport/backtest.md`, « Résultats par régime de marché ».
 
 Supports majeurs (définition de la méthode), clôture du 2027-01-01 à 44 705 € (47 320 $) :
 
@@ -56,12 +56,12 @@ Supports majeurs (définition de la méthode), clôture du 2027-01-01 à 44 705
 ## Six dernières bougies de 4 heures terminées (heure de début, UTC ; Paris = UTC + 1 h en hiver)
 | Début (UTC) | Ouverture | Plus haut | Plus bas | Clôture |
 |---|---|---|---|---|
-| 2027-01-01 04:00 | 49 153 $ | 49 395 $ | 49 030 $ | 46 617 € (49 345 $) |
 | 2027-01-01 08:00 | 49 345 $ | 49 596 $ | 49 303 $ | 46 673 € (49 403 $) |
 | 2027-01-01 12:00 | 49 403 $ | 49 544 $ | 48 629 $ | 46 329 € (49 039 $) |
 | 2027-01-01 16:00 | 49 039 $ | 49 344 $ | 48 879 $ | 46 316 € (49 026 $) |
 | 2027-01-01 20:00 | 49 026 $ | 49 080 $ | 46 975 $ | 44 705 € (47 320 $) |
 | 2027-01-02 00:00 | 47 320 $ | 47 338 $ | 46 346 $ | 44 625 € (47 236 $) |
+| 2027-01-02 04:00 | 47 236 $ | 47 236 $ | 46 651 $ | 44 149 € (46 732 $) |
 
 ## Contrat perpétuel Kraken PF_XBTUSD (barème lu le 2027-01-02)
 - Marge initiale 10,0 %, marge de maintenance 5,0 %, levier maximum x10.
@@ -97,8 +97,8 @@ Lecture : 100 € d'un actif de bêta 1,5 pèsent comme 150 € de Bitcoin. Un E
 | peur_avidite | historique | ok | 2027-01-02 | 0 j | à jour | (alternative.me) |
 | macro | différée | ok | 2026-12-31 | 2 j | à jour | (Trésor américain, CBOE, Yahoo Finance ; séries manquantes : taux_2ans, taux_reel_10ans) |
 | onchain | différée | ok | 2027-01-01 | 1 j | à jour | (Coin Metrics, non disponibles : cap_realisee_usd) |
-| h4 | historique | ok | 2027-01-02 00:00 | 0.14 j | à jour | (Coinbase, heures agrégées) |
-| h1_kraken | historique | ok | 2027-01-02 06:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
+| h4 | historique | ok | 2027-01-02 04:00 | 0.01 j | à jour | (Coinbase, heures agrégées) |
+| h1_kraken | historique | ok | 2027-01-02 07:00 | 0.01 j | à jour | (Kraken Futures, contrat PF_XBTUSD) |
 | financement_deribit | historique | ok | 2027-01-01 | 1 j | à jour | (Deribit) |
 | options | instantanée | ok | 2027-01-02 | 0 j | à jour | (Deribit) |
 | contrat_kraken | instantanée | ok | 2027-01-02 | 0 j | à jour | (Kraken Futures, barème Europe, particuliers ; frais non lus) |
@@ -110,11 +110,11 @@ Aucune anomalie bloquante. 3 fichier(s) à vérifier (trous anciens ou sauts inh
 | Fichier | Lignes | Période | Doublons | Trous (récents) | Bougies incohérentes | Sauts | Hors bornes | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | prix | 3653 | 2017-01-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
-| h4 | 21914 | 2017-01-01 → 2027-01-02 00:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
-| h1_kraken | 1799 | 2026-10-19 → 2027-01-02 06:00 | 0 | 0 (0) | 0 |  |  | ok |
-| h1_coinbase | 1799 | 2026-10-19 → 2027-01-02 06:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h4 | 21915 | 2017-01-01 → 2027-01-02 04:00 | 0 | 5 (0) | 0 | 2017-09-15 12:00 (+27%) |  | à vérifier |
+| h1_kraken | 1799 | 2026-10-19 → 2027-01-02 07:00 | 0 | 0 (0) | 0 |  |  | ok |
+| h1_coinbase | 1799 | 2026-10-19 → 2027-01-02 07:00 | 0 | 0 (0) | 0 |  |  | ok |
 | financement_kraken | 416 | 2025-11-12 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
-| financement_kraken_h | 4039 | 2026-07-18 → 2027-01-02 07:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
+| financement_kraken_h | 4040 | 2026-07-18 → 2027-01-02 08:00 | 0 | 1 (0) | 0 |  |  | à vérifier |
 | financement_deribit | 2803 | 2019-05-01 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | dvol | 2110 | 2021-03-24 → 2027-01-01 | 0 | 0 (0) | 0 |  |  | ok |
 | peur_avidite | 3254 | 2018-02-01 → 2027-01-02 | 0 | 4 (0) | 0 |  |  | à vérifier |
