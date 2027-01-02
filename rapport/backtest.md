@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (02/01/2027 03:32 UTC)
+# Backtest BTC, version 2 (02/01/2027 04:29 UTC)
 
-Identifiant de reproduction : `5a559e7f13f1` (code caf7c48, Python 3.12.16, pandas 3.1.1, 128 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `581c8bf34d5d` (code ecbf27a, Python 3.12.16, pandas 3.1.1, 128 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `5a559e7f13f1` (code caf7c48, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2027-01-01 (21 913 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2027-01-02 (21 914 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -135,14 +135,14 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 - Un régime où une règle perd nettement est une condition où il vaut mieux ne pas la suivre.
 
 ## Test global : la meilleure règle bat-elle le hasard des tests multiples ?
-Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3653 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
+Toutes les règles et configurations de ce rapport, grille de sensibilité du stop comprise : 115 séries ayant au moins un trade, sur 3654 jours. Chaque série = R des trades clos chaque jour, 0 sans trade ; la référence est « ne rien faire ». Tirages : bootstrap stationnaire, blocs de 20 jours en moyenne, 1000 tirages communs à toutes les règles.
 
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
-| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,741 | p = 0,834 |
-| dégradés | L7 Long quand le biais mécanique est ≥ +5 (1,35) | 80 | +0,15 R | p = 0,978 | p = 0,966 |
-| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,776 | p = 0,972 |
-| dégradés, avec filtres de régime | S2 Short en avidité extrême (Fear & Greed ≥ 80) · haussier calme (1,37) | 7 | +0,54 R | p = 0,992 | p = 1,000 |
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,85) | 151 | +0,16 R | p = 0,778 | p = 0,803 |
+| dégradés | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,34) | 145 | +0,12 R | p = 0,975 | p = 0,969 |
+| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,85) | 151 | +0,16 R | p = 0,811 | p = 0,967 |
+| dégradés, avec filtres de régime | C-L Long sur cassure d'une résistance en clôture journalière, stop à 3,00 ATR (1,34) | 145 | +0,12 R | p = 0,987 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
 
@@ -278,7 +278,7 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 |---|---|---|---|
 | 3 % | -0,10 R (311) | -0,11 R (282) | -0,12 R (280) |
 | 4 % | -0,09 R (275) | -0,11 R (227) | -0,10 R (219) |
-| 6 % | -0,04 R (235) | -0,04 R (167) | -0,03 R (149) |
+| 6 % | -0,04 R (236) | -0,04 R (167) | -0,03 R (149) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
 
