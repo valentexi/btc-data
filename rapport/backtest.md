@@ -1,6 +1,6 @@
-# Backtest BTC, version 2 (01/01/2027 23:44 UTC)
+# Backtest BTC, version 2 (02/01/2027 00:41 UTC)
 
-Identifiant de reproduction : `3e5b5ead5aec` (code 09d23d4, Python 3.12.16, pandas 3.1.1, 128 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
+Identifiant de reproduction : `24890dd4073e` (code 48aef15, Python 3.12.16, pandas 3.1.1, 128 fichiers de données, graine 0) ; détail dans `rapport/manifeste_backtest.json`.
 
 ## En bref
 **AUCUNE STRATÉGIE N'A DÉMONTRÉ D'AVANTAGE EXPLOITABLE.** Test global sur 220 règles, filtres de régime compris : la meilleure ne bat pas le hasard des tests multiples (SPA de Hansen, p = 0,97).
@@ -14,7 +14,7 @@ Identifiant de reproduction : `3e5b5ead5aec` (code 09d23d4, Python 3.12.16, pand
 - Le biais complet de la méthode (avec les flux des ETF et les événements) ne peut pas être rejoué sur le passé : seul le mode papier (`rapport/papier.md`) peut le juger.
 
 ## Comment lire
-- Données : bougies de 4 heures du 2017-01-01 au 2027-01-01 (21 912 bougies).
+- Données : bougies de 4 heures du 2017-01-01 au 2027-01-01 (21 913 bougies).
 - 1 R = la perte prévue quand le stop saute, frais (0,05 % par ordre) et glissement (0,10 % au stop) compris. −0,10 R par trade : on perd 10 % de la mise risquée à chaque trade.
 - Épisodes : les trades séparés de moins de 10 jours comptent comme un seul épisode de marché (30 jours au plus par épisode). L'intervalle à 95 % est calculé en tirant au sort des épisodes entiers (bootstrap par blocs).
 - Référence : le même plan, avec des entrées toutes les 20 heures sans aucun signal. Une règle doit faire mieux pour avoir un intérêt.
@@ -29,13 +29,13 @@ Stop 4 %, objectif 6,5 %, 7 jours au plus, sortie unique.
 
 | Règle | Trades | Épisodes | Gagnants | R moyen | Intervalle à 95 % | Référence | Avec financement réel | 1re moitié | 2e moitié | Coûts dégradés | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L0 Référence : long chaque lundi | 520 | 104 | 41 % | +0,01 R | -0,09 R à +0,10 R | +0,01 R | -0,05 R sur 398 (contre -0,03 R sans) | +0,03 R | -0,02 R | -0,04 R | pas d'avantage démontré |
-| L1 Long en peur extrême (Fear & Greed ≤ 20) | 245 | 43 | 36 % | -0,13 R | -0,29 R à +0,03 R | +0,01 R | -0,15 R sur 194 (contre -0,15 R sans) | -0,06 R | -0,19 R | -0,18 R | pas d'avantage démontré |
-| L2 Long en peur extrême, sous la moyenne 200 jours | 226 | 40 | 37 % | -0,10 R | -0,27 R à +0,08 R | +0,01 R | -0,12 R sur 176 (contre -0,12 R sans) | +0,01 R | -0,19 R | -0,15 R | pas d'avantage démontré |
+| L0 Référence : long chaque lundi | 521 | 105 | 41 % | +0,00 R | -0,09 R à +0,10 R | +0,01 R | -0,05 R sur 399 (contre -0,04 R sans) | +0,03 R | -0,02 R | -0,04 R | pas d'avantage démontré |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | 246 | 43 | 35 % | -0,13 R | -0,29 R à +0,03 R | +0,01 R | -0,15 R sur 195 (contre -0,15 R sans) | -0,06 R | -0,20 R | -0,19 R | pas d'avantage démontré |
+| L2 Long en peur extrême, sous la moyenne 200 jours | 227 | 40 | 37 % | -0,11 R | -0,27 R à +0,08 R | +0,01 R | -0,12 R sur 177 (contre -0,12 R sans) | +0,01 R | -0,20 R | -0,16 R | pas d'avantage démontré |
 | L3 Long en peur extrême, au-dessus de la moyenne 200 jours | 19 | 7 | 21 % | -0,47 R | -0,86 R à -0,19 R | +0,01 R | -0,44 R sur 18 (contre -0,44 R sans) | -0,53 R | -0,16 R | -0,53 R | échantillon insuffisant |
 | L4 Long après une purge (−10 % en 7 jours) | 238 | 66 | 34 % | -0,17 R | -0,30 R à +0,00 R | +0,01 R | -0,15 R sur 142 (contre -0,15 R sans) | -0,16 R | -0,19 R | -0,22 R | pas d'avantage démontré |
 | L5 Long après une purge, sous la moyenne 200 jours | 138 | 40 | 32 % | -0,20 R | -0,38 R à -0,02 R | +0,01 R | -0,19 R sur 93 (contre -0,20 R sans) | -0,16 R | -0,26 R | -0,26 R | négatif |
-| L6 Long quand le financement est négatif (3 jours) | 277 | 65 | 43 % | +0,02 R | -0,11 R à +0,17 R | +0,01 R | +0,02 R sur 277 (contre +0,02 R sans) | +0,06 R | -0,01 R | -0,03 R | pas d'avantage démontré |
+| L6 Long quand le financement est négatif (3 jours) | 278 | 66 | 42 % | +0,02 R | -0,12 R à +0,16 R | +0,01 R | +0,02 R sur 278 (contre +0,02 R sans) | +0,06 R | -0,01 R | -0,03 R | pas d'avantage démontré |
 | L7 Long quand le biais mécanique est ≥ +5 | 80 | 34 | 56 % | +0,20 R | -0,05 R à +0,42 R | +0,01 R | +0,15 R sur 76 (contre +0,17 R sans) | +0,48 R | +0,10 R | +0,15 R | pas d'avantage démontré |
 | S0 Référence : short chaque lundi | 522 | 105 | 42 % | -0,05 R | -0,14 R à +0,04 R | -0,07 R | -0,04 R sur 399 (contre -0,05 R sans) | -0,08 R | -0,02 R | -0,10 R | pas d'avantage démontré |
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | 78 | 35 | 36 % | -0,13 R | -0,32 R à +0,07 R | -0,07 R | -0,28 R sur 52 (contre -0,28 R sans) | -0,07 R | -0,25 R | -0,19 R | pas d'avantage démontré |
@@ -99,13 +99,13 @@ Chaque case : R moyen par trade (trades). ✓ : au moins 30 trades et intervalle
 |---|---|---|---|---|
 | *Référence long (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | +0,00 R (1182) | -0,00 R (1107) | -0,04 R (746) |
 | *Référence short (entrées toutes les 20 h, stop 3 %)* | -0,02 R (1102) | -0,10 R (1182) | -0,02 R (1107) | -0,06 R (746) |
-| L0 Référence : long chaque lundi | -0,07 R (186) | +0,20 R (84) | -0,05 R (173) | -0,07 R (48) |
-| L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,13 R (174) |
-| L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,13 R (173) |
+| L0 Référence : long chaque lundi | -0,07 R (186) | +0,20 R (84) | -0,05 R (173) | -0,09 R (49) |
+| L1 Long en peur extrême (Fear & Greed ≤ 20) | +1,52 R (1) | -0,62 R (20) | +0,04 R (50) | -0,14 R (175) |
+| L2 Long en peur extrême, sous la moyenne 200 jours | aucun trade | -1,00 R (3) | +0,04 R (50) | -0,13 R (174) |
 | L3 Long en peur extrême, au-dessus de la moyenne 200 jours | +1,52 R (1) | -0,55 R (17) | aucun trade | -1,00 R (1) |
 | L4 Long après une purge (−10 % en 7 jours) | +0,68 R (3) | -0,17 R (88) | -0,06 R (24) | -0,25 R (106) |
 | L5 Long après une purge, sous la moyenne 200 jours | +1,52 R (1) | -0,47 R (9) | -0,06 R (24) | -0,23 R (104) |
-| L6 Long quand le financement est négatif (3 jours) | +0,32 R (26) | +0,01 R (65) | +0,10 R (67) | -0,08 R (119) |
+| L6 Long quand le financement est négatif (3 jours) | +0,32 R (26) | +0,01 R (65) | +0,10 R (67) | -0,09 R (120) |
 | L7 Long quand le biais mécanique est ≥ +5 | +0,03 R (27) | +0,26 R (42) | +0,06 R (7) | +0,89 R (4) |
 | S0 Référence : short chaque lundi | +0,07 R (187) | -0,28 R (84) | -0,04 R (173) | -0,02 R (49) |
 | S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours | -1,00 R (1) | aucun trade | -0,02 R (34) | -0,20 R (43) |
@@ -139,9 +139,9 @@ Toutes les règles et configurations de ce rapport, grille de sensibilité du st
 
 | Coûts | Meilleure règle (t de Student) | Ses trades | R moyen par trade | Reality Check de White | SPA de Hansen |
 |---|---|---|---|---|---|
-| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,739 | p = 0,834 |
-| dégradés | L7 Long quand le biais mécanique est ≥ +5 (1,35) | 80 | +0,15 R | p = 0,978 | p = 0,965 |
-| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,774 | p = 0,971 |
+| normaux | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,741 | p = 0,834 |
+| dégradés | L7 Long quand le biais mécanique est ≥ +5 (1,35) | 80 | +0,15 R | p = 0,978 | p = 0,966 |
+| normaux, avec filtres de régime (220 séries) | C-L Long sur cassure d'une résistance en clôture journalière, stop à 2,00 ATR (1,80) | 151 | +0,16 R | p = 0,776 | p = 0,972 |
 | dégradés, avec filtres de régime | S2 Short en avidité extrême (Fear & Greed ≥ 80) · haussier calme (1,37) | 7 | +0,54 R | p = 0,992 | p = 1,000 |
 
 Lecture : p est la probabilité que le hasard seul, avec autant de règles, produise une meilleure règle au moins aussi bonne. Sous 0,05, la meilleure règle dépasse le hasard des tests multiples (ce n'est pas encore une validation : elle reste à confirmer en papier). Au-dessus, son résultat s'explique par le nombre de règles essayées. Le SPA, plus précis quand beaucoup de règles sont nettement perdantes, fait foi.
@@ -236,13 +236,13 @@ Capital 500 € (dépôt Kraken). Plafonds de perte par trade décidés le 30 no
 | Short | -0,06 R sur 385 | -0,31 R sur 101 |
 
 ## Le biais mécanique prédit-il la suite ?
-Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-12-24. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
+Approximation du biais de la méthode sur cinq familles (structure, positionnement, blockchain, macro, actifs risqués), de −10 à +10, du 2018-02-01 au 2026-12-25. Variation moyenne d'un jour quelconque à 7 jours : +0,8 %.
 
 | Biais | Jours | Épisodes | Variation à 7 jours | Médiane | Hausse | À 14 jours | Écart à la moyenne | Intervalle à 95 % de l'écart |
 |---|---|---|---|---|---|---|---|---|
-| ≤ −5 (baissier) | 104 | 21 | -2,5 % | -1,1 % | 35 % | -6,7 % | -3,2 % | -7,1 % à +0,7 % |
-| −4 à −2 | 700 | 55 | -0,2 % | -0,2 % | 49 % | +0,0 % | -1,0 % | -2,2 % à +0,2 % |
-| −1 à +1 (neutre) | 1215 | 75 | +1,2 % | +0,5 % | 53 % | +2,5 % | +0,4 % | -0,4 % à +1,3 % |
+| ≤ −5 (baissier) | 104 | 21 | -2,5 % | -1,1 % | 35 % | -6,7 % | -3,2 % | -7,0 % à +0,6 % |
+| −4 à −2 | 700 | 55 | -0,2 % | -0,2 % | 49 % | +0,0 % | -1,0 % | -2,3 % à +0,2 % |
+| −1 à +1 (neutre) | 1216 | 75 | +1,2 % | +0,5 % | 53 % | +2,5 % | +0,4 % | -0,4 % à +1,3 % |
 | +2 à +4 | 969 | 56 | +1,1 % | +0,3 % | 52 % | +2,2 % | +0,3 % | -0,5 % à +1,3 % |
 | ≥ +5 (haussier) | 257 | 31 | +1,5 % | +0,8 % | 56 % | +2,4 % | +0,7 % | -0,5 % à +2,2 % |
 
@@ -267,6 +267,7 @@ Chaque 1er janvier, à partir de la 4e année, la règle au meilleur R moyen sur
 | 2024 | L7 Long quand le biais mécanique est ≥ +5 | +0,33 R | 14 | -0,05 R |
 | 2025 | L7 Long quand le biais mécanique est ≥ +5 | +0,26 R | 17 | -0,06 R |
 | 2026 | L7 Long quand le biais mécanique est ≥ +5 | +0,19 R | 1 | +0,58 R |
+| 2027 | L7 Long quand le biais mécanique est ≥ +5 | +0,20 R | 0 | n.d. |
 
 ## Robustesse des règles journalières
 R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nombre de trades entre parenthèses.
@@ -275,8 +276,8 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 
 | Stop | 3 jours | 7 jours | 14 jours |
 |---|---|---|---|
-| 3 % | -0,09 R (310) | -0,11 R (281) | -0,12 R (279) |
-| 4 % | -0,09 R (274) | -0,10 R (226) | -0,10 R (218) |
+| 3 % | -0,10 R (311) | -0,11 R (282) | -0,12 R (280) |
+| 4 % | -0,09 R (275) | -0,11 R (227) | -0,10 R (219) |
 | 6 % | -0,04 R (235) | -0,04 R (167) | -0,03 R (149) |
 
 **S1 Short sur rebond (+8 % en 7 jours) sous la moyenne 200 jours**
@@ -290,10 +291,10 @@ R moyen quand on change le stop et la durée (objectif = 1,6 fois le stop). Nomb
 ## Suivi de tendance sans stop, sans levier
 | Stratégie | Période | Rendement annuel | Pire baisse | Temps en position | Détenir sur la même période |
 |---|---|---|---|---|---|
-| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-31 | +40,8 % | -70,7 % | 55 % | +38,6 % |
-| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-31 | +23,2 % | -65,5 % | 59 % | +33,5 % |
-| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2026-12-31 | -17,0 % | -92,1 % | 45 % | +38,6 % |
-| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2026-12-31 | -16,9 % | -87,3 % | 41 % | +33,5 % |
+| Long au-dessus de la moyenne 200 jours, sans financement | 2017-07-19 au 2027-01-01 | +40,7 % | -70,7 % | 55 % | +37,9 % |
+| Long au-dessus de la moyenne 200 jours, avec financement réel | 2019-05-02 au 2027-01-01 | +23,1 % | -65,5 % | 59 % | +32,7 % |
+| Short sous la moyenne 200 jours, sans financement | 2017-07-19 au 2027-01-01 | -16,7 % | -92,1 % | 45 % | +37,9 % |
+| Short sous la moyenne 200 jours, avec financement réel | 2019-05-02 au 2027-01-01 | -16,5 % | -87,3 % | 41 % | +32,7 % |
 
 ## Limites
 - Les définitions mécaniques approchent les configurations de la méthode ; elles ne reproduisent pas le jugement d'une analyse (choix des niveaux, lecture des flux, actualité).
@@ -307,9 +308,9 @@ Inspirés de Freqtrade (lookahead-analysis, recursive-analysis), portés sur ce 
 
 | Coupure | Valeurs comparées | Valeurs différentes | Trades clos comparés | Trades différents |
 |---|---|---|---|---|
-| 2025-01-31 | 315903 | 0 | 2923 | 0 |
-| 2026-03-07 | 358689 | 0 | 3333 | 0 |
-| 2026-11-02 | 384369 | 0 | 3586 | 0 |
+| 2025-02-01 | 316010 | 0 | 2923 | 0 |
+| 2026-03-08 | 358796 | 0 | 3333 | 0 |
+| 2026-11-03 | 384476 | 0 | 3586 | 0 |
 
 - **Aucune fuite détectée** sur 37 séries.
 
