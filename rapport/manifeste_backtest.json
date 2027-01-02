@@ -131,7 +131,7 @@
   "data/peur_avidite.csv": "160b6baf08682eaf41b4280eeff523aa4af2bda3add659796bd97a1d5dbe445f",
   "papier/resultats.csv": "9a2cda1ae07888b56738e398dd64e1eac566a39e01832411b40665e723d072e9"
  },
- "empreinte_resultat": "d68f04781cdea14ef546b66c2c61edb0c53540d3f4ea33ff5961f73521ace78d",
+ "empreinte_resultat": "288f83324a5675f232b666fc8b5a3ab6112e393669133369682e5c0cc162fc72",
  "environnement": {
   "numpy": "2.5.5",
   "pandas": "3.1.1",
