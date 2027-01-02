@@ -1,5 +1,5 @@
 {
-  "execution_utc": "2027-01-02T01:56:56+00:00",
+  "execution_utc": "2027-01-02T02:35:28+00:00",
   "sources": {
     "prix": {
       "ok": true,
@@ -79,16 +79,16 @@
       "derniere_date": "2027-01-01 20:00",
       "note": "(Coinbase, heures agrégées)",
       "nature": "historique",
-      "age_jours": 0.08,
+      "age_jours": 0.11,
       "fraicheur": "à jour"
     },
     "h1_kraken": {
       "ok": true,
       "lignes": 1799,
-      "derniere_date": "2027-01-02 00:00",
+      "derniere_date": "2027-01-02 01:00",
       "note": "(Kraken Futures, contrat PF_XBTUSD)",
       "nature": "historique",
-      "age_jours": 0.04,
+      "age_jours": 0.02,
       "fraicheur": "à jour"
     },
     "financement_deribit": {
@@ -173,8 +173,8 @@
       {
         "source": "h1_kraken",
         "lignes": 1799,
-        "debut": "2026-10-19 02:00",
-        "fin": "2027-01-02 00:00",
+        "debut": "2026-10-19 03:00",
+        "fin": "2027-01-02 01:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -190,8 +190,8 @@
       {
         "source": "h1_coinbase",
         "lignes": 1799,
-        "debut": "2026-10-19 02:00",
-        "fin": "2027-01-02 00:00",
+        "debut": "2026-10-19 03:00",
+        "fin": "2027-01-02 01:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 0,
@@ -222,9 +222,9 @@
       },
       {
         "source": "financement_kraken_h",
-        "lignes": 4033,
+        "lignes": 4034,
         "debut": "2026-07-18 00:00",
-        "fin": "2027-01-02 01:00",
+        "fin": "2027-01-02 02:00",
         "doublons": 0,
         "desordre": 0,
         "trous": 1,
@@ -340,9 +340,9 @@
     ],
     "ecart_spot_perp": {
       "heures": 1799,
-      "debut": "2026-10-19 02:00",
-      "fin": "2027-01-02 00:00",
-      "moyen": 0.00010498660134606412,
+      "debut": "2026-10-19 03:00",
+      "fin": "2027-01-02 01:00",
+      "moyen": 0.00010493067366580919,
       "median_abs": 0.00013229226592903487,
       "p95_abs": 0.0004297213936937049,
       "max_abs": 0.0074001287956168005
